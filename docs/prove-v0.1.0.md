@@ -10,7 +10,7 @@ Legenda: **PC** = fatto sul PC (le prove automatiche); **scheda** = serve una sc
 
 | # | Prova | Esito |
 |---|---|---|
-| 1.1 | `make test` in locale (test di logica con i controlli di memoria) | in corso (01/12/2026) |
+| 1.1 | `make test` in locale (test di logica con i controlli di memoria) | **passato il 01/12/2026** sul commit `1e6bc7b`: 53 programmi di prova, tutti con 0 falliti, nessun errore dei controlli di memoria |
 | 1.2 | `node tests/page/run.js`, `run_wifi.js`, `run_reflector.js` (pagine con scheda e reflector finti) | `run.js` (415 controlli) passato il 26/11/2026 sul commit `1e6bc7b`; `run_wifi.js` (94 controlli) e `run_reflector.js` (29 controlli) passati il 01/12/2026 sul commit `1e6bc7b` |
 | 1.3 | `make reflector-smoke` (reflector e nodi finti su socket veri, compresi ascolto dal web, distanza, `nodi.cache`) | passato il 25/11/2026 sul commit `eed4f2c`; da rieseguire sul commit finale |
 | 1.4 | **Build di GitHub Actions verde sul commit da taggare** (test, pagine, reflector, compilazione di **tutte** le schede) | **da controllare**: dalla sessione non si raggiunge la CI (il repository è stato rinominato `VoLoRa` e l'accesso non è abilitato). L'ultima Build vista verde è la #558 (`791adc2`); le successive vanno guardate su GitHub |
@@ -60,4 +60,4 @@ Controllare la Build del tag, che la release **non** sia pre-release (tag senza 
 
 ## Registro di questa sessione di prove
 
-- **01/12/2026:** documento aperto; avviato `make test` in locale (1.1).
+- **01/12/2026:** documento aperto; `make test` in locale passato (1.1); prove delle pagine passate (1.2). Restano 1.3 sul commit finale e 1.4 (Build su GitHub, da controllare: l'accesso dalla sessione non è abilitato).
