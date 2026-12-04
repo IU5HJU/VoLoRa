@@ -142,7 +142,7 @@ bool isValidSettings(const Settings& s) {
          s.freqMsgKhz <= kMaxFreqKhz && s.freqMcKhz >= kMinFreqKhz && s.freqMcKhz <= kMaxFreqKhz && s.mcSsid <= 99 &&
          s.mcWindowS >= kMinMcWindowS && s.mcWindowS <= kMaxMcWindowS && validMcDests(s) && (s.freqRangeKhz == 0 || (s.freqRangeKhz >= kMinFreqKhz && s.freqRangeKhz <= kMaxFreqKhz)) && (s.freqDirKhz == 0 || (s.freqDirKhz >= kMinFreqKhz && s.freqDirKhz <= kMaxFreqKhz)) &&
          (s.freqOutKhz == 0 || (s.freqOutKhz >= kMinFreqKhz && s.freqOutKhz <= kMaxFreqKhz)) && s.role <= kRoleNode && validNode(s) &&
-         s.powerDbm >= kMinPowerDbm && s.powerDbm <= kMaxPowerDbm && s.volume >= kMinVolume &&
+         isValidPowerDbm(s.powerDbm) && s.volume >= kMinVolume &&
          s.volume <= kMaxVolume &&
          s.micFloorDb >= kMinMicFloorDb && s.micFloorDb <= kMaxMicFloorDb && s.profile < kProfileCount &&
          (!s.qthSet || isValidCoordinate(s.qthLatE7, s.qthLonE7)) && validTexts(s) && s.nodeSsid <= 15 &&
@@ -800,8 +800,8 @@ ConsoleResult SettingsConsole::set(const char* key, const char* value, char* rep
     snprintf(shown, sizeof(shown), "monitor=%s", next.rxMonitor ? "on" : "off");
   } else if (equalsIgnoreCase(key, "POWER")) {
     int dbm = 0;
-    if (!parseInt(value, dbm) || dbm < kMinPowerDbm || dbm > kMaxPowerDbm) {
-      say(reply, cap, "CFG ERR power %s", "in dBm, da 2 a 17");
+    if (!parseInt(value, dbm) || !isValidPowerDbm(dbm)) {
+      say(reply, cap, "CFG ERR power %s", "in dBm: da 2 a 17, oppure 20 o 22 (BOOST, il 22 solo con la radio SX1262)");
       return ConsoleResult::Error;
     }
     next.powerDbm = dbm;

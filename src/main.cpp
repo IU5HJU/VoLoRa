@@ -818,17 +818,21 @@ static void sysopOpenList(uint32_t now) {
   if (!mcPicker.open(mcItems, n < lcr::ChoicePicker::kMaxItems ? n : lcr::ChoicePicker::kMaxItems, now)) mcStage = McStage::None;
 }
 
-// Voce "Potenza": 17, 14, 10 o 2 dBm, valida in tutti i modi; la voce in uso e' segnata con *
+// Voce "Potenza": 22 (solo SX1262) e 20 dBm in modo BOOST, 17, 14, 10 o 2 dBm, valida in tutti i modi; la voce in uso e' segnata con *
 static char powerLabels[lcr::kMenuPowerStepCount][12];
 static void powerOpenList(uint32_t now) {
+  size_t n = 0;
   for (size_t i = 0; i < lcr::kMenuPowerStepCount; i++) {
-    snprintf(powerLabels[i], sizeof(powerLabels[i]), "%d dBm%s", lcr::kMenuPowerSteps[i], lcr::kMenuPowerSteps[i] == settings.powerDbm ? " *" : "");
-    mcItems[i] = powerLabels[i];
-    mcSlots[i] = lcr::kMenuPowerSteps[i];
+#if !defined(RADIO_SX1262)
+    if (lcr::kMenuPowerSteps[i] == lcr::kBoostPowerSx1262Dbm) continue;  // i 22 dBm solo con la radio SX1262
+#endif
+    snprintf(powerLabels[n], sizeof(powerLabels[n]), "%d dBm%s", lcr::kMenuPowerSteps[i], lcr::kMenuPowerSteps[i] == settings.powerDbm ? " *" : "");
+    mcItems[n] = powerLabels[n];
+    mcSlots[n++] = lcr::kMenuPowerSteps[i];
   }
   ui.setChoiceTitle("POTENZA");
   mcStage = McStage::Power;
-  if (!mcPicker.open(mcItems, lcr::kMenuPowerStepCount, now)) mcStage = McStage::None;
+  if (!mcPicker.open(mcItems, n, now)) mcStage = McStage::None;
 }
 
 // Potenza scelta: si salva (come CFG SET POWER) e si applica subito alla radio, senza riavvio

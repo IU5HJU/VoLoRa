@@ -369,7 +369,7 @@ void logLink(const char* who, const char* other, bool ok, const lcr::LinkParser&
           const lcr::SysopAuth::Verdict v = auth.check(p, cmd);
           if (v == lcr::SysopAuth::Verdict::Ok) {
             saveSysopCounter(auth.lastCounter());
-            if (cmd.code == lcr::kSysopPower && static_cast<int>(cmd.param) >= lcr::kMinPowerDbm && static_cast<int>(cmd.param) <= lcr::kMaxPowerDbm) {
+            if (cmd.code == lcr::kSysopPower && lcr::isValidPowerDbm(static_cast<int>(cmd.param))) {
               NvsSettingsStorage storage;  // la potenza scelta dal sysop e' permanente anche sulla RX: cosi' non e' lei a riportare la TX al valore di prima
               lcr::Settings saved;
               if (storage.load(saved)) {

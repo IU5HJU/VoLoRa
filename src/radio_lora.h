@@ -29,7 +29,15 @@ class RadioLora : public lcr::IRadio {
   bool setMeshcom(bool on) override;
   // Parametri di un profilo qualsiasi alla frequenza data (il ripetitore alterna voce e messaggi), poi di nuovo in ascolto.
   bool setParams(const lcr::Profile& prof, uint32_t freqKhz) override;
-  bool setPower(int dbm) override { return radio_->setOutputPower(static_cast<int8_t>(dbm)) == RADIOLIB_ERR_NONE; }
+  bool setPower(int dbm) override { return radio_->setOutputPower(chipPower(dbm)) == RADIOLIB_ERR_NONE; }
+  // Potenza ammessa dal chip: l'SX1278 arriva a 17 dBm e, in modo BOOST (PA_DAC), a 20; l'SX1262 a 22. Un 22 salvato su una SX1278 diventa 20.
+  static int8_t chipPower(int dbm) {
+#if defined(RADIO_SX1262)
+    return static_cast<int8_t>(dbm);
+#else
+    return static_cast<int8_t>(dbm > lcr::kMaxPowerDbm ? lcr::kBoostPowerDbm : dbm);
+#endif
+  }
 
   // Prove radio del Morse (radio_test.h): la radio esce da LoRa e trasmette pacchetti FSK a lunghezza fissa senza preambolo, sincronismo
   // ne' CRC (tutti 0xFF = portante, 0xAA = tono quadro di bit rate / 2); fskEnd riporta la radio a LoRa e in ascolto. NON usare mentre

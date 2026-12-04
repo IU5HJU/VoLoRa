@@ -29,9 +29,9 @@ constexpr uint8_t kMenuSysopId = 103;
 constexpr uint8_t kMenuMeshId = 102;
 // Voce "MeshCom ascolto": come MeshCom ma senza inviare nessun testo, solo ascolto per il tempo impostato (CFG SET MCWINDOW). Non e' un profilo.
 constexpr uint8_t kMenuMeshListenId = 104;
-// Voce "Potenza": sceglie la potenza di trasmissione (17, 14, 10 o 2 dBm), valida in tutti i modi e subito, senza riavvio. Non e' un profilo.
+// Voce "Potenza": sceglie la potenza di trasmissione (22 e 20 dBm in modo BOOST, poi 17, 14, 10 e 2; il 22 solo sulla radio SX1262), valida in tutti i modi e subito, senza riavvio. Non e' un profilo.
 constexpr uint8_t kMenuPowerId = 105;
-constexpr int kMenuPowerSteps[] = {17, 14, 10, 2};  // dBm: i passi di "POTENZA" nei comandi Sysop (sysop.cpp) piu' 2 dBm (il minimo) per il traffico sul nodo di casa
+constexpr int kMenuPowerSteps[] = {22, 20, 17, 14, 10, 2};  // dBm: BOOST (22 solo SX1262, 20 per tutte), i passi di "POTENZA" dei comandi Sysop (sysop.cpp) e 2 dBm (il minimo) per il traffico sul nodo di casa
 constexpr size_t kMenuPowerStepCount = sizeof(kMenuPowerSteps) / sizeof(kMenuPowerSteps[0]);
 
 struct MenuItem {

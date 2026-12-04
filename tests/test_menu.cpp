@@ -150,7 +150,7 @@ static void testMenu() {
   for (int i = 0; i < 5; i++) m.next(773 + i);
   o = m.confirm(780);
   CHECK(o.kind == K::Selected && o.id == kMenuPowerId);
-  CHECK(kMenuPowerStepCount == 4 && kMenuPowerSteps[0] == 17 && kMenuPowerSteps[1] == 14 && kMenuPowerSteps[2] == 10 && kMenuPowerSteps[3] == kMinPowerDbm);
+  CHECK(kMenuPowerStepCount == 6 && kMenuPowerSteps[0] == 22 && kMenuPowerSteps[1] == 20 && kMenuPowerSteps[2] == 17 && kMenuPowerSteps[3] == 14 && kMenuPowerSteps[4] == 10 && kMenuPowerSteps[5] == kMinPowerDbm);
   // Dallo Standard (id 2, in cima) si va al Range con un tocco
   CHECK(m.open(2, 800));
   CHECK(m.selectedIndex() == 0);

@@ -19,7 +19,7 @@ Fonti: [utilities.h di LILYGO](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Ser
 | Orologio | quarzo | modulo con **TCXO** pilotato dal chip (DIO3): RadioLib usa **1,6 V** di base, come l'esempio ufficiale per questa scheda | `LCR_TCXO_VOLTAGE` (1,6; si cambia con `-DLCR_TCXO_VOLTAGE=0` se la radio non parte) |
 | Interruttore antenna | niente | DIO2 comanda l'interruttore RF: **lo imposta RadioLib in `begin()`** | niente |
 | Parola di sincronismo LoRa | registro a 1 byte (0x4C) | registro a 2 byte: la stessa parola diventa **0x44C4** (RadioLib: `(sw & 0xF0)\|0x4`, `(sw & 0x0F)<<4\|0x4`) | niente: `setSyncWord(0x4C)` va bene |
-| Potenza | da 2 a 17 dBm | da **−9 a +22 dBm** | il progetto resta 2-17 dBm per tutti (limite di legge e uguaglianza fra schede) |
+| Potenza | da 2 a 17 dBm | da **−9 a +22 dBm** | dal 04/12/2026 il progetto ammette 2-17 dBm, più il **modo BOOST**: **20 dBm** su tutte le schede (SX1278: PA_DAC) e **22 dBm** solo sulla SX1262. Rispettare i limiti di potenza della propria licenza |
 | **Rivelazione del canale (CAD)** | `scanChannel()` ritorna `RADIOLIB_PREAMBLE_DETECTED` | ritorna **`RADIOLIB_LORA_DETECTED`** (un altro numero) | **corretto**: senza questo il canale occupato non si vedrebbe mai e la scheda trasmetterebbe sopra gli altri |
 | FSK (Morse FM): banda di ricezione | 125 kHz | solo una lista di valori (4,8 … 117,3, 156,2 … 467 kHz): **125 non c'è** | 117,3 kHz |
 | FSK: ultimo argomento di `beginFSK` | OOK acceso/spento | **tensione del TCXO** | `LCR_TCXO_VOLTAGE` (un `false` avrebbe spento il TCXO) |

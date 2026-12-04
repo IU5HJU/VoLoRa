@@ -12,7 +12,7 @@
 //   CFG SET CALLSIGN IU5HJU      -> CFG OK callsign=IU5HJU     (oppure CFG ERR callsign <motivo>)
 //   CFG SET FREQ 433.900         -> CFG OK freq=433.900        (MHz, 430.000-440.000; frequenza del profilo Standard, Codec2 3200; le frequenze di Range e Messaggio che erano uguali la seguono)
 //   CFG SET FREQMSG 433.900      -> CFG OK freqmsg=433.900     (come FREQ, per il profilo Messaggio; puo' essere uguale a FREQ)
-//   CFG SET POWER 10             -> CFG OK power=10            (dBm, 2-17)
+//   CFG SET POWER 10             -> CFG OK power=10            (dBm, 2-17, oppure 20 e 22 in modo BOOST)
 //   CFG SET MICFLOOR -60         -> CFG OK micfloor=-60        (fondo del microfono in dBFS, da -80 a -36)
 //   CFG MIC MEASURE              -> misura il fondo per 3 s (stare in silenzio), poi: CFG MIC fondo=-61 min=-63 max=-58 frames=75
 //   CFG SET VOLUME 7             -> CFG OK volume=7            (0 = muto, 1-10 in passi da 3 dB; 5 = 0 dB, 6-10 = guadagno fino a +15 dB)
@@ -85,8 +85,13 @@ constexpr size_t kMaxNodeText = 40;  // testo libero del sysop nel commento APRS
 constexpr size_t kMaxPeerHost = 63;  // lunghezza massima del nome o indirizzo dell'altro nodo / del reflector
 constexpr int kMinIdIntervalMin = 1;
 constexpr int kMaxIdIntervalMin = 10;
-constexpr int kMinPowerDbm = 2;   // limiti dell'SX1278 senza PA_BOOST
+constexpr int kMinPowerDbm = 2;   // limiti normali (PA_BOOST dell'SX1278): da 2 a 17 dBm a passi di 1 dBm
 constexpr int kMaxPowerDbm = 17;
+// Modo BOOST (04/12/2026): 20 dBm su tutte le schede (SX1278: PA_DAC, RadioLib setOutputPower(20)) e 22 dBm solo sulla radio SX1262.
+// Valori ammessi per la potenza: 2-17, 20, 22. Su una SX1278 il 22 salvato si trasmette a 20 (RadioLora::chipPower).
+constexpr int kBoostPowerDbm = 20;
+constexpr int kBoostPowerSx1262Dbm = 22;
+constexpr bool isValidPowerDbm(int dbm) { return (dbm >= kMinPowerDbm && dbm <= kMaxPowerDbm) || dbm == kBoostPowerDbm || dbm == kBoostPowerSx1262Dbm; }
 constexpr int kMinVolume = 0;  // muto
 constexpr int kMaxVolume = 10;  // +15 dB (il passo 5 e' 0 dB; vedi AudioBackEnd)
 constexpr int kDefaultVolume = 5;  // 0 dB

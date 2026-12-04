@@ -230,7 +230,7 @@
       </details>
       <label for="power" id="powerlabel">Potenza (dBm)</label>
       <input id="power" type="number" min="2" max="17" step="1" placeholder="10" disabled required>
-      <p class="hint" id="powerhint">Da 2 a 17 dBm.</p>
+      <p class="hint" id="powerhint">Da 2 a 17 dBm, oppure 20 dBm (BOOST) o 22 dBm (BOOST, solo con la radio SX1262).</p>
 
       <div data-modes="off rptrx">
       <label for="volume">Volume iniziale dell'altoparlante</label>
@@ -478,7 +478,7 @@
   $('fwver').addEventListener('change', applyVersion);
 
   // ---- Configurazione via Web Serial (comandi CFG, vedi docs/firmware.md) ----
-  const LIMITS = { freqMin: 430000, freqMax: 440000, pwrMin: 2, pwrMax: 17 };
+  const LIMITS = { freqMin: 430000, freqMax: 440000, pwrMin: 2, pwrMax: 17, pwrBoost: [20, 22] };  // 20 e 22 dBm: modo BOOST (il 22 solo con la radio SX1262)
   let port = null, writer = null, reader = null, closing = false;
   let waiters = [];   // risposte attese: { re, resolve, timer }
   let lastBoard = '';
@@ -548,7 +548,7 @@
   function roleShow() {
     const r = roleSeen ? $('role').value : 'off';  // senza ruolo (firmware vecchio, scheda non collegata) si vedono le impostazioni della stazione
     $('powerlabel').textContent = r === 'rptrx' ? 'Potenza della scheda TX (dBm)' : 'Potenza (dBm)';
-    $('powerhint').textContent = r === 'rptrx' ? 'Da 2 a 17 dBm. È la potenza con cui trasmette la TX: la RX non trasmette e gliela manda insieme al resto.' : 'Da 2 a 17 dBm.';
+    $('powerhint').textContent = r === 'rptrx' ? 'Da 2 a 17 dBm, oppure 20 (BOOST) o 22 (BOOST, solo SX1262). È la potenza con cui trasmette la TX: la RX non trasmette e gliela manda insieme al resto.' : 'Da 2 a 17 dBm, oppure 20 (BOOST) o 22 (BOOST, solo SX1262).';
     $('freqlabel').textContent = r === 'rptrx' ? 'Frequenza di ingresso (MHz)' : 'Frequenza (MHz)';
     $('freqhint').textContent = r === 'rptrx' ? "Da 430.000 a 440.000. È la frequenza su cui la scheda RX ascolta le stazioni (l'ingresso del ripetitore); l'uscita si imposta sulla scheda TX." : 'Da 430.000 a 440.000. Il valore predefinito è un segnaposto: scegli il canale con il band plan IARU Regione 1 / ARI. Le stazioni che si ascoltano devono usare la stessa frequenza.';
     const nd = r === 'node' || r === 'rptrx' || r === 'rpttx';   // nodo e ripetitore (RX e TX) lavorano solo in Standard (Codec2 3200): gli altri profili non si scelgono
@@ -896,7 +896,7 @@
       if (kd < LIMITS.freqMin || kd > LIMITS.freqMax) return { err: 'La frequenza del profilo Diretta deve essere tra 430.000 e 440.000 MHz.' };
     }
     const pw = Number($('power').value);
-    if (!Number.isInteger(pw) || pw < LIMITS.pwrMin || pw > LIMITS.pwrMax) return { err: 'La potenza deve essere un numero intero da 2 a 17 dBm.' };
+    if (!Number.isInteger(pw) || !((pw >= LIMITS.pwrMin && pw <= LIMITS.pwrMax) || LIMITS.pwrBoost.includes(pw))) return { err: 'La potenza deve essere da 2 a 17 dBm, oppure 20 dBm (BOOST) o 22 dBm (BOOST, solo radio SX1262).' };
     const vol = Number($('volume').value);
     if ($('volume').value === '' || !Number.isInteger(vol) || vol < 0 || vol > 10) return { err: 'Il volume deve essere un numero intero da 0 a 10.' };
     const fl = Number($('micfloor').value);

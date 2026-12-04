@@ -142,6 +142,8 @@ static void testControl() {
   CHECK(c.apply({kSysopPower, 14, 7}, 0, fx, data) == kSysopOk && fx.power == 14 && c.power() == 14);
   CHECK(c.apply({kSysopPower, 18, 8}, 0, fx, data) == kSysopBadParam && c.power() == 14 && fx.power == -1);
   CHECK(c.apply({kSysopPower, 1, 9}, 0, fx, data) == kSysopBadParam);
+  CHECK(c.apply({kSysopPower, 20, 10}, 0, fx, data) == kSysopOk && c.power() == 20);  // BOOST
+  CHECK(c.apply({kSysopPower, 21, 11}, 0, fx, data) == kSysopBadParam && c.power() == 20);
   // altri comandi e sconosciuto
   CHECK(c.apply({kSysopRestart, 0, 10}, 0, fx, data) == kSysopOk && fx.restart);
   CHECK(c.apply({kSysopIdentify, 0, 11}, 0, fx, data) == kSysopOk && fx.identify && !fx.restart);

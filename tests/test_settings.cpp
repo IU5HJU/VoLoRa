@@ -614,13 +614,17 @@ void testSetPower() {
   CHECK(f.run("CFG SET POWER 2") == ConsoleResult::Ok && f.st.data.powerDbm == 2);
   CHECK(f.run("CFG SET POWER 17") == ConsoleResult::Ok && f.st.data.powerDbm == 17);
   CHECK(strcmp(f.reply, "CFG OK power=17") == 0);
-  const char* bad[] = {"CFG SET POWER 1", "CFG SET POWER 18", "CFG SET POWER 20", "CFG SET POWER -5",
+  const char* bad[] = {"CFG SET POWER 1", "CFG SET POWER 18", "CFG SET POWER 19", "CFG SET POWER 21", "CFG SET POWER 23", "CFG SET POWER -5",
                        "CFG SET POWER x", "CFG SET POWER 10.5", "CFG SET POWER 99999"};
   for (const char* b : bad) {
     CHECK(f.run(b) == ConsoleResult::Error);
     CHECK(strncmp(f.reply, "CFG ERR power", 13) == 0);
   }
   CHECK(f.st.data.powerDbm == 17);
+  // Modo BOOST: 20 dBm per tutte le schede, 22 dBm per la radio SX1262
+  CHECK(f.run("CFG SET POWER 20") == ConsoleResult::Ok && f.st.data.powerDbm == 20);
+  CHECK(f.run("CFG SET POWER 22") == ConsoleResult::Ok && f.st.data.powerDbm == 22);
+  CHECK(isValidPowerDbm(2) && isValidPowerDbm(17) && isValidPowerDbm(20) && isValidPowerDbm(22) && !isValidPowerDbm(18) && !isValidPowerDbm(21) && !isValidPowerDbm(1));
 }
 
 void testSetVolume() {

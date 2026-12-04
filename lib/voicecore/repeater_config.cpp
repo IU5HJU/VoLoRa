@@ -66,7 +66,7 @@ bool decodeTxConfig(const uint8_t* d, size_t n, TxConfig& c) {
       if (b != 0) return false;
   }
   if (t.profile >= kProfileCount || !isValidCallsign(t.callsign)) return false;
-  if (t.powerDbm < kMinPowerDbm || t.powerDbm > kMaxPowerDbm) return false;
+  if (!isValidPowerDbm(t.powerDbm)) return false;
   if (t.idIntervalMin < kMinIdIntervalMin || t.idIntervalMin > kMaxIdIntervalMin) return false;
   if (t.freqOutKhz < kMinFreqKhz || t.freqOutKhz > kMaxFreqKhz) return false;
   c = t;

@@ -2,6 +2,7 @@
 
 #include <cstring>
 
+#include "settings.h"
 #include "sha256.h"
 
 namespace lcr {
@@ -174,7 +175,7 @@ SysopResult RepeaterControl::apply(const SysopCommand& c, uint32_t nowMs, Effect
       fx.identify = true;
       break;
     case kSysopPower:
-      if (static_cast<int>(c.param) < minPower_ || static_cast<int>(c.param) > maxPower_) {
+      if (!isValidPowerDbm(static_cast<int>(c.param))) {
         r = kSysopBadParam;
         break;
       }
