@@ -818,7 +818,7 @@ static void sysopOpenList(uint32_t now) {
   if (!mcPicker.open(mcItems, n < lcr::ChoicePicker::kMaxItems ? n : lcr::ChoicePicker::kMaxItems, now)) mcStage = McStage::None;
 }
 
-// Voce "Potenza": 17, 14 o 10 dBm (gli stessi passi dei comandi Sysop), valida in tutti i modi; la voce in uso e' segnata con *
+// Voce "Potenza": 17, 14, 10 o 2 dBm, valida in tutti i modi; la voce in uso e' segnata con *
 static char powerLabels[lcr::kMenuPowerStepCount][12];
 static void powerOpenList(uint32_t now) {
   for (size_t i = 0; i < lcr::kMenuPowerStepCount; i++) {
