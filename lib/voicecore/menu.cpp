@@ -13,6 +13,7 @@ const MenuItem* defaultMenuItems(size_t& count, bool sysopMode) {
       {"Invia testo", kMenuTextId, true},
       {"MeshCom", kMenuMeshId, true},
       {"MeshCom ascolto", kMenuMeshListenId, true},
+      {"Potenza", kMenuPowerId, true},
       {"Wi-Fi", kMenuWifiId, true},
   };
   // Modo Sysop: "Comandi Sysop" si AGGIUNGE a "Invia testo" (i testi predefiniti restano: il sysop e' anche un operatore che manda messaggi)
@@ -25,6 +26,7 @@ const MenuItem* defaultMenuItems(size_t& count, bool sysopMode) {
       {"Comandi Sysop", kMenuSysopId, true},
       {"MeshCom", kMenuMeshId, true},
       {"MeshCom ascolto", kMenuMeshListenId, true},
+      {"Potenza", kMenuPowerId, true},
       {"Wi-Fi", kMenuWifiId, true},
   };
   count = sysopMode ? sizeof(kSysopItems) / sizeof(kSysopItems[0]) : sizeof(kItems) / sizeof(kItems[0]);

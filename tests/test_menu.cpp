@@ -48,7 +48,7 @@ static void testGesture() {
 static void testMenu() {
   size_t n = 0;
   const MenuItem* items = defaultMenuItems(n);
-  CHECK(n == 8);
+  CHECK(n == 9);
   // i tre profili si chiamano "Modo ...": Standard (id 2, Codec2 3200), Range (id 0, Codec2 1200), Messaggio (id 1); le altre voci no
   CHECK(strcmp(items[0].label, "Modo Standard") == 0 && items[0].id == 2);
   CHECK(strcmp(items[1].label, "Modo Range") == 0 && items[1].id == 0);
@@ -60,14 +60,16 @@ static void testMenu() {
     size_t ns = 0;
     const MenuItem* sy = defaultMenuItems(ns, true);
     CHECK(ns == n + 1);
-    bool text = false, sysop = false, mesh = false, wifi = false;
+    bool text = false, sysop = false, mesh = false, wifi = false, power = false;
     for (size_t i = 0; i < ns; i++) {
       CHECK(strlen(sy[i].label) <= 16 && sy[i].enabled);
       if (sy[i].id == kMenuTextId) text = true;
       if (sy[i].id == kMenuSysopId) sysop = true;
       if (sy[i].id == kMenuMeshId) mesh = true;
       if (sy[i].id == kMenuWifiId) wifi = true;
+      if (sy[i].id == kMenuPowerId) power = true;
     }
+    CHECK(power);                                                                       // "Potenza" c'e' anche con il modo Sysop
     CHECK(text && sysop && mesh && wifi);                                               // i testi restano, i comandi si aggiungono
     CHECK(sy[4].id == kMenuTextId && sy[5].id == kMenuSysopId);                         // "Invia testo" e subito dopo "Comandi Sysop"
     for (size_t i = 0; i < 4; i++) CHECK(sy[i].id == items[i].id);                      // i profili sono gli stessi di prima
@@ -82,7 +84,7 @@ static void testMenu() {
   // Si apre sulla voce in uso (Range, id 0).
   CHECK(m.open(0, 0));
   CHECK(m.isOpen() && m.selectedIndex() == 1);
-  // Range -> Messaggio -> Diretta -> Invia testo -> MeshCom -> MeshCom ascolto -> Wi-Fi -> Standard -> Range
+  // Range -> Messaggio -> Diretta -> Invia testo -> MeshCom -> MeshCom ascolto -> Potenza -> Wi-Fi -> Standard -> Range
   m.next(100);
   CHECK(m.selectedIndex() == 2 && m.item(2).id == 1);
   m.next(110);
@@ -93,8 +95,10 @@ static void testMenu() {
   CHECK(m.selectedIndex() == 5 && m.item(5).id == kMenuMeshId);  // MeshCom (escursione)
   m.next(128);
   CHECK(m.selectedIndex() == 6 && m.item(6).id == kMenuMeshListenId);  // MeshCom ascolto
+  m.next(129);
+  CHECK(m.selectedIndex() == 7 && m.item(7).id == kMenuPowerId);  // Potenza
   m.next(130);
-  CHECK(m.selectedIndex() == 7 && m.item(7).id == kMenuWifiId);
+  CHECK(m.selectedIndex() == 8 && m.item(8).id == kMenuWifiId);
   m.next(150);
   CHECK(m.selectedIndex() == 0);
   m.next(200);
@@ -137,9 +141,15 @@ static void testMenu() {
   m.next(750);
   m.next(760);
   m.next(765);
+  m.next(766);
   m.next(768);
   o = m.confirm(770);
   CHECK(o.kind == K::Selected && o.id == kMenuWifiId);
+  CHECK(m.open(1, 772));  // Potenza: da Messaggio sono cinque passi
+  for (int i = 0; i < 5; i++) m.next(773 + i);
+  o = m.confirm(780);
+  CHECK(o.kind == K::Selected && o.id == kMenuPowerId);
+  CHECK(kMenuPowerStepCount == 3 && kMenuPowerSteps[0] == 17 && kMenuPowerSteps[1] == 14 && kMenuPowerSteps[2] == 10);
   // Dallo Standard (id 2, in cima) si va al Range con un tocco
   CHECK(m.open(2, 800));
   CHECK(m.selectedIndex() == 0);

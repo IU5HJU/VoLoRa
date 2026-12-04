@@ -1000,3 +1000,9 @@ La RX del ripetitore (`471ac35`) collegata al Wi-Fi di casa: l'operatore ha rica
 - Aggiunti alla pagina (nodo e RX del ripetitore): validazione (SSID 0-15, testo ≤ 40 caratteri ASCII, SSID > 0 solo con la posizione) e invio `NODESSID` / `NODETEXT` / `QTH`. Dopo la modifica, per nodo, RX, TX e stazione non resta nessun campo della pagina della scheda assente dall'altra (a parte il nome del nodo, solo sul sito).
 - **Provato sul PC:** 412 controlli della pagina con la scheda finta, 0 falliti (scenari nuovi per il nodo con APRS e per il firmware vecchio). **Da provare con una scheda vera.**
 
+
+## 04/12/2026: voce «Potenza» nel menu della scheda
+
+- Richiesta dell'operatore: cambiare dal menu OLED la potenza, comune a tutti i modi, con i passi di quella del nodo.
+- Aggiunta la voce **Potenza** (prima di Wi-Fi) con la scelta **17, 14, 10 dBm** (gli stessi passi di «POTENZA» nei comandi Sysop). Alla conferma la potenza si salva come `CFG SET POWER` e si applica subito alla radio, senza riavvio; la prova di potenza la rimette alla fine al valore scelto. Il riavvio non viene richiesto dalla pagina della scheda (valore «in uso» allineato).
+- **Provato sul PC:** `tests/test_menu.cpp` (116 controlli, 0 falliti: posizione della voce con e senza modo Sysop, passi 17/14/10). **Non provato su scheda:** la scelta dal display, l'applicazione alla radio (`[menu] potenza N dBm scelta e applicata`) e il salvataggio dopo il riavvio restano da verificare; il firmware non è stato compilato qui (nessun PlatformIO nell'ambiente), la compilazione la fa la Build di GitHub.

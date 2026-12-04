@@ -287,6 +287,8 @@ class SettingsConsole {
   const RadioTestRequest& radioTestRequest() const { return radioTest_; }
   // Allinea lo stato quando la prova viene attivata o disattivata da tre clic sul PTT.
   void setTestMode(bool on) { testMode_ = on; }
+  // La potenza scelta dal menu a bordo si applica subito alla radio: allinea il valore "in uso" (senza, la scheda chiederebbe il riavvio).
+  void setActivePower(int dbm) { active_.powerDbm = dbm; }
 
  private:
   ConsoleResult get(char* reply, size_t cap);

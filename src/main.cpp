@@ -71,7 +71,7 @@ static lcr::Menu* menu = nullptr;
 static lcr::MenuFlow* menuFlow = nullptr;
 static lcr::TextPicker textPicker;  // voce "Invia testo" del menu
 // Voce "MeshCom" del menu (escursione sulla rete di testo): prima si sceglie il testo (o il solo ascolto), poi il destinatario.
-enum class McStage { None, Text, Dest, Sysop };
+enum class McStage { None, Text, Dest, Sysop, Power };
 static lcr::ChoicePicker mcPicker;
 static McStage mcStage = McStage::None;
 static const char* mcItems[lcr::ChoicePicker::kMaxItems];
@@ -818,6 +818,46 @@ static void sysopOpenList(uint32_t now) {
   if (!mcPicker.open(mcItems, n < lcr::ChoicePicker::kMaxItems ? n : lcr::ChoicePicker::kMaxItems, now)) mcStage = McStage::None;
 }
 
+// Voce "Potenza": 17, 14 o 10 dBm (gli stessi passi dei comandi Sysop), valida in tutti i modi; la voce in uso e' segnata con *
+static char powerLabels[lcr::kMenuPowerStepCount][12];
+static void powerOpenList(uint32_t now) {
+  for (size_t i = 0; i < lcr::kMenuPowerStepCount; i++) {
+    snprintf(powerLabels[i], sizeof(powerLabels[i]), "%d dBm%s", lcr::kMenuPowerSteps[i], lcr::kMenuPowerSteps[i] == settings.powerDbm ? " *" : "");
+    mcItems[i] = powerLabels[i];
+    mcSlots[i] = lcr::kMenuPowerSteps[i];
+  }
+  ui.setChoiceTitle("POTENZA");
+  mcStage = McStage::Power;
+  if (!mcPicker.open(mcItems, lcr::kMenuPowerStepCount, now)) mcStage = McStage::None;
+}
+
+// Potenza scelta: si salva (come CFG SET POWER) e si applica subito alla radio, senza riavvio
+static void powerChosen(int dbm) {
+  char reply[96];
+  char line[24];
+  snprintf(line, sizeof(line), "CFG SET POWER %d", dbm);
+  if (console->handleLine(line, reply, sizeof(reply)) != lcr::ConsoleResult::Ok) {
+    Serial.printf("[menu] ERRORE: potenza non salvata (%s)\n", reply);
+    ui.showMessage("ERRORE", "Salvataggio fallito");
+    delay(2000);
+    return;
+  }
+  if (!radio.setPower(dbm)) {
+    Serial.printf("[menu] ATTENZIONE: la radio non ha accettato %d dBm (salvata, vale dal riavvio)\n", dbm);
+    ui.showMessage("POTENZA SALVATA", "vale dal riavvio");
+    delay(1500);
+    return;
+  }
+  settings.powerDbm = dbm;
+  console->setActivePower(dbm);
+  node->setSweepRestoreDbm(dbm);
+  Serial.printf("[menu] potenza %d dBm scelta e applicata\n", dbm);
+  char shown[16];
+  snprintf(shown, sizeof(shown), "%d dBm", dbm);
+  ui.showMessage("POTENZA", shown);
+  delay(1000);
+}
+
 static void mcStart(const char* text, const char* dest, uint32_t now) {
   // Oltre ai messaggi diretti a noi si vedono quelli dei gruppi impostati tra i destinatari (le risposte ai nostri QRV)
   const char* groups[lcr::kMcDestSlots];
@@ -833,6 +873,11 @@ static void mcStart(const char* text, const char* dest, uint32_t now) {
 // Scelta confermata: nello stadio del testo, poi in quello del destinatario
 static void mcChosen(size_t index, uint32_t now) {
   const lcr::Settings& st = console->stored();
+  if (mcStage == McStage::Power) {
+    mcStage = McStage::None;
+    powerChosen(mcSlots[index]);
+    return;
+  }
   if (mcStage == McStage::Sysop) {
     mcStage = McStage::None;
     size_t n = 0;
@@ -964,6 +1009,9 @@ void loop() {
       ui.refresh();
     } else if (act.outcome.id == lcr::kMenuMeshListenId) {
       mcStart(nullptr, nullptr, now);  // solo ascolto, per il tempo di CFG SET MCWINDOW
+      ui.refresh();
+    } else if (act.outcome.id == lcr::kMenuPowerId) {
+      powerOpenList(now);
       ui.refresh();
     } else if (act.outcome.id == lcr::kMenuSysopId) {
       sysopOpenList(now);

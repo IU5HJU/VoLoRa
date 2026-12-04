@@ -68,6 +68,9 @@ class VoiceNode {
     cfg_.sendPosition = send;
   }
 
+  // Potenza scelta dal menu a bordo: la prova di potenza la rimette alla fine (vedi sweepRestoreDbm).
+  void setSweepRestoreDbm(int dbm) { cfg_.sweepRestoreDbm = dbm; }
+
   // Prova di collegamento (non persistente): con la prova attiva il PTT trasmette frame di prova
   // invece della voce, e dopo aver ricevuto una prova la scheda risponde con il risultato.
   // Nel profilo Messaggio la prova di collegamento non c'e' (12 s di frame a SF12 sarebbero circa 17 minuti in aria).

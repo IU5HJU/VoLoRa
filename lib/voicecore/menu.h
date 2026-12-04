@@ -29,6 +29,10 @@ constexpr uint8_t kMenuSysopId = 103;
 constexpr uint8_t kMenuMeshId = 102;
 // Voce "MeshCom ascolto": come MeshCom ma senza inviare nessun testo, solo ascolto per il tempo impostato (CFG SET MCWINDOW). Non e' un profilo.
 constexpr uint8_t kMenuMeshListenId = 104;
+// Voce "Potenza": sceglie la potenza di trasmissione (17, 14 o 10 dBm, come i comandi al ripetitore), valida in tutti i modi e subito, senza riavvio. Non e' un profilo.
+constexpr uint8_t kMenuPowerId = 105;
+constexpr int kMenuPowerSteps[] = {17, 14, 10};  // dBm: gli stessi passi di "POTENZA" nei comandi Sysop (sysop.cpp)
+constexpr size_t kMenuPowerStepCount = sizeof(kMenuPowerSteps) / sizeof(kMenuPowerSteps[0]);
 
 struct MenuItem {
   const char* label;  // testo sul display (al massimo 10 caratteri a testo grande)
@@ -36,7 +40,7 @@ struct MenuItem {
   bool enabled;       // false: si vede ma non si puo' scegliere (per esempio un profilo non ancora disponibile)
 };
 
-// Le voci del menu: Standard, Range, Messaggio, Diretta, Invia testo, MeshCom (escursione), MeshCom ascolto e Wi-Fi (configurazione).
+// Le voci del menu: Standard, Range, Messaggio, Diretta, Invia testo, MeshCom (escursione), MeshCom ascolto, Potenza e Wi-Fi (configurazione).
 // sysopMode: dopo "Invia testo" c'e' anche "Comandi Sysop" (i testi non si perdono).
 const MenuItem* defaultMenuItems(size_t& count, bool sysopMode = false);
 
