@@ -89,6 +89,7 @@ constexpr int kMinPowerDbm = 2;   // limiti normali (PA_BOOST dell'SX1278): da 2
 constexpr int kMaxPowerDbm = 17;
 // Modo BOOST (04/12/2026): 20 dBm su tutte le schede (SX1278: PA_DAC, RadioLib setOutputPower(20)) e 22 dBm solo sulla radio SX1262.
 // Valori ammessi per la potenza: 2-17, 20, 22. Su una SX1278 il 22 salvato si trasmette a 20 (RadioLora::chipPower).
+// La potenza BOOST non resta dopo il riavvio: loadSettings la riporta a kMaxPowerDbm (17). Si usa solo per brevi periodi (display: avviso, nessun limite).
 constexpr int kBoostPowerDbm = 20;
 constexpr int kBoostPowerSx1262Dbm = 22;
 constexpr bool isValidPowerDbm(int dbm) { return (dbm >= kMinPowerDbm && dbm <= kMaxPowerDbm) || dbm == kBoostPowerDbm || dbm == kBoostPowerSx1262Dbm; }

@@ -160,6 +160,11 @@ Settings loadSettings(ISettingsStorage& storage, const Settings& defaults, LoadS
     return defaults;
   }
   if (status) *status = LoadStatus::Loaded;
+  // Modo BOOST: le potenze sopra 17 dBm (20, 22) valgono fino al riavvio. All'avvio tornano a 17 e il 17 si salva, cosi' anche CFG GET lo dice.
+  if (s.powerDbm > kMaxPowerDbm) {
+    s.powerDbm = kMaxPowerDbm;
+    storage.save(s);
+  }
   return s;
 }
 

@@ -492,6 +492,14 @@ void testLoad() {
   LoadStatus ls = LoadStatus::Loaded;
   CHECK(loadSettings(st, kDefaults, &ls) == kDefaults);
   CHECK(ls == LoadStatus::Invalid);
+  // Modo BOOST: 20 e 22 dBm tornano a 17 al riavvio (e il 17 si salva); 17 e meno restano
+  for (int boost : {20, 22}) {
+    st.data = make("IU5HJU", 434000, boost);
+    LoadStatus bs = LoadStatus::Empty;
+    CHECK(loadSettings(st, kDefaults, &bs).powerDbm == 17 && bs == LoadStatus::Loaded && st.data.powerDbm == 17);
+  }
+  st.data = make("IU5HJU", 434000, 14);
+  CHECK(loadSettings(st, kDefaults).powerDbm == 14 && st.data.powerDbm == 14);
 }
 
 void testNotCommand() {

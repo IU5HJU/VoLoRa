@@ -819,14 +819,16 @@ static void sysopOpenList(uint32_t now) {
 }
 
 // Voce "Potenza": 22 (solo SX1262) e 20 dBm in modo BOOST, 17, 14, 10 o 2 dBm, valida in tutti i modi; la voce in uso e' segnata con *
-static char powerLabels[lcr::kMenuPowerStepCount][12];
+static char powerLabels[lcr::kMenuPowerStepCount][28];
 static void powerOpenList(uint32_t now) {
   size_t n = 0;
   for (size_t i = 0; i < lcr::kMenuPowerStepCount; i++) {
 #if !defined(RADIO_SX1262)
     if (lcr::kMenuPowerSteps[i] == lcr::kBoostPowerSx1262Dbm) continue;  // i 22 dBm solo con la radio SX1262
 #endif
-    snprintf(powerLabels[n], sizeof(powerLabels[n]), "%d dBm%s", lcr::kMenuPowerSteps[i], lcr::kMenuPowerSteps[i] == settings.powerDbm ? " *" : "");
+    // 20 e 22 dBm: avviso sul display (solo brevi periodi, al riavvio si torna a 17); nessun limite di tempo
+    snprintf(powerLabels[n], sizeof(powerLabels[n]), "%d dBm%s%s", lcr::kMenuPowerSteps[i], lcr::kMenuPowerSteps[i] > lcr::kMaxPowerDbm ? " solo brevi" : "",
+             lcr::kMenuPowerSteps[i] == settings.powerDbm ? " *" : "");
     mcItems[n] = powerLabels[n];
     mcSlots[n++] = lcr::kMenuPowerSteps[i];
   }
@@ -858,8 +860,13 @@ static void powerChosen(int dbm) {
   Serial.printf("[menu] potenza %d dBm scelta e applicata\n", dbm);
   char shown[16];
   snprintf(shown, sizeof(shown), "%d dBm", dbm);
-  ui.showMessage("POTENZA", shown);
-  delay(1000);
+  if (dbm > lcr::kMaxPowerDbm) {  // BOOST: solo un avviso, nessuna limitazione
+    ui.showMessage(shown, "SOLO BREVI PERIODI");
+    delay(2500);
+  } else {
+    ui.showMessage("POTENZA", shown);
+    delay(1000);
+  }
 }
 
 static void mcStart(const char* text, const char* dest, uint32_t now) {
