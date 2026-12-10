@@ -14,23 +14,29 @@ import render_display as rd  # noqa: E402
 
 CANALI = [("FI-MM", 433475), ("EMPOLI", 433620), ("IU5SEK", 433225), ("VALDARNO", 434100), None]  # None = posto vuoto
 BASE = 433475  # frequenza di base (di partenza tutte a 433.475)
-rd.BADGES["F"] = ["XXXXXXXXXX", "XXXXXXXXXX", "XX........", "XX........", "XXXXXXXX..", "XXXXXXXX..", "XX........", "XX........", "XX........"]
-rd.BADGES["P"] = ["XXXXXXXX..", "XXXXXXXXX.", "XX.....XXX", "XX.....XXX", "XXXXXXXXX.", "XXXXXXXX..", "XX........", "XX........", "XX........"]
 
 
 def riga(nome, khz):
     return f"{nome:<8} {khz // 1000}.{khz % 1000:03d}"
 
 
-def con_lettera(o, lettera):
-    """Sostituisce la lettera in alto a destra (draw_menu disegna sempre la S)."""
-    for y in range(9):
-        for x in range(10):
-            o.px[y][118 + x] = False
-    for y, r in enumerate(rd.BADGES[lettera]):
-        for x, ch in enumerate(r):
-            if ch == "X":
-                o.px[y][118 + x] = True
+def con_lettera(o, sigla):
+    """Sigla del modo in alto a destra al posto della lettera di draw_main/draw_menu: D, R, M in grassetto (glifi 10x9 di render_display),
+    MR (Memoria) in grassetto con due glifi, RPT con il carattere normale 5x7 (3 caratteri = 18 punti, cosi' entra)."""
+    for y in range(10):
+        for x in range(106, 128):
+            o.px[y][x] = False
+    if sigla == "RPT":
+        o.set_size(1)
+        o.set_cursor(128 - 18, 0)
+        o.write("RPT")
+        return o
+    x0 = 128 - 10 * len(sigla) - (len(sigla) - 1)
+    for i, ch in enumerate(sigla):
+        for y, r in enumerate(rd.BADGES[ch]):
+            for x, c in enumerate(r):
+                if c == "X":
+                    o.px[y][x0 + i * 11 + x] = True
     return o
 
 
@@ -43,19 +49,26 @@ def etichette():
 def schermate(font):
     menu = ["Modo Diretta", "Modo Memoria", "Modo RPT", "Modo Range", "Modo Messaggio", "Invia testo", "MeshCom", "MeshCom ascolto", "Potenza", "Wi-Fi"]
     voci = etichette()
+    riposo = lambda sigla, riga38, freq="433.475": con_lettera(rd.draw_main(font, "ASCOLTO", riga38, "Premi PTT per parlare", freq=freq), sigla)
     return [
-        ("1  Menu principale", "Nuovo ordine: Modo Diretta, Modo Memoria, Modo RPT (ex Standard), poi Range e Messaggio. In uso: Memoria (*).",
-         con_lettera(rd.draw_menu(font, menu, 1, 1), "F")),
+        ("1  Menu principale", "Nuovo ordine: Modo Diretta, Modo Memoria, Modo RPT (ex Standard), poi Range e Messaggio. In uso: Memoria (*), sigla MR.",
+         con_lettera(rd.draw_menu(font, menu, 1, 1), "MR")),
         ("2  Sottomenu Modo Memoria", "I cinque canali con etichetta di 8 caratteri, TX e RX sulla stessa frequenza. Si apre sulla voce in uso (*); qui il cursore e' sceso su EMPOLI.",
-         con_lettera(rd.draw_menu(font, voci, 2, 0), "F")),
+         con_lettera(rd.draw_menu(font, voci, 2, 0), "MR")),
         ("3  Fine dell'elenco", "Il posto vuoto si vede ma non si sceglie (si imposta da pagina o da CFG SET MEM). In fondo Indietro, che riapre il menu su Modo Memoria.",
-         con_lettera(rd.draw_menu(font, voci, 5, 0), "F")),
+         con_lettera(rd.draw_menu(font, voci, 5, 0), "MR")),
         ("4  Dopo la conferma", "Il canale vale subito, senza riavvio, e si ricorda anche allo spegnimento.",
          rd.show_message(font, "MEMORIA", "FI-MM  433.475 MHz")),
-        ("5  A riposo in Memoria", "Lettera F in alto a destra (proposta), frequenza del canale e sua etichetta sulla riga libera. Voce Standard in simplex: niente shift.",
-         rd.draw_main(font, "ASCOLTO", "Canale: FI-MM", "Premi PTT per parlare", badge="F", freq="433.475")),
-        ("6  A riposo in RPT", "Modo RPT (ex Standard): ascolta sulla frequenza e trasmette spostata dello shift per le coppie dei ripetitori. Lettera P (proposta).",
-         rd.draw_main(font, "ASCOLTO", "RPT shift -7.600", "Premi PTT per parlare", badge="P", freq="433.475")),
+        ("5  A riposo in Memoria", "Sigla MR in grassetto, frequenza del canale e sua etichetta sulla riga libera. Voce Standard in simplex: niente shift.",
+         riposo("MR", "Canale: FI-MM")),
+        ("6  A riposo in RPT", "Modo RPT (ex Standard): sigla RPT in carattere normale (18 punti, in grassetto non entrerebbe). Trasmette spostata dello shift per le coppie dei ripetitori.",
+         riposo("RPT", "RPT shift -7.600")),
+        ("7  A riposo in Diretta", "Modo Diretta: sigla D in grassetto. Simplex, frequenza propria (di partenza 433.475).",
+         riposo("D", "Simplex")),
+        ("8  A riposo in Range", "Modo Range: sigla R in grassetto. Frequenza legata alla Diretta.",
+         riposo("R", "Range (come Diretta)")),
+        ("9  A riposo in Messaggio", "Modo Messaggio: sigla M in grassetto. Frequenza legata alla Diretta.",
+         riposo("M", "Messaggio (come Dir.)")),
     ]
 
 
