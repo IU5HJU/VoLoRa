@@ -61,7 +61,7 @@ static void testDecodeRejects() {
   uint8_t x[kTxConfigBytes];
   memcpy(x, b, sizeof(x)); x[0] = 2; CHECK(!decodeTxConfig(x, sizeof(x), d));          // versione
   memcpy(x, b, sizeof(x)); x[1] = kProfileCount; CHECK(!decodeTxConfig(x, sizeof(x), d));  // profilo
-  memcpy(x, b, sizeof(x)); x[2] = 1; CHECK(!decodeTxConfig(x, sizeof(x), d));          // potenza sotto il minimo
+  memcpy(x, b, sizeof(x)); x[2] = 0xF5;  /* -11 */ CHECK(!decodeTxConfig(x, sizeof(x), d));          // potenza sotto il minimo (-9)
   memcpy(x, b, sizeof(x)); x[2] = 18; CHECK(!decodeTxConfig(x, sizeof(x), d));         // sopra il massimo
   memcpy(x, b, sizeof(x)); x[3] = 0; CHECK(!decodeTxConfig(x, sizeof(x), d));          // identificativo
   memcpy(x, b, sizeof(x)); x[3] = 11; CHECK(!decodeTxConfig(x, sizeof(x), d));
