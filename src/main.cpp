@@ -819,7 +819,7 @@ static void sysopOpenList(uint32_t now) {
 }
 
 // Voce "Potenza" (struttura del menu Potenza del V3): BOOST in cima (22 solo SX1262, 20), poi 17 (massima), 14, 10, 7, 5, 2 e, sulla SX1262, fino a -9 (minima),
-// in fondo "Indietro"; la voce in uso e' segnata con *. 20 e 22 dBm: avviso sul display (solo brevi periodi, al riavvio si torna a 17), nessun limite.
+// in fondo "Indietro"; la voce in uso e' segnata con *. Scritta BOOST sul 22 (SX1262) o sul 20 (SX1278), non sul 20 della SX1262. 20 e 22 dBm: avviso sul display (solo brevi periodi, al riavvio si torna a 17), nessun limite.
 static constexpr int kPowerBackSlot = 1000;
 static char powerLabels[lcr::ChoicePicker::kMaxItems][28];
 static void powerOpenList(uint32_t now) {
@@ -834,7 +834,8 @@ static void powerOpenList(uint32_t now) {
   size_t n = 0, start = 0;
   for (size_t i = 0; i < nc && n < lcr::ChoicePicker::kMaxItems - 1; i++) {
     const int d = choices[i];
-    const char* note = d > lcr::kMaxPowerDbm ? " solo brevi" : (d == lcr::kMaxPowerDbm ? " (massima)" : (d == minDbm ? " (minima)" : ""));
+    // "BOOST" sulla potenza piu' alta (22 sulla SX1262, 20 sulla SX1278); il 20 della SX1262 e' senza scritta. L'avviso "solo brevi periodi" compare alla conferma di 20 e 22.
+    const char* note = (i == 0 && d > lcr::kMaxPowerDbm) ? " BOOST" : (d == lcr::kMaxPowerDbm ? " (massima)" : (d == minDbm ? " (minima)" : ""));
     snprintf(powerLabels[n], sizeof(powerLabels[n]), "%d dBm%s%s", d, note, d == settings.powerDbm ? " *" : "");
     mcItems[n] = powerLabels[n];
     if (d == settings.powerDbm) start = n;  // si apre sulla voce in uso
