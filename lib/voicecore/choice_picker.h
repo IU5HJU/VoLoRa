@@ -14,7 +14,7 @@ namespace lcr {
 
 class ChoicePicker {
  public:
-  static constexpr size_t kMaxItems = 10;
+  static constexpr size_t kMaxItems = 16;
   struct Actions {
     bool redraw = false;
     MenuBeep beep = MenuBeep::None;
@@ -25,7 +25,8 @@ class ChoicePicker {
 
   bool isOpen() const { return open_; }
   // Apre sulla prima voce. items: puntatori a stringhe che devono restare valide finche' e' aperto. false se n == 0.
-  bool open(const char* const* items, size_t n, uint32_t nowMs);
+  // start: voce da cui partire (di base la prima; oltre l'ultima si parte dalla prima).
+  bool open(const char* const* items, size_t n, uint32_t nowMs, size_t start = 0);
   Actions update(PttButton::Event ptt, ButtonGesture::Event vol, bool nodeIdle, uint32_t nowMs);
   void cancel() { open_ = false; }
 

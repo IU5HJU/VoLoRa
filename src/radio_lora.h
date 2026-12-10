@@ -30,12 +30,12 @@ class RadioLora : public lcr::IRadio {
   // Parametri di un profilo qualsiasi alla frequenza data (il ripetitore alterna voce e messaggi), poi di nuovo in ascolto.
   bool setParams(const lcr::Profile& prof, uint32_t freqKhz) override;
   bool setPower(int dbm) override { return radio_->setOutputPower(chipPower(dbm)) == RADIOLIB_ERR_NONE; }
-  // Potenza ammessa dal chip: l'SX1278 arriva a 17 dBm e, in modo BOOST (PA_DAC), a 20; l'SX1262 a 22. Un 22 salvato su una SX1278 diventa 20.
+  // Potenza ammessa dal chip: l'SX1278 va da 2 a 17 dBm e, in modo BOOST (PA_DAC), 20; l'SX1262 da -9 a 22. Su una SX1278 un 22 salvato diventa 20 e un valore sotto 2 diventa 2.
   static int8_t chipPower(int dbm) {
 #if defined(RADIO_SX1262)
     return static_cast<int8_t>(dbm);
 #else
-    return static_cast<int8_t>(dbm > lcr::kMaxPowerDbm ? lcr::kBoostPowerDbm : dbm);
+    return static_cast<int8_t>(dbm > lcr::kMaxPowerDbm ? lcr::kBoostPowerDbm : (dbm < lcr::kMinPowerDbm ? lcr::kMinPowerDbm : dbm));
 #endif
   }
 

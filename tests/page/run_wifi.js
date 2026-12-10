@@ -103,7 +103,7 @@ function handle0(line) {
     if (k === 'gps' && st.board !== 'tbeam') return 'CFG ERR gps questa scheda non ha il GPS';
     if (k === 'role') { st.cfg.role = t[3].toLowerCase(); return 'CFG OK role=' + st.cfg.role; }
     if (k === 'freqout' && !(+t[3] >= 430 && +t[3] <= 440)) return 'CFG ERR freqout 430-440';
-    if (k === 'power' && !((+t[3] >= 2 && +t[3] <= 17) || +t[3] === 20 || +t[3] === 22)) return 'CFG ERR power da 2 a 17';
+    if (k === 'power' && !((+t[3] >= -9 && +t[3] <= 17) || +t[3] === 20 || +t[3] === 22)) return 'CFG ERR power da 2 a 17';
     if (st.drop !== k) st.cfg[k] = k === 'callsign' ? t[3].toUpperCase() : t[3];
     return 'CFG OK ' + k + '=' + t[3];
   }

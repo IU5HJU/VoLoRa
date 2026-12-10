@@ -65,7 +65,7 @@ details{margin-top:.8rem}summary{font-weight:600;cursor:pointer}
 <label for="freqdir">Frequenza Diretta (MHz)</label><input id="freqdir" inputmode="decimal" required>
 <p class="hint">Da 430.000 a 440.000. Di base seguono la frequenza dello Standard finché non le cambi a mano; possono essere uguali o diverse. La Diretta è in simplex, senza shift.</p>
 </details>
-<label for="power" id="powerlabel">Potenza (dBm)</label><input id="power" type="number" min="2" max="22" required>
+<label for="power" id="powerlabel">Potenza (dBm)</label><input id="power" type="number" min="-9" max="22" required>
 <div data-modes="off rptrx"><label for="volume">Volume (0-10)</label><input id="volume" type="number" min="0" max="10" required></div>
 <div data-modes="off">
 <label for="micfloor">Fondo del microfono (dBFS)</label><input id="micfloor" type="number" min="-80" max="-36" required>
@@ -198,7 +198,7 @@ async function load(){try{const t=await cmd('CFG GET');if(!t.startsWith('CFG '))
 async function doSave(){
   st('Salvataggio…','');
   const want={callsign:$('callsign').value.trim().toUpperCase(),profile:$('profile').value,freq:$('freq').value.trim(),freqmsg:$('freqmsg').value.trim(),freqrange:$('freqrange').value.trim(),freqdir:$('freqdir').value.trim(),power:$('power').value,volume:$('volume').value,micfloor:$('micfloor').value,pos:$('pos').value,qth:$('qth').value.trim()||'none',role:$('role').value};
-  {const pw=Number(want.power);if(!Number.isInteger(pw)||!((pw>=2&&pw<=17)||pw===20||pw===22)){st('La potenza deve essere da 2 a 17 dBm, oppure 20 dBm (BOOST) o 22 dBm (BOOST, solo radio SX1262).','err');return;}}
+  {const pw=Number(want.power);if(!Number.isInteger(pw)||!((pw>=-9&&pw<=17)||pw===20||pw===22)){st('La potenza deve essere da -9 a 17 dBm (sotto 2 solo con la radio SX1262), oppure 20 dBm (BOOST) o 22 dBm (BOOST, solo radio SX1262).','err');return;}}
   if(board==='tbeam')want.gps=$('gps').value;
   if(want.role==='rpttx'||want.role==='rptrx'){const fo=$('freqout').value.trim();const k=Math.round(parseFloat(fo)*1000);if(!/^\d{3}(\.\d{1,3})?$/.test(fo)||!(k>=430000&&k<=440000)){st('La frequenza di uscita deve essere tra 430.000 e 440.000 MHz.','err');return;}want.freqout=fo;}   // la T3 non ha il GPS: il comando non si manda
   const net=netPlan(want.role);if(net&&net.err){st(net.err,'err');return;}

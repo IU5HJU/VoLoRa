@@ -806,7 +806,7 @@ ConsoleResult SettingsConsole::set(const char* key, const char* value, char* rep
   } else if (equalsIgnoreCase(key, "POWER")) {
     int dbm = 0;
     if (!parseInt(value, dbm) || !isValidPowerDbm(dbm)) {
-      say(reply, cap, "CFG ERR power %s", "in dBm: da 2 a 17, oppure 20 o 22 (BOOST, il 22 solo con la radio SX1262)");
+      say(reply, cap, "CFG ERR power %s", "in dBm: da 2 a 17 (da -9 con la radio SX1262), oppure 20 o 22 (BOOST, il 22 solo con la SX1262)");
       return ConsoleResult::Error;
     }
     next.powerDbm = dbm;

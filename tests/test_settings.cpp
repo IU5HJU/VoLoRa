@@ -462,7 +462,7 @@ void testValidate() {
   CHECK(!isValidSettings(make("", 433900, 10)));
   CHECK(!isValidSettings(make("N0CALL", 429999, 10)));
   CHECK(!isValidSettings(make("N0CALL", 440001, 10)));
-  CHECK(!isValidSettings(make("N0CALL", 433900, 1)));
+  CHECK(!isValidSettings(make("N0CALL", 433900, -10)));
   CHECK(!isValidSettings(make("N0CALL", 433900, 18)));
   CHECK(isValidSettings(make("N0CALL", 433900, 10, 0)));
   CHECK(isValidSettings(make("N0CALL", 433900, 10, 10)));
@@ -622,7 +622,7 @@ void testSetPower() {
   CHECK(f.run("CFG SET POWER 2") == ConsoleResult::Ok && f.st.data.powerDbm == 2);
   CHECK(f.run("CFG SET POWER 17") == ConsoleResult::Ok && f.st.data.powerDbm == 17);
   CHECK(strcmp(f.reply, "CFG OK power=17") == 0);
-  const char* bad[] = {"CFG SET POWER 1", "CFG SET POWER 18", "CFG SET POWER 19", "CFG SET POWER 21", "CFG SET POWER 23", "CFG SET POWER -5",
+  const char* bad[] = {"CFG SET POWER -10", "CFG SET POWER 18", "CFG SET POWER 19", "CFG SET POWER 21", "CFG SET POWER 23", "CFG SET POWER -99",
                        "CFG SET POWER x", "CFG SET POWER 10.5", "CFG SET POWER 99999"};
   for (const char* b : bad) {
     CHECK(f.run(b) == ConsoleResult::Error);
@@ -632,7 +632,11 @@ void testSetPower() {
   // Modo BOOST: 20 dBm per tutte le schede, 22 dBm per la radio SX1262
   CHECK(f.run("CFG SET POWER 20") == ConsoleResult::Ok && f.st.data.powerDbm == 20);
   CHECK(f.run("CFG SET POWER 22") == ConsoleResult::Ok && f.st.data.powerDbm == 22);
-  CHECK(isValidPowerDbm(2) && isValidPowerDbm(17) && isValidPowerDbm(20) && isValidPowerDbm(22) && !isValidPowerDbm(18) && !isValidPowerDbm(21) && !isValidPowerDbm(1));
+  // SX1262: da -9 a 17 (su una SX1278 un valore sotto 2 si trasmette a 2)
+  CHECK(f.run("CFG SET POWER -9") == ConsoleResult::Ok && f.st.data.powerDbm == -9);
+  CHECK(f.run("CFG SET POWER 0") == ConsoleResult::Ok && f.st.data.powerDbm == 0);
+  CHECK(isValidPowerDbm(-9) && isValidPowerDbm(-3) && !isValidPowerDbm(-10));
+  CHECK(isValidPowerDbm(2) && isValidPowerDbm(17) && isValidPowerDbm(20) && isValidPowerDbm(22) && !isValidPowerDbm(18) && !isValidPowerDbm(21) && isValidPowerDbm(1) && !isValidPowerDbm(-10));
 }
 
 void testSetVolume() {

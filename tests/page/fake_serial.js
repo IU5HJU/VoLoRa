@@ -179,7 +179,7 @@
         if (!(khz >= 430000 && khz <= 440000)) return out('CFG ERR freqmsg fuori dai limiti');
         st.cfg.freqmsg = v; out('CFG OK freqmsg=' + v);
       } else if (key === 'POWER') {
-        if (!(inRange(+v, 2, 17) || +v === 20 || +v === 22)) return out('CFG ERR power da 2 a 17');
+        if (!(inRange(+v, -9, 17) || +v === 20 || +v === 22)) return out('CFG ERR power da 2 a 17');
         st.cfg.power = +v; out('CFG OK power=' + v);
       } else if (key === 'VOLUME') {
         if (!inRange(+v, 0, 10)) return out('CFG ERR volume da 0 a 10');

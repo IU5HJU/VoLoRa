@@ -818,23 +818,33 @@ static void sysopOpenList(uint32_t now) {
   if (!mcPicker.open(mcItems, n < lcr::ChoicePicker::kMaxItems ? n : lcr::ChoicePicker::kMaxItems, now)) mcStage = McStage::None;
 }
 
-// Voce "Potenza": 22 (solo SX1262) e 20 dBm in modo BOOST, 17, 14, 10 o 2 dBm, valida in tutti i modi; la voce in uso e' segnata con *
-static char powerLabels[lcr::kMenuPowerStepCount][28];
+// Voce "Potenza" (struttura del menu Potenza del V3): BOOST in cima (22 solo SX1262, 20), poi 17 (massima), 14, 10, 7, 5, 2 e, sulla SX1262, fino a -9 (minima),
+// in fondo "Indietro"; la voce in uso e' segnata con *. 20 e 22 dBm: avviso sul display (solo brevi periodi, al riavvio si torna a 17), nessun limite.
+static constexpr int kPowerBackSlot = 1000;
+static char powerLabels[lcr::ChoicePicker::kMaxItems][28];
 static void powerOpenList(uint32_t now) {
-  size_t n = 0;
-  for (size_t i = 0; i < lcr::kMenuPowerStepCount; i++) {
-#if !defined(RADIO_SX1262)
-    if (lcr::kMenuPowerSteps[i] == lcr::kBoostPowerSx1262Dbm) continue;  // i 22 dBm solo con la radio SX1262
+#if defined(RADIO_SX1262)
+  const bool sx1262 = true;
+#else
+  const bool sx1262 = false;
 #endif
-    // 20 e 22 dBm: avviso sul display (solo brevi periodi, al riavvio si torna a 17); nessun limite di tempo
-    snprintf(powerLabels[n], sizeof(powerLabels[n]), "%d dBm%s%s", lcr::kMenuPowerSteps[i], lcr::kMenuPowerSteps[i] > lcr::kMaxPowerDbm ? " solo brevi" : "",
-             lcr::kMenuPowerSteps[i] == settings.powerDbm ? " *" : "");
+  int choices[lcr::kMenuPowerMaxChoices];
+  const size_t nc = lcr::menuPowerChoices(sx1262, choices, lcr::kMenuPowerMaxChoices);
+  const int minDbm = sx1262 ? lcr::kMinPowerSx1262Dbm : lcr::kMinPowerDbm;
+  size_t n = 0, start = 0;
+  for (size_t i = 0; i < nc && n < lcr::ChoicePicker::kMaxItems - 1; i++) {
+    const int d = choices[i];
+    const char* note = d > lcr::kMaxPowerDbm ? " solo brevi" : (d == lcr::kMaxPowerDbm ? " (massima)" : (d == minDbm ? " (minima)" : ""));
+    snprintf(powerLabels[n], sizeof(powerLabels[n]), "%d dBm%s%s", d, note, d == settings.powerDbm ? " *" : "");
     mcItems[n] = powerLabels[n];
-    mcSlots[n++] = lcr::kMenuPowerSteps[i];
+    if (d == settings.powerDbm) start = n;  // si apre sulla voce in uso
+    mcSlots[n++] = d;
   }
+  mcItems[n] = "Indietro";
+  mcSlots[n++] = kPowerBackSlot;
   ui.setChoiceTitle("POTENZA");
   mcStage = McStage::Power;
-  if (!mcPicker.open(mcItems, n, now)) mcStage = McStage::None;
+  if (!mcPicker.open(mcItems, n, now, start)) mcStage = McStage::None;
 }
 
 // Potenza scelta: si salva (come CFG SET POWER) e si applica subito alla radio, senza riavvio
@@ -886,6 +896,10 @@ static void mcChosen(size_t index, uint32_t now) {
   const lcr::Settings& st = console->stored();
   if (mcStage == McStage::Power) {
     mcStage = McStage::None;
+    if (mcSlots[index] == kPowerBackSlot) {  // Indietro: si torna al menu, sulla voce Potenza
+      menu->open(lcr::kMenuPowerId, now);
+      return;
+    }
     powerChosen(mcSlots[index]);
     return;
   }

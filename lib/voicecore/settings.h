@@ -12,7 +12,7 @@
 //   CFG SET CALLSIGN IU5HJU      -> CFG OK callsign=IU5HJU     (oppure CFG ERR callsign <motivo>)
 //   CFG SET FREQ 433.900         -> CFG OK freq=433.900        (MHz, 430.000-440.000; frequenza del profilo Standard, Codec2 3200; le frequenze di Range e Messaggio che erano uguali la seguono)
 //   CFG SET FREQMSG 433.900      -> CFG OK freqmsg=433.900     (come FREQ, per il profilo Messaggio; puo' essere uguale a FREQ)
-//   CFG SET POWER 10             -> CFG OK power=10            (dBm, 2-17, oppure 20 e 22 in modo BOOST)
+//   CFG SET POWER 10             -> CFG OK power=10            (dBm, 2-17 (da -9 con la SX1262), oppure 20 e 22 in modo BOOST)
 //   CFG SET MICFLOOR -60         -> CFG OK micfloor=-60        (fondo del microfono in dBFS, da -80 a -36)
 //   CFG MIC MEASURE              -> misura il fondo per 3 s (stare in silenzio), poi: CFG MIC fondo=-61 min=-63 max=-58 frames=75
 //   CFG SET VOLUME 7             -> CFG OK volume=7            (0 = muto, 1-10 in passi da 3 dB; 5 = 0 dB, 6-10 = guadagno fino a +15 dB)
@@ -92,7 +92,9 @@ constexpr int kMaxPowerDbm = 17;
 // La potenza BOOST non resta dopo il riavvio: loadSettings la riporta a kMaxPowerDbm (17). Si usa solo per brevi periodi (display: avviso, nessun limite).
 constexpr int kBoostPowerDbm = 20;
 constexpr int kBoostPowerSx1262Dbm = 22;
-constexpr bool isValidPowerDbm(int dbm) { return (dbm >= kMinPowerDbm && dbm <= kMaxPowerDbm) || dbm == kBoostPowerDbm || dbm == kBoostPowerSx1262Dbm; }
+// SX1262: la potenza scende fino a -9 dBm (come nel menu Potenza del V3). Su una SX1278 un valore sotto 2 si trasmette a 2 (RadioLora::chipPower).
+constexpr int kMinPowerSx1262Dbm = -9;
+constexpr bool isValidPowerDbm(int dbm) { return (dbm >= kMinPowerSx1262Dbm && dbm <= kMaxPowerDbm) || dbm == kBoostPowerDbm || dbm == kBoostPowerSx1262Dbm; }
 constexpr int kMinVolume = 0;  // muto
 constexpr int kMaxVolume = 10;  // +15 dB (il passo 5 e' 0 dB; vedi AudioBackEnd)
 constexpr int kDefaultVolume = 5;  // 0 dB

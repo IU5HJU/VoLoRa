@@ -134,6 +134,7 @@ async function scenario(name, fn, opts = {}) {
     const cases = [
       [{ freq: '868.0' }, 'frequenza'],
       [{ freq: '433,9' }, 'frequenza'],
+      [{ power: '-10' }, 'potenza'],
       [{ power: '18' }, 'potenza'],
       [{ power: '21' }, 'potenza'],
       [{ power: '23' }, 'potenza'],

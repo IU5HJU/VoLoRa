@@ -26,6 +26,7 @@ int main() {
   a = c.update(P::None, G::Short, true, 500);
   CHECK(a.chosen && a.index == 2 && !c.isOpen() && a.beep == MenuBeep::Confirm);
   // volume lungo: esce senza scegliere
+  CHECK(c.open(items, 4, 500, 2) && c.index() == 2 && c.open(items, 4, 500, 9) && c.index() == 0);  // partenza dalla voce in uso; fuori misura: dalla prima
   CHECK(c.open(items, 4, 1000));
   a = c.update(P::None, G::Long, true, 1100);
   CHECK(!a.chosen && !c.isOpen() && a.beep == MenuBeep::Cancel);

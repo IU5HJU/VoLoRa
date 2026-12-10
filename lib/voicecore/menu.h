@@ -29,10 +29,15 @@ constexpr uint8_t kMenuSysopId = 103;
 constexpr uint8_t kMenuMeshId = 102;
 // Voce "MeshCom ascolto": come MeshCom ma senza inviare nessun testo, solo ascolto per il tempo impostato (CFG SET MCWINDOW). Non e' un profilo.
 constexpr uint8_t kMenuMeshListenId = 104;
-// Voce "Potenza": sceglie la potenza di trasmissione (22 e 20 dBm in modo BOOST, poi 17, 14, 10 e 2; il 22 solo sulla radio SX1262), valida in tutti i modi e subito, senza riavvio. Non e' un profilo.
+// Voce "Potenza": sceglie la potenza di trasmissione (sottomenu come quello del V3: BOOST 22/20, poi 17, 14, 10, 7, 5, 2 e sulla SX1262 fino a -9; il 22 solo sulla radio SX1262), valida in tutti i modi e subito, senza riavvio. Non e' un profilo.
 constexpr uint8_t kMenuPowerId = 105;
-constexpr int kMenuPowerSteps[] = {22, 20, 17, 14, 10, 2};  // dBm: BOOST (22 solo SX1262, 20 per tutte), i passi di "POTENZA" dei comandi Sysop (sysop.cpp) e 2 dBm (il minimo) per il traffico sul nodo di casa
-constexpr size_t kMenuPowerStepCount = sizeof(kMenuPowerSteps) / sizeof(kMenuPowerSteps[0]);
+// Sottomenu Potenza (struttura presa dal menu Potenza del V3, 10/12/2026): BOOST in cima (22 solo SX1262, poi 20), poi 17 (massima), 14, 10, 7, 5, 2 e, sulla SX1262,
+// 0, -3, -6, -9 (minima); in fondo "Indietro". Il livello in uso ha il segno *. Le voci sopra 17 dBm sono BOOST: solo brevi periodi, al riavvio si torna a 17.
+constexpr int kMenuPowerNormalSteps[] = {17, 14, 10, 7, 5, 2, 0, -3, -6, -9};
+constexpr size_t kMenuPowerNormalCount = sizeof(kMenuPowerNormalSteps) / sizeof(kMenuPowerNormalSteps[0]);
+constexpr size_t kMenuPowerMaxChoices = 12;  // 22, 20 e i dieci normali
+// Scrive in out le potenze da offrire (dall'alta alla bassa) per il chip: ritorna quante sono.
+size_t menuPowerChoices(bool sx1262, int* out, size_t cap);
 
 struct MenuItem {
   const char* label;  // testo sul display (al massimo 10 caratteri a testo grande)

@@ -150,7 +150,14 @@ static void testMenu() {
   for (int i = 0; i < 5; i++) m.next(773 + i);
   o = m.confirm(780);
   CHECK(o.kind == K::Selected && o.id == kMenuPowerId);
-  CHECK(kMenuPowerStepCount == 6 && kMenuPowerSteps[0] == 22 && kMenuPowerSteps[1] == 20 && kMenuPowerSteps[2] == 17 && kMenuPowerSteps[3] == 14 && kMenuPowerSteps[4] == 10 && kMenuPowerSteps[5] == kMinPowerDbm);
+  {
+    int c[kMenuPowerMaxChoices];
+    size_t k = menuPowerChoices(false, c, kMenuPowerMaxChoices);  // SX1278: 20, 17, 14, 10, 7, 5, 2
+    CHECK(k == 7 && c[0] == 20 && c[1] == 17 && c[2] == 14 && c[3] == 10 && c[4] == 7 && c[5] == 5 && c[6] == 2);
+    k = menuPowerChoices(true, c, kMenuPowerMaxChoices);          // SX1262: 22, 20, 17 ... 2, 0, -3, -6, -9
+    CHECK(k == 12 && c[0] == 22 && c[1] == 20 && c[2] == 17 && c[5] == 7 && c[7] == 2 && c[8] == 0 && c[11] == -9);
+    CHECK(menuPowerChoices(true, c, 3) == 3);                      // non supera la capienza
+  }
   // Dallo Standard (id 2, in cima) si va al Range con un tocco
   CHECK(m.open(2, 800));
   CHECK(m.selectedIndex() == 0);

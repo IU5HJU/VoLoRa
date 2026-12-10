@@ -33,6 +33,16 @@ const MenuItem* defaultMenuItems(size_t& count, bool sysopMode) {
   return sysopMode ? kSysopItems : kItems;
 }
 
+size_t menuPowerChoices(bool sx1262, int* out, size_t cap) {
+  size_t n = 0;
+  if (sx1262 && n < cap) out[n++] = 22;
+  if (n < cap) out[n++] = 20;
+  const int minDbm = sx1262 ? -9 : 2;
+  for (size_t i = 0; i < kMenuPowerNormalCount && n < cap; i++)
+    if (kMenuPowerNormalSteps[i] >= minDbm) out[n++] = kMenuPowerNormalSteps[i];
+  return n;
+}
+
 bool Menu::open(uint8_t currentId, uint32_t nowMs) {
   size_t first = count_;
   size_t cur = count_;

@@ -2,12 +2,12 @@
 
 namespace lcr {
 
-bool ChoicePicker::open(const char* const* items, size_t n, uint32_t nowMs) {
+bool ChoicePicker::open(const char* const* items, size_t n, uint32_t nowMs, size_t start) {
   open_ = false;
   if (!items || n == 0 || n > kMaxItems) return false;
   for (size_t i = 0; i < n; i++) items_[i] = items[i] ? items[i] : "";
   n_ = n;
-  index_ = 0;
+  index_ = start < n ? start : 0;
   open_ = true;
   lastMs_ = nowMs;
   pttSwallowed_ = false;
