@@ -47,3 +47,13 @@ Sequenza proposta: la scheda è a riposo (come per il menu: nessuna ricezione n�
 Conseguenza sul cambio a caldo: cambiano solo la copia della radio e quella del display **quando il profilo in uso è lo Standard**; passando a un altro modo la radio torna alla frequenza di quel modo (`applyParams` con la frequenza del profilo), e tornando allo Standard rientra sul canale scelto. Da fare: il passaggio fra profili a caldo oggi avviene con riavvio, quindi basta applicare il canale all'avvio dello Standard e dal menu; da provare su scheda.
 
 **Non ancora implementato.** Mockup delle schermate: [images/menu-frequenza-mockup.png](images/menu-frequenza-mockup.png), generato da `python3 tools/render_menu_frequenza.py PERCORSO/glcdfont.c` (come `render_display.py`, disegno ricostruito dal codice, non una foto).
+
+## Rivista del 10/12/2026: «Modo Memoria» e «Modo RPT»
+Decisioni dell'operatore che **sostituiscono** quelle sopra dove sono in contrasto:
+- **Ordine del menu:** Modo Diretta, **Modo Memoria**, **Modo RPT**, poi Modo Range e Modo Messaggio, poi le altre voci (Invia testo, MeshCom, MeshCom ascolto, Potenza, Wi-Fi).
+- **Modo RPT** = il vecchio «Modo Standard», **rinominato ovunque** (menu, pagine, documenti, display): eredita lo **shift** per operare sulle coppie di frequenza dei ripetitori. Il nome sostituisce «Standard» per non confondersi con il ruolo ripetitore (RX/TX); gli identificativi interni (`kProfileStandard`, `CFG … std`) possono restare per compatibilità con le schede già configurate.
+- **Modo Memoria:** **singola frequenza, TX e RX uguali** (niente shift), scelta fra i **5 canali con etichetta di 8 caratteri** nel suo sottomenu. Stessi parametri radio dello Standard (SF7, BW250, Codec2 3200), quindi passa dai nodi. Nel sottomenu non c'è più la riga «Normale» (per la frequenza fissa con shift c'è il Modo RPT). Ricorda l'ultimo canale scelto.
+- **Frequenze di Range e Messaggio legate alla Diretta** (non più allo Standard/RPT): le tre usano la stessa frequenza semplex.
+- **Frequenze di partenza: tutte 433.475 MHz** (RPT, Diretta, Range e Messaggio, i 5 canali).
+- Le schede già configurate **non cambiano frequenza da sole**: i valori salvati restano com'erano; i nuovi valori di partenza valgono per le schede nuove e dopo `CFG RESET`.
+- Da decidere: lettera sul display (proposta: **F** Memoria, **P** RPT; oggi S = Standard), e se «Modo RPT» e «Modo Memoria» sono due profili distinti o due varianti del profilo Standard. Mockup aggiornato in [images/menu-frequenza-mockup.png](images/menu-frequenza-mockup.png).

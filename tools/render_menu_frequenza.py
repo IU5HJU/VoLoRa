@@ -13,37 +13,49 @@ from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 import render_display as rd  # noqa: E402
 
 CANALI = [("FI-MM", 433475), ("EMPOLI", 433620), ("IU5SEK", 433225), ("VALDARNO", 434100), None]  # None = posto vuoto
-BASE = 433900  # frequenza normale dello Standard
+BASE = 433475  # frequenza di base (di partenza tutte a 433.475)
+rd.BADGES["F"] = ["XXXXXXXXXX", "XXXXXXXXXX", "XX........", "XX........", "XXXXXXXX..", "XXXXXXXX..", "XX........", "XX........", "XX........"]
+rd.BADGES["P"] = ["XXXXXXXX..", "XXXXXXXXX.", "XX.....XXX", "XX.....XXX", "XXXXXXXXX.", "XXXXXXXX..", "XX........", "XX........", "XX........"]
 
 
 def riga(nome, khz):
     return f"{nome:<8} {khz // 1000}.{khz % 1000:03d}"
 
 
+def con_lettera(o, lettera):
+    """Sostituisce la lettera in alto a destra (draw_menu disegna sempre la S)."""
+    for y in range(9):
+        for x in range(10):
+            o.px[y][118 + x] = False
+    for y, r in enumerate(rd.BADGES[lettera]):
+        for x, ch in enumerate(r):
+            if ch == "X":
+                o.px[y][118 + x] = True
+    return o
+
+
 def etichette():
-    voci = [riga("Normale", BASE)]
-    for c in CANALI:
-        voci.append(riga(*c) if c else "(vuoto)")
+    voci = [riga(*c) if c else "(vuoto)" for c in CANALI]
     voci.append("Indietro")
     return voci
 
 
 def schermate(font):
-    menu = ["Modo Standard", "Modo Range", "Modo Messaggio", "Modo Diretta", "Invia testo", "MeshCom", "MeshCom ascolto", "Modo Memoria", "Potenza", "Wi-Fi"]
+    menu = ["Modo Diretta", "Modo Memoria", "Modo RPT", "Modo Range", "Modo Messaggio", "Invia testo", "MeshCom", "MeshCom ascolto", "Potenza", "Wi-Fi"]
     voci = etichette()
     return [
-        ("1  Menu principale", "Nuova voce \"Modo Memoria\", prima di Potenza. Si apre dal menu a volume lungo, come le altre.",
-         rd.draw_menu(font, menu, 7, 2)),
-        ("2  Modo Memoria", "Elenco dei canali: \"Normale\" (nessun canale, la frequenza dello Standard) e i cinque canali con etichetta di 8 caratteri. Si apre sulla voce in uso (*); qui il cursore e' sceso su EMPOLI.",
-         rd.draw_menu(font, voci, 2, 1)),
-        ("3  Fine dell'elenco", "Il posto vuoto si vede ma non si sceglie (si imposta da pagina o da CFG SET FSLOT). In fondo Indietro, che riapre il menu su Modo Memoria.",
-         rd.draw_menu(font, voci, 6, 1)),
+        ("1  Menu principale", "Nuovo ordine: Modo Diretta, Modo Memoria, Modo RPT (ex Standard), poi Range e Messaggio. In uso: Memoria (*).",
+         con_lettera(rd.draw_menu(font, menu, 1, 1), "F")),
+        ("2  Sottomenu Modo Memoria", "I cinque canali con etichetta di 8 caratteri, TX e RX sulla stessa frequenza. Si apre sulla voce in uso (*); qui il cursore e' sceso su EMPOLI.",
+         con_lettera(rd.draw_menu(font, voci, 2, 0), "F")),
+        ("3  Fine dell'elenco", "Il posto vuoto si vede ma non si sceglie (si imposta da pagina o da CFG SET MEM). In fondo Indietro, che riapre il menu su Modo Memoria.",
+         con_lettera(rd.draw_menu(font, voci, 5, 0), "F")),
         ("4  Dopo la conferma", "Il canale vale subito, senza riavvio, e si ricorda anche allo spegnimento.",
          rd.show_message(font, "MEMORIA", "FI-MM  433.475 MHz")),
-        ("5  A riposo sul canale", "Voce Standard sul canale FI-MM: la frequenza in alto e' quella del canale, l'etichetta compare sulla riga libera.",
-         rd.draw_main(font, "ASCOLTO", "Canale: FI-MM", "Premi PTT per parlare", badge="S", freq="433.475")),
-        ("6  Da un altro modo", "I canali valgono solo per la voce Standard (l'unica che passa dai nodi): da Range, Messaggio o Diretta il menu lo dice e la frequenza non cambia.",
-         rd.show_message(font, "MEMORIA", "Solo in modo Standard")),
+        ("5  A riposo in Memoria", "Lettera F in alto a destra (proposta), frequenza del canale e sua etichetta sulla riga libera. Voce Standard in simplex: niente shift.",
+         rd.draw_main(font, "ASCOLTO", "Canale: FI-MM", "Premi PTT per parlare", badge="F", freq="433.475")),
+        ("6  A riposo in RPT", "Modo RPT (ex Standard): ascolta sulla frequenza e trasmette spostata dello shift per le coppie dei ripetitori. Lettera P (proposta).",
+         rd.draw_main(font, "ASCOLTO", "RPT shift -7.600", "Premi PTT per parlare", badge="P", freq="433.475")),
     ]
 
 
