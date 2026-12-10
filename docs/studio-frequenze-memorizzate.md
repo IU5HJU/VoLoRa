@@ -46,4 +46,4 @@ Sequenza proposta: la scheda è a riposo (come per il menu: nessuna ricezione n�
 
 Conseguenza sul cambio a caldo: cambiano solo la copia della radio e quella del display **quando il profilo in uso è lo Standard**; passando a un altro modo la radio torna alla frequenza di quel modo (`applyParams` con la frequenza del profilo), e tornando allo Standard rientra sul canale scelto. Da fare: il passaggio fra profili a caldo oggi avviene con riavvio, quindi basta applicare il canale all'avvio dello Standard e dal menu; da provare su scheda.
 
-**Non ancora implementato.**
+**Non ancora implementato.** Mockup delle schermate: [images/menu-frequenza-mockup.png](images/menu-frequenza-mockup.png), generato da `python3 tools/render_menu_frequenza.py PERCORSO/glcdfont.c` (come `render_display.py`, disegno ricostruito dal codice, non una foto).
