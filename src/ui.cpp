@@ -55,6 +55,22 @@ void UiNotifier::drawProfileBadge() {
   static const char* const kD[9] = {"XXXXXXXX..", "XXXXXXXXX.", "XX.....XXX", "XX.....XXX", "XX.....XXX",
                                     "XX.....XXX", "XX.....XXX", "XXXXXXXXX.", "XXXXXXXX.."};
   const char b = meshSec_ > 0 ? 'T' : badge_;  // durante l'escursione MeshCom la lettera e' T
+  if (b == 'S' && !settings_.memoryMode()) {  // RPT (il vecchio Standard): tre lettere normali 5x7, 18 punti, a x=110
+    display_.setTextSize(1);
+    display_.setCursor(110, 1);
+    display_.print("RPT");
+    return;
+  }
+  if (b == 'S') {  // Memoria: MR in grassetto, due glifi da 5 punti
+    static const char* const kMm[9] = {"X...X", "XX.XX", "X.X.X", "X...X", "X...X", "X...X", "X...X", "X...X", "X...X"};
+    static const char* const kRr[9] = {"XXXX.", "XXXXX", "X...X", "X...X", "XXXX.", "XXX..", "X.XX.", "X..XX", "X...X"};
+    for (int y = 0; y < 9; y++)
+      for (int x = 0; x < 5; x++) {
+        if (kMm[y][x] == 'X') display_.drawPixel(118 + x, y, SSD1306_WHITE);
+        if (kRr[y][x] == 'X') display_.drawPixel(123 + x, y, SSD1306_WHITE);
+      }
+    return;
+  }
   const char* const* g = b == 'M' ? kM : (b == 'R' ? kR : (b == 'T' ? kT : (b == 'D' ? kD : kS)));
   for (int y = 0; y < 9; y++)
     for (int x = 0; x < 10; x++)
@@ -796,6 +812,8 @@ void UiNotifier::draw(uint32_t nowMs) {
       display_.printf("Ascolto %d:%02d", meshSec_ / 60, meshSec_ % 60);
       display_.setCursor(0, 47);
       display_.print("VOL lungo = esci");  // torna subito alla voce
+    } else if (settings_.memoryMode() && !message_ && !testMode_) {
+      display_.printf("Canale: %s", settings_.memLabel[settings_.memSel < lcr::kMemSlots ? settings_.memSel : 0]);
     } else display_.print(message_ ? "PTT = registra" : (testMode_ ? "PTT = invia la prova" : "Premi PTT per parlare"));
     if (busySec_ > 0 && meshSec_ <= 0) {  // un ripetitore sta ritrasmettendo un messaggio: solo un avviso
       display_.setCursor(0, 47);

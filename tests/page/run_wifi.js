@@ -11,7 +11,9 @@ if (!m) { console.log('pagina non trovata in wifi_page.h'); process.exit(1); }
 const PAGE = m[1];
 
 const st = {
-  cfg: { callsign: 'IU5HJU', profile: 'std', freq: '433.900', freqmsg: '433.900', freqrange: '433.900', freqdir: '433.900', power: 10, volume: 7, micfloor: -60, pos: 'off', qth: 'none', gps: 'off', role: 'off', freqout: '433.900' },
+  cfg: { callsign: 'IU5HJU', profile: 'std', freq: '433.900', freqmsg: '433.900', freqrange: '433.900', freqdir: '433.900', power: 10, volume: 7, micfloor: -60, pos: 'off', qth: 'none', gps: 'off', role: 'off', freqout: '433.900', memsel: '1' },
+  mem: [['433.475', 'MEM1'], ['433.475', 'MEM2'], ['433.475', 'MEM3'], ['433.475', 'MEM4'], ['433.475', 'MEM5']],
+  noMem: false,   // firmware senza Modo Memoria
   monitor: 'off',
   cmds: [],
   board: 't3',
@@ -27,7 +29,7 @@ const st = {
   nodeinfo: { ssid: '0', text: '' },
   node: { ssid: 'none', pass: '', ip: 'none', port: 5400, listen: 5400, id: 0, peerid: 0, key: '' },
 };
-const KEYS = ['callsign', 'freq', 'freqmsg', 'freqrange', 'freqdir', 'power', 'volume', 'micfloor', 'profile', 'pos', 'qth', 'gps', 'role', 'freqout'];
+const KEYS = ['callsign', 'freq', 'freqmsg', 'freqrange', 'freqdir', 'power', 'volume', 'micfloor', 'profile', 'pos', 'qth', 'gps', 'role', 'freqout', 'memsel'];
 function handle(line) {
   const rep = handle0(line);
   if (/^CFG SET /.test(line) && rep.startsWith('CFG OK')) st.rebootPending = true;   // come la scheda: impostazioni salvate ma non ancora in uso
@@ -96,8 +98,14 @@ function handle0(line) {
   if (ni) { if (+ni[1] > 15) return 'CFG ERR nodessid da 1 a 15'; st.nodeinfo.ssid = ni[1]; return 'CFG OK nodessid=' + ni[1]; }
   ni = /^CFG SET NODETEXT (.+)$/.exec(line);
   if (ni) { st.nodeinfo.text = ni[1] === 'NONE' ? '' : ni[1]; return 'CFG OK nodetext=' + st.nodeinfo.text; }
+  let mg = /^CFG GET MEM([1-5])$/.exec(line);
+  if (mg) return st.noMem ? 'CFG ERR comando sconosciuto' : 'CFG MEM' + mg[1] + '=' + st.mem[+mg[1] - 1][0] + ' ' + st.mem[+mg[1] - 1][1];
+  mg = /^CFG SET MEM([1-5]) (\S+)$/.exec(line);
+  if (mg) { const k = Math.round(parseFloat(mg[2]) * 1000); if (!(k >= 430000 && k <= 440000)) return 'CFG ERR mem fuori dai limiti'; st.mem[+mg[1] - 1][0] = mg[2]; return 'CFG OK mem' + mg[1] + '=' + mg[2]; }
+  mg = /^CFG SET MEML([1-5]) (\S+)$/.exec(line);
+  if (mg) { if (!/^[A-Za-z0-9._\/-]{1,8}$/.test(mg[2])) return 'CFG ERR etichetta'; st.mem[+mg[1] - 1][1] = mg[2]; return 'CFG OK meml' + mg[1] + '=' + mg[2]; }
   const t = line.split(' ');
-  if (t[1] === 'GET') return 'CFG ' + KEYS.map((k) => k + '=' + st.cfg[k]).join(' ') + ' board=' + st.board + ' reboot=' + (st.rebootPending ? 1 : 0) + ' test=0';
+  if (t[1] === 'GET') return 'CFG ' + KEYS.filter((k) => !(st.noMem && k === 'memsel')).map((k) => k + '=' + st.cfg[k]).join(' ') + ' board=' + st.board + ' reboot=' + (st.rebootPending ? 1 : 0) + ' test=0';
   if (t[1] === 'SET') {
     const k = t[2].toLowerCase();
     if (k === 'gps' && st.board !== 'tbeam') return 'CFG ERR gps questa scheda non ha il GPS';
@@ -125,7 +133,7 @@ function check(name, cond, extra) { checks++; if (!cond) { failures++; console.l
   const url = 'http://127.0.0.1:' + server.address().port + '/';
   const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
   const p = await browser.newPage();
-  await p.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { const d = document.querySelector('details'); if (d) d.open = true; }); });   // le frequenze degli altri modi sono in un riquadro chiuso: nei test si aprono
+  await p.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { document.querySelectorAll('details').forEach((d) => { d.open = true; }); }); });   // le frequenze degli altri modi sono in un riquadro chiuso: nei test si aprono
   await p.goto(url);
   await p.waitForFunction(() => document.getElementById('callsign').value !== '');
   check('lettura iniziale', (await p.inputValue('#callsign')) === 'IU5HJU' && (await p.inputValue('#freqrange')) === '433.900');
@@ -150,7 +158,11 @@ function check(name, cond, extra) { checks++; if (!cond) { failures++; console.l
   check('comandi inviati', st.cmds.includes('CFG SET PROFILE rng') && st.cmds.includes('CFG SET FREQRANGE 434.250') && st.cmds.includes('CFG SET QTH 43.7696,11.2558'), st.cmds.join('|'));
   check('testi salvati (con spazi) e posto vuoto con NONE', st.cmds.includes('CFG SET TEXT2 Sono QRV su 433.775, chiamami') && st.cmds.includes('CFG SET TEXT4 NONE') && st.texts[1] === 'Sono QRV su 433.775, chiamami' && st.texts[3] === '', JSON.stringify(st.texts));
   check('MeshCom salvato (destinatario in maiuscolo, vuoto = NONE)', st.mc.dests[3] === 'IU5ABC-9' && st.mc.dests[4] === '' && st.mc.ssid === '12' && st.mc.window === '90' && st.cmds.includes('CFG SET MCDEST4 IU5ABC-9') && st.cmds.includes('CFG SET MCDEST5 NONE'), JSON.stringify(st.mc));
-  check('rilettura dopo il salvataggio', st.cmds[st.cmds.length - 7] === 'CFG GET' && st.cmds[st.cmds.length - 6] === 'CFG GET SYSOP' && st.cmds[st.cmds.length - 5] === 'CFG GET IDINT' && st.cmds[st.cmds.length - 4] === 'CFG GET IDMORSE' && st.cmds[st.cmds.length - 3] === 'CFG GET NODE' && st.cmds[st.cmds.length - 2] === 'CFG GET NODEINFO' && st.cmds[st.cmds.length - 1] === 'CFG GET MONITOR');
+  {
+    const i = st.cmds.lastIndexOf('CFG GET');
+    const want = ['CFG GET', 'CFG GET SYSOP', 'CFG GET IDINT', 'CFG GET IDMORSE', 'CFG GET MEM1', 'CFG GET MEM2', 'CFG GET MEM3', 'CFG GET MEM4', 'CFG GET MEM5', 'CFG GET NODE', 'CFG GET NODEINFO', 'CFG GET MONITOR'];
+    check('rilettura dopo il salvataggio (anche i cinque canali Memoria)', JSON.stringify(st.cmds.slice(i, i + want.length)) === JSON.stringify(want), st.cmds.slice(i).join('|'));
+  }
   check('nominativo maiuscolo', st.cfg.callsign === 'IU5HJU/P');
 
   // Modo Sysop: di partenza spento (testi visibili, elenco comandi nascosto), chiave non impostata
@@ -225,8 +237,8 @@ function check(name, cond, extra) { checks++; if (!cond) { failures++; console.l
 
 
   // Di ogni modalità si vedono solo i suoi campi; lo shift sta sotto la frequenza Standard
-  check('profilo Diretta: solo il codec, come lo Standard', (await p.textContent('#profile option[value=dir]')) === 'Diretta (Codec2 3200)' && (await p.textContent('#profile option[value=std]')) === 'Standard (Codec2 3200)');
-  check('shift: descrizione, e posto subito dopo la frequenza Standard (prima delle altre frequenze)', (await p.textContent('label[for=shiftdir]')) === 'Shift (si applica solo alla frequenza del modo standard)' &&
+  check('profilo Diretta: solo il codec, come lo Standard', (await p.textContent('#profile option[value=dir]')) === 'Diretta (Codec2 3200, simplex)' && (await p.textContent('#profile option[value=std]')) === 'RPT (Codec2 3200, ripetitori con shift)' && (await p.textContent('#profile option[value=mem]')).startsWith('Memoria'));
+  check('shift: descrizione, e posto subito dopo la frequenza RPT (prima delle altre frequenze)', (await p.textContent('label[for=shiftdir]')) === 'Shift (si applica solo alla frequenza del modo RPT)' &&
         await p.evaluate(() => { const f = document.getElementById('freq'), sh = document.getElementById('shiftdir'), o = document.getElementById('freqmsg'); const B = Node.DOCUMENT_POSITION_FOLLOWING; return !!(f.compareDocumentPosition(sh) & B) && !!(sh.compareDocumentPosition(o) & B); }));
   check('stazione normale: shift, volume, microfono, posizione, MeshCom, sysop, testi visibili; rete e identificativo nascosti',
         (await p.isVisible('#shiftdir')) && (await p.isVisible('#volume')) && (await p.isVisible('#micfloor')) && (await p.isVisible('#pos')) && (await p.isVisible('#mcfreq')) && (await p.isVisible('#sysopmode')) && (await p.isVisible('#text1')) && (await p.isVisible('#freqmsg')) &&
@@ -275,7 +287,7 @@ function check(name, cond, extra) { checks++; if (!cond) { failures++; console.l
   check('rilettura: la password e la chiave non si mostrano, restano impostate', (await p.inputValue('#wifipass')) === '' && (await p.inputValue('#nodekey')) === '' && /impostata/.test(await p.textContent('#wifipasshint')) && /impostata/.test(await p.textContent('#nodekeyhint')) && (await p.inputValue('#wifissid')) === 'Casa Mia' && (await p.inputValue('#nodeid')) === '7');
   await p.selectOption('#role', 'off'); await p.click('#save');
   await p.waitForFunction(() => /Salvato/.test(document.getElementById('st').textContent));
-  check('torna stazione normale: tutti i profili di nuovo selezionabili', await p.$$eval('#profile option', (os) => os.length === 4 && os.every((o) => !o.disabled && !o.hidden)));
+  check('torna stazione normale: tutti i profili di nuovo selezionabili', await p.$$eval('#profile option', (os) => os.length === 5 && os.every((o) => !o.disabled && !o.hidden)));
   check('torna stazione normale: i campi della stazione ricompaiono', st.cfg.role === 'off' && (await p.isVisible('#shiftdir')) && (await p.isHidden('#wifissid')));
 
   check('GPS nascosto sulla T3', await p.isHidden('#gps'));
@@ -292,11 +304,11 @@ function check(name, cond, extra) { checks++; if (!cond) { failures++; console.l
   check('valore fuori limite bloccato dal modulo', !st.cmds.includes('CFG SET POWER 99'));
   await p.fill('#power', '10');
 
-  // Frequenze: Range e Messaggio seguono lo Standard finche' non si cambiano a mano
-  await p.fill('#freq', '433.900'); await p.fill('#freqmsg', '433.900'); await p.fill('#freqrange', '433.900');  // uguali: seguono
-  await p.fill('#freq', '434.100');
+  // Frequenze: Range e Messaggio seguono la Diretta finche' non si cambiano a mano
+  await p.fill('#freqdir', '433.900'); await p.fill('#freqmsg', '433.900'); await p.fill('#freqrange', '433.900');  // uguali: seguono
+  await p.fill('#freqdir', '434.100');
   check('wifi: di base seguono', (await p.inputValue('#freqmsg')) === '434.100' && (await p.inputValue('#freqrange')) === '434.100');
-  await p.fill('#freqmsg', '435.500'); await p.fill('#freq', '432.000');
+  await p.fill('#freqmsg', '435.500'); await p.fill('#freqdir', '432.000');
   check('wifi: Messaggio a mano resta, Range segue', (await p.inputValue('#freqmsg')) === '435.500' && (await p.inputValue('#freqrange')) === '432.000');
   await p.fill('#freq', '433.900'); await p.fill('#freqmsg', '433.900'); await p.fill('#freqrange', '433.900');
 
@@ -433,6 +445,25 @@ function check(name, cond, extra) { checks++; if (!cond) { failures++; console.l
   await p.click('#reboot');
   await p.waitForFunction(() => /riavvio/.test(document.getElementById('st').textContent));
   check('riavvio richiesto', st.cmds.slice(n).includes('CFG REBOOT'));
+
+  // Modo Memoria (10/12/2026): cinque canali con etichetta, profilo Memoria, canale in uso
+  st.noShift = false; st.cmds.length = 0;
+  await p.reload();
+  await p.waitForFunction(() => /letti/.test(document.getElementById('st').textContent), null, { timeout: 15000 });
+  check('memoria: i canali letti dalla scheda', (await p.inputValue('#memk1')) === '433.475' && (await p.inputValue('#meml5')) === 'MEM5' && !(await p.isHidden('#membox')));
+  await p.selectOption('#profile', 'mem'); await p.fill('#memk2', '433.600'); await p.fill('#meml2', 'CASA'); await p.selectOption('#memsel', '2');
+  await p.click('#save');
+  await p.waitForFunction(() => /Salvato|Rifiutato/.test(document.getElementById('st').textContent));
+  check('memoria: salvata e riletta', /tutto coincide/.test(await p.textContent('#st')), await p.textContent('#st'));
+  check('memoria: comandi e stato della scheda', st.cmds.includes('CFG SET MEM2 433.600') && st.cmds.includes('CFG SET MEML2 CASA') && st.cmds.includes('CFG SET PROFILE mem') && st.cmds.includes('CFG SET MEMSEL 2') && st.mem[1][0] === '433.600' && st.mem[1][1] === 'CASA' && st.cfg.memsel === '2', st.cmds.join('|'));
+  await p.fill('#meml3', 'TROPPO LUNGA'); await p.fill('#memk4', '450.000');
+  await p.click('#save');
+  await p.waitForFunction(() => /deve/.test(document.getElementById('st').textContent));
+  check('memoria: etichetta o frequenza non valide bloccate dalla pagina', !st.cmds.includes('CFG SET MEML3 TROPPO LUNGA') && /canale/.test(await p.textContent('#st')), await p.textContent('#st'));
+  st.noMem = true; st.cmds.length = 0;
+  await p.reload();
+  await p.waitForFunction(() => /letti/.test(document.getElementById('st').textContent), null, { timeout: 15000 });
+  check('firmware senza Memoria: riquadro canali nascosto e nessun comando MEM', (await p.isHidden('#membox')) && !st.cmds.some((c) => /MEM/.test(c)));
 
   await browser.close();
   server.close();

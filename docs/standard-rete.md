@@ -37,3 +37,5 @@
 ## Dove sono i numeri
 
 I calcoli del traffico di rete e del tempo in aria, **compresa la riga dei 125 kHz** (traffico di rete zero), sono in [traffico-rete.md](traffico-rete.md).
+
+**Nota del 10/12/2026:** il «Modo Standard» del menu si chiama ora **Modo RPT** (stesso profilo, stessi parametri). Il **Modo Memoria** è l'altra variante dello stesso profilo (SF7, 250 kHz, Codec2 3200, una sola frequenza scelta fra cinque canali): in aria è identico allo Standard, serve a parlare con un nodo di cui si è in copertura cambiando canale; la regola di questa pagina non cambia.

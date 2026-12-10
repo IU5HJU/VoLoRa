@@ -570,7 +570,7 @@ void testGpsSetting() {
 void testGet() {
   Fixture f;
   CHECK(f.run("CFG GET") == ConsoleResult::Ok);
-  CHECK(strcmp(f.reply, "CFG callsign=N0CALL freq=433.900 freqmsg=433.900 freqrange=433.900 power=10 volume=5 micfloor=-60 profile=std board=T3 reboot=0 test=0 pos=off qth=none gps=off role=off freqout=none freqdir=433.900") == 0);
+  CHECK(strcmp(f.reply, "CFG callsign=N0CALL freq=433.900 freqmsg=433.900 freqrange=433.900 power=10 volume=5 micfloor=-60 profile=std board=T3 reboot=0 test=0 pos=off qth=none gps=off role=off freqout=none freqdir=433.900 memsel=1") == 0);
   CHECK(f.run("  cfg   get \r\n") == ConsoleResult::Ok);  // maiuscole, spazi e fine riga indifferenti
   CHECK(strncmp(f.reply, "CFG callsign=N0CALL", 19) == 0);
   CHECK(f.run("CFG GET extra") == ConsoleResult::Error);
@@ -615,6 +615,53 @@ void testSetFreq() {
     CHECK(strncmp(f.reply, "CFG ERR freq", 12) == 0);
   }
   CHECK(f.st.saves == saves);
+}
+
+void testMemoryMode() {
+  Fixture f;
+  // di partenza: cinque canali a 433.475, etichette MEM1..MEM5, nessun Modo Memoria
+  Settings d;
+  CHECK(!d.memMode && d.memSel == 0 && d.memKhz[0] == 433475 && d.memKhz[4] == 433475 && strcmp(d.memLabel[0], "MEM1") == 0 && strcmp(d.memLabel[4], "MEM5") == 0);
+  // CFG SET MEMn <MHz>, MEMLn <etichetta>, MEMSEL n (1-5), PROFILE MEM
+  CHECK(f.run("CFG SET MEM2 433.620") == ConsoleResult::Ok && f.st.data.memKhz[1] == 433620 && strcmp(f.reply, "CFG OK mem2=433.620") == 0);
+  CHECK(f.run("CFG SET MEML2 EMPOLI") == ConsoleResult::Ok && strcmp(f.st.data.memLabel[1], "EMPOLI") == 0);
+  CHECK(f.run("CFG SET MEMSEL 2") == ConsoleResult::Ok && f.st.data.memSel == 1);
+  CHECK(f.run("CFG GET MEM2") == ConsoleResult::Ok && strcmp(f.reply, "CFG MEM2=433.620 EMPOLI") == 0);
+  CHECK(f.run("CFG GET MEM5") == ConsoleResult::Ok && strcmp(f.reply, "CFG MEM5=433.475 MEM5") == 0);
+  const char* bad[] = {"CFG SET MEM1 441.000", "CFG SET MEM1 abc", "CFG SET MEM6 433.475", "CFG SET MEML1 TROPPOLUNGO", "CFG SET MEML1 A_B$", "CFG SET MEMSEL 0", "CFG SET MEMSEL 6"};
+  for (const char* b : bad) CHECK(f.run(b) == ConsoleResult::Error);
+  // il canale scelto dal menu non chiede il riavvio quando la scheda lo applica (setActiveMemSel)
+  CHECK(f.run("CFG SET PROFILE MEM") == ConsoleResult::Ok && f.st.data.memMode && f.st.data.profile == kProfileStandard && strcmp(f.reply, "CFG OK profile=mem") == 0);
+  CHECK(f.run("CFG GET") == ConsoleResult::Ok && strstr(f.reply, "profile=mem") && strstr(f.reply, "memsel=2"));
+  // Memoria: una sola frequenza per TX e RX (niente shift), quella del canale; RPT con shift, la frequenza dello Standard
+  Settings m = f.st.data;
+  m.shiftKhz = 7600;
+  CHECK(m.memoryMode() && m.profileFreqKhz() == 433620 && m.effectiveShiftKhz() == 0 && m.txFreqKhz() == 433620);
+  m.memMode = false;
+  CHECK(!m.memoryMode() && m.profileFreqKhz() == m.freqKhz && m.effectiveShiftKhz() == 7600);
+  m.memMode = true; m.role = kRoleNode;  // i ruoli ripetitore e nodo non usano la Memoria
+  CHECK(!m.memoryMode() && m.profileFreqKhz() == m.freqKhz);
+  // RPT e STD sono lo stesso profilo (Standard), QUA vale ancora; MEM spenta dagli altri profili
+  CHECK(f.run("CFG SET PROFILE RPT") == ConsoleResult::Ok && !f.st.data.memMode && f.st.data.profile == kProfileStandard && strcmp(f.reply, "CFG OK profile=std") == 0);
+  CHECK(f.run("CFG SET PROFILE MEM") == ConsoleResult::Ok && f.run("CFG SET PROFILE DIR") == ConsoleResult::Ok && !f.st.data.memMode && f.st.data.profile == kProfileDirect);
+  CHECK(f.run("CFG SET PROFILE std") == ConsoleResult::Ok && f.run("CFG SET PROFILE QUA") == ConsoleResult::Ok && !f.st.data.memMode);
+  // Range segue la Diretta, e la Diretta lo Standard finche' non e' impostata
+  Settings r;
+  r.freqKhz = 433900; r.freqDirKhz = 0; r.freqRangeKhz = 0;
+  CHECK(r.directFreqKhz() == 433900 && r.rangeFreqKhz() == 433900);
+  r.freqDirKhz = 434100;
+  CHECK(r.rangeFreqKhz() == 434100);
+  r.freqRangeKhz = 433300;
+  CHECK(r.rangeFreqKhz() == 433300);
+  // le impostazioni non valide: canale fuori banda, etichetta cattiva, canale scelto inesistente
+  Settings v;
+  v.callsign[0] = 'I'; strcpy(v.callsign, "IU5HJU");
+  v.freqKhz = v.freqMsgKhz = 433900; v.powerDbm = 10;
+  CHECK(isValidSettings(v));
+  Settings w = v; w.memKhz[3] = 445000; CHECK(!isValidSettings(w));
+  w = v; strcpy(w.memLabel[0], "A B"); CHECK(!isValidSettings(w));
+  w = v; w.memSel = 5; CHECK(!isValidSettings(w));
+  CHECK(isValidMemLabel("FI-MM") && isValidMemLabel("VALDARNO") && !isValidMemLabel("") && !isValidMemLabel("NOVECARAT"));
 }
 
 void testSetPower() {
@@ -905,6 +952,7 @@ int main() {
   testSetCallsign();
   testSetFreq();
   testSetPower();
+  testMemoryMode();
   testSetVolume();
   testTestMode();
   testVersion();

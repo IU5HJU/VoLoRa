@@ -83,6 +83,12 @@ constexpr uint32_t kMaxFreqKhz = 440000;
 constexpr int32_t kMaxShiftKhz = 10000;  // lo shift e' libero da -10000 a +10000 kHz (da 0 a 10 MHz, in avanti o indietro), a passi di 1 kHz
 constexpr size_t kMaxNodeText = 40;  // testo libero del sysop nel commento APRS del nodo
 constexpr size_t kMaxPeerHost = 63;  // lunghezza massima del nome o indirizzo dell'altro nodo / del reflector
+// Modo Memoria (10/12/2026): profilo Standard in simplex (TX e RX sulla stessa frequenza, niente shift) su uno di cinque canali con etichetta.
+constexpr size_t kMemSlots = 5;
+constexpr size_t kMemLabelChars = 8;
+constexpr uint32_t kDefaultMemKhz = 433475;
+// Etichetta di un canale: da 1 a kMemLabelChars caratteri, A-Z a-z 0-9 - _ . / (niente spazi).
+bool isValidMemLabel(const char* l);
 constexpr int kMinIdIntervalMin = 1;
 constexpr int kMaxIdIntervalMin = 10;
 constexpr int kMinPowerDbm = 2;   // limiti normali (PA_BOOST dell'SX1278): da 2 a 17 dBm a passi di 1 dBm
@@ -137,6 +143,10 @@ struct Settings {
       memset(texts[i], 0, sizeof(texts[i]));
       strncpy(texts[i], kDefaultTexts[i], kMaxTextChars);
     }
+    for (size_t i = 0; i < kMemSlots; i++) {
+      memKhz[i] = kDefaultMemKhz;
+      snprintf(memLabel[i], sizeof(memLabel[i]), "MEM%u", static_cast<unsigned>(i + 1));
+    }
   }
   char texts[kTextSlots][kMaxTextChars + 1];  // testi predefiniti; NON contano per "reboot" (valgono subito)
   char callsign[kMaxCallsign + 1] = {0};
@@ -177,6 +187,11 @@ struct Settings {
   int volume = kDefaultVolume;  // volume iniziale dell'altoparlante
   int micFloorDb = kDefaultMicFloorDb;  // fondo del microfono, dBFS
   uint8_t profile = kProfileStandard;   // profilo di trasmissione (profile.h); vale dal riavvio
+  // Modo Memoria: variante del profilo Standard (RPT con shift oppure Memoria in simplex, scelti dal menu). Il canale si cambia anche a caldo dal menu.
+  bool memMode = false;                 // true: Standard in Memoria (solo ruolo normale); vale dal riavvio
+  uint8_t memSel = 0;                   // canale in uso (0-based)
+  uint32_t memKhz[kMemSlots];           // frequenze dei cinque canali
+  char memLabel[kMemSlots][kMemLabelChars + 1];
   bool gpsOn = false;       // GPS acceso (solo T-Beam); spento di default: consuma decine di mA. Vale dal riavvio
   bool posTx = false;       // trasmette la posizione nel pacchetto START (spento di default: dato personale)
   bool qthSet = false;      // posizione fissa (QTH) impostata
@@ -199,8 +214,11 @@ struct Settings {
   }
 
   // Frequenza del profilo in uso (quella con cui lavora la radio).
-  uint32_t rangeFreqKhz() const { return freqRangeKhz ? freqRangeKhz : freqKhz; }
+  // Range e Messaggio sono legati alla Diretta (10/12/2026): Range senza frequenza propria segue la Diretta, e questa lo Standard (RPT) finche' non e' impostata.
   uint32_t directFreqKhz() const { return freqDirKhz ? freqDirKhz : freqKhz; }
+  uint32_t rangeFreqKhz() const { return freqRangeKhz ? freqRangeKhz : directFreqKhz(); }
+  // Modo Memoria in uso (profilo Standard, variante Memoria, ruolo normale: i ruoli ripetitore e nodo non la usano)
+  bool memoryMode() const { return memMode && profile == kProfileStandard && role == kRoleNormal; }
   // Frequenza di uscita del ripetitore: quella impostata, altrimenti quella del profilo.
   uint32_t outFreqKhz() const { return freqOutKhz ? freqOutKhz : profileFreqKhz(); }
   // Copia con la frequenza del profilo in uso sostituita da khz (la scheda TX del ripetitore la usa per la radio).
@@ -213,6 +231,7 @@ struct Settings {
     return s;
   }
   uint32_t profileFreqKhz() const {
+    if (memoryMode()) return memKhz[memSel < kMemSlots ? memSel : 0];
     return profile == kProfileMessage ? freqMsgKhz : profile == kProfileRange ? rangeFreqKhz() : profile == kProfileDirect ? directFreqKhz() : freqKhz;
   }
   // Nominativo-SSID usato nell'escursione MeshCom ("IU5HJU-99"); senza SSID se mcSsid e' 0. cap almeno 16.
@@ -225,7 +244,7 @@ struct Settings {
   // Nel profilo Diretta lo shift non si applica (simplex): trasmette sulla stessa frequenza con cui ascolta.
   // Nel profilo Messaggio lo shift non si applica: i messaggi si mandano e si ricevono sulla frequenza di uscita del ripetitore (la TX li ascolta li'),
   // quindi si trasmette dove si ascolta, come nella Diretta (17/11/2026).
-  int32_t effectiveShiftKhz() const { return (profile == kProfileDirect || profile == kProfileMessage) ? 0 : shiftKhz; }
+  int32_t effectiveShiftKhz() const { return (profile == kProfileDirect || profile == kProfileMessage || memoryMode()) ? 0 : shiftKhz; }
   uint32_t txFreqKhz() const { return static_cast<uint32_t>(static_cast<int64_t>(profileFreqKhz()) + effectiveShiftKhz()); }
   float freqMhz() const { return static_cast<float>(profileFreqKhz()) / 1000.0f; }
 };
@@ -297,6 +316,8 @@ class SettingsConsole {
   void setTestMode(bool on) { testMode_ = on; }
   // La potenza scelta dal menu a bordo si applica subito alla radio: allinea il valore "in uso" (senza, la scheda chiederebbe il riavvio).
   void setActivePower(int dbm) { active_.powerDbm = dbm; }
+  // Il canale del Modo Memoria scelto dal menu si applica subito alla radio: allinea il valore "in uso" (senza, la scheda chiederebbe il riavvio).
+  void setActiveMemSel(uint8_t sel) { active_.memSel = sel; }
 
  private:
   ConsoleResult get(char* reply, size_t cap);

@@ -10,6 +10,23 @@
 
 namespace lcr {
 
+static bool memBankEqual(const Settings& a, const Settings& b) {
+  for (size_t i = 0; i < kMemSlots; i++)
+    if (a.memKhz[i] != b.memKhz[i] || strncmp(a.memLabel[i], b.memLabel[i], sizeof(a.memLabel[i])) != 0) return false;
+  return true;
+}
+
+bool isValidMemLabel(const char* l) {
+  if (!l) return false;
+  const size_t n = strnlen(l, kMemLabelChars + 2);
+  if (n == 0 || n > kMemLabelChars) return false;
+  for (size_t i = 0; i < n; i++) {
+    const char c = l[i];
+    if (!(isalnum(static_cast<unsigned char>(c)) || c == '-' || c == '_' || c == '.' || c == '/')) return false;
+  }
+  return true;
+}
+
 bool operator==(const Settings& a, const Settings& b) {
   return strncmp(a.callsign, b.callsign, sizeof(a.callsign)) == 0 && a.freqKhz == b.freqKhz && a.freqMsgKhz == b.freqMsgKhz && a.shiftKhz == b.shiftKhz &&
          a.rangeFreqKhz() == b.rangeFreqKhz() && a.directFreqKhz() == b.directFreqKhz() && a.role == b.role && a.outFreqKhz() == b.outFreqKhz() &&
@@ -18,7 +35,7 @@ bool operator==(const Settings& a, const Settings& b) {
          strncmp(a.peerIp, b.peerIp, sizeof(a.peerIp)) == 0 && a.peerPort == b.peerPort && a.nodePort == b.nodePort && a.nodeId == b.nodeId && a.peerId == b.peerId &&
          a.nodeKeySet == b.nodeKeySet && (!a.nodeKeySet || memcmp(a.nodeKey, b.nodeKey, sizeof(a.nodeKey)) == 0) && a.idMorse == b.idMorse &&
          (!a.sysopKeySet || memcmp(a.sysopKey, b.sysopKey, sizeof(a.sysopKey)) == 0) &&
-         a.profile == b.profile && a.rxMonitor == b.rxMonitor && a.gpsOn == b.gpsOn && a.posTx == b.posTx && a.qthSet == b.qthSet &&
+         a.profile == b.profile && a.memMode == b.memMode && a.memSel == b.memSel && memBankEqual(a, b) && a.rxMonitor == b.rxMonitor && a.gpsOn == b.gpsOn && a.posTx == b.posTx && a.qthSet == b.qthSet &&
          (!a.qthSet || (a.qthLatE7 == b.qthLatE7 && a.qthLonE7 == b.qthLonE7)) && a.nodeSsid == b.nodeSsid && strncmp(a.nodeText, b.nodeText, sizeof(a.nodeText)) == 0;
 }
 
@@ -137,8 +154,15 @@ static bool validShift(const Settings& s) {
   return true;
 }
 
+static bool validMemBank(const Settings& s) {
+  if (s.memSel >= kMemSlots) return false;
+  for (size_t i = 0; i < kMemSlots; i++)
+    if (s.memKhz[i] < kMinFreqKhz || s.memKhz[i] > kMaxFreqKhz || !isValidMemLabel(s.memLabel[i])) return false;
+  return true;
+}
+
 bool isValidSettings(const Settings& s) {
-  return validShift(s) && isValidCallsign(s.callsign) && (s.sysopCall[0] == 0 || isValidCallsign(s.sysopCall)) && s.idIntervalMin >= kMinIdIntervalMin && s.idIntervalMin <= kMaxIdIntervalMin && s.freqKhz >= kMinFreqKhz && s.freqKhz <= kMaxFreqKhz && s.freqMsgKhz >= kMinFreqKhz &&
+  return validShift(s) && validMemBank(s) && isValidCallsign(s.callsign) && (s.sysopCall[0] == 0 || isValidCallsign(s.sysopCall)) && s.idIntervalMin >= kMinIdIntervalMin && s.idIntervalMin <= kMaxIdIntervalMin && s.freqKhz >= kMinFreqKhz && s.freqKhz <= kMaxFreqKhz && s.freqMsgKhz >= kMinFreqKhz &&
          s.freqMsgKhz <= kMaxFreqKhz && s.freqMcKhz >= kMinFreqKhz && s.freqMcKhz <= kMaxFreqKhz && s.mcSsid <= 99 &&
          s.mcWindowS >= kMinMcWindowS && s.mcWindowS <= kMaxMcWindowS && validMcDests(s) && (s.freqRangeKhz == 0 || (s.freqRangeKhz >= kMinFreqKhz && s.freqRangeKhz <= kMaxFreqKhz)) && (s.freqDirKhz == 0 || (s.freqDirKhz >= kMinFreqKhz && s.freqDirKhz <= kMaxFreqKhz)) &&
          (s.freqOutKhz == 0 || (s.freqOutKhz >= kMinFreqKhz && s.freqOutKhz <= kMaxFreqKhz)) && s.role <= kRoleNode && validNode(s) &&
@@ -392,6 +416,14 @@ ConsoleResult SettingsConsole::handleLine(const char* line, char* reply, size_t 
       tok[2][4] >= '1' && tok[2][4] < '1' + static_cast<int>(kTextSlots)) {
     return getText(tok[2][4] - '1', reply, cap);
   }
+  // CFG GET MEMn: frequenza ed etichetta del canale n (1-5), per esempio "CFG MEM1=433.475 FI-MM"
+  if (n == 3 && equalsIgnoreCase(tok[1], "GET") && strlen(tok[2]) == 4 && strncasecmp(tok[2], "MEM", 3) == 0 && tok[2][3] >= '1' &&
+      tok[2][3] < '1' + static_cast<int>(kMemSlots)) {
+    const size_t i = static_cast<size_t>(tok[2][3] - '1');
+    if (reply && cap > 0)
+      snprintf(reply, cap, "CFG MEM%c=%u.%03u %s", tok[2][3], static_cast<unsigned>(stored_.memKhz[i] / 1000), static_cast<unsigned>(stored_.memKhz[i] % 1000), stored_.memLabel[i]);
+    return ConsoleResult::Ok;
+  }
   if (n == 3 && equalsIgnoreCase(tok[1], "GET") && strlen(tok[2]) == 7 && strncasecmp(tok[2], "MCDEST", 6) == 0 && tok[2][6] >= '1' &&
       tok[2][6] < '1' + static_cast<int>(kMcDestSlots)) {
     if (reply && cap > 0) snprintf(reply, cap, "CFG MCDEST%c=%s", tok[2][6], stored_.mcDests[tok[2][6] - '1']);
@@ -471,13 +503,13 @@ ConsoleResult SettingsConsole::get(char* reply, size_t cap) {
     char outText[12];
     if (stored_.freqOutKhz == 0) snprintf(outText, sizeof(outText), "none");
     else snprintf(outText, sizeof(outText), "%u.%03u", static_cast<unsigned>(stored_.freqOutKhz / 1000), static_cast<unsigned>(stored_.freqOutKhz % 1000));
-    snprintf(reply, cap, "CFG callsign=%s freq=%u.%03u freqmsg=%u.%03u freqrange=%u.%03u power=%d volume=%d micfloor=%d profile=%s board=%s reboot=%d test=%d pos=%s qth=%s gps=%s role=%s freqout=%s freqdir=%u.%03u",
+    snprintf(reply, cap, "CFG callsign=%s freq=%u.%03u freqmsg=%u.%03u freqrange=%u.%03u power=%d volume=%d micfloor=%d profile=%s board=%s reboot=%d test=%d pos=%s qth=%s gps=%s role=%s freqout=%s freqdir=%u.%03u memsel=%u",
              stored_.callsign, static_cast<unsigned>(stored_.freqKhz / 1000), static_cast<unsigned>(stored_.freqKhz % 1000),
              static_cast<unsigned>(stored_.freqMsgKhz / 1000), static_cast<unsigned>(stored_.freqMsgKhz % 1000),
              static_cast<unsigned>(stored_.rangeFreqKhz() / 1000), static_cast<unsigned>(stored_.rangeFreqKhz() % 1000),
-             stored_.powerDbm, stored_.volume, stored_.micFloorDb, profileFor(stored_.profile).code, board_, stored_ != active_ ? 1 : 0, testMode_ ? 1 : 0, stored_.posTx ? "on" : "off", qthText, stored_.gpsOn ? "on" : "off", roleCode(stored_.role),
+             stored_.powerDbm, stored_.volume, stored_.micFloorDb, (stored_.memoryMode() ? "mem" : profileFor(stored_.profile).code), board_, stored_ != active_ ? 1 : 0, testMode_ ? 1 : 0, stored_.posTx ? "on" : "off", qthText, stored_.gpsOn ? "on" : "off", roleCode(stored_.role),
              outText,
-             static_cast<unsigned>(stored_.directFreqKhz() / 1000), static_cast<unsigned>(stored_.directFreqKhz() % 1000));
+             static_cast<unsigned>(stored_.directFreqKhz() / 1000), static_cast<unsigned>(stored_.directFreqKhz() % 1000), static_cast<unsigned>(stored_.memSel + 1));
   }
   return ConsoleResult::Ok;
 }
@@ -829,12 +861,43 @@ ConsoleResult SettingsConsole::set(const char* key, const char* value, char* rep
     snprintf(shown, sizeof(shown), "micfloor=%d", fl);
   } else if (equalsIgnoreCase(key, "PROFILE")) {
     uint8_t id = 0;
-    if (!profileFromCode(value, id)) {
-      say(reply, cap, "CFG ERR profile %s", "usa STD (Standard), RNG (Range), MSG (Messaggio) oppure DIR (Diretta); QUA vale ancora come STD");
+    const bool mem = equalsIgnoreCase(value, "MEM");
+    if (mem) {
+      id = kProfileStandard;
+    } else if (!profileFromCode(value, id)) {
+      say(reply, cap, "CFG ERR profile %s", "usa RPT (o STD), MEM (Memoria), RNG (Range), MSG (Messaggio) oppure DIR (Diretta); QUA vale ancora come STD");
       return ConsoleResult::Error;
     }
     next.profile = id;
-    snprintf(shown, sizeof(shown), "profile=%s", profileFor(id).code);
+    next.memMode = mem;  // Memoria e RPT sono due varianti del profilo Standard
+    snprintf(shown, sizeof(shown), "profile=%s", mem ? "mem" : profileFor(id).code);
+  } else if (strlen(key) == 4 && strncasecmp(key, "MEM", 3) == 0 && key[3] >= '1' && key[3] < '1' + static_cast<int>(kMemSlots)) {
+    // CFG SET MEMn <MHz>: frequenza del canale n (1-5), libera in banda 430-440 MHz
+    uint32_t khz = 0;
+    if (!parseFreqKhz(value, khz) || khz < kMinFreqKhz || khz > kMaxFreqKhz) {
+      say(reply, cap, "CFG ERR mem %s", "in MHz, da 430.000 a 440.000");
+      return ConsoleResult::Error;
+    }
+    next.memKhz[key[3] - '1'] = khz;
+    snprintf(shown, sizeof(shown), "mem%c=%u.%03u", key[3], static_cast<unsigned>(khz / 1000), static_cast<unsigned>(khz % 1000));
+  } else if (strlen(key) == 5 && strncasecmp(key, "MEML", 4) == 0 && key[4] >= '1' && key[4] < '1' + static_cast<int>(kMemSlots)) {
+    // CFG SET MEMLn <etichetta>: nome del canale n, da 1 a 8 caratteri (A-Z a-z 0-9 - _ . /), senza spazi
+    if (!isValidMemLabel(value)) {
+      say(reply, cap, "CFG ERR meml %s", "da 1 a 8 caratteri: A-Z a-z 0-9 - _ . / (senza spazi)");
+      return ConsoleResult::Error;
+    }
+    memset(next.memLabel[key[4] - '1'], 0, sizeof(next.memLabel[0]));
+    strncpy(next.memLabel[key[4] - '1'], value, kMemLabelChars);
+    snprintf(shown, sizeof(shown), "meml%c=%s", key[4], next.memLabel[key[4] - '1']);
+  } else if (equalsIgnoreCase(key, "MEMSEL")) {
+    // CFG SET MEMSEL n (1-5): canale in uso nel Modo Memoria
+    int sel = 0;
+    if (!parseInt(value, sel) || sel < 1 || sel > static_cast<int>(kMemSlots)) {
+      say(reply, cap, "CFG ERR memsel %s", "da 1 a 5");
+      return ConsoleResult::Error;
+    }
+    next.memSel = static_cast<uint8_t>(sel - 1);
+    snprintf(shown, sizeof(shown), "memsel=%d", sel);
   } else if (equalsIgnoreCase(key, "POS")) {
     if (equalsIgnoreCase(value, "ON")) {
       next.posTx = true;

@@ -29,6 +29,14 @@ class RadioLora : public lcr::IRadio {
   bool setMeshcom(bool on) override;
   // Parametri di un profilo qualsiasi alla frequenza data (il ripetitore alterna voce e messaggi), poi di nuovo in ascolto.
   bool setParams(const lcr::Profile& prof, uint32_t freqKhz) override;
+  // Cambio di canale a caldo (Modo Memoria): prende le nuove impostazioni (la frequenza e' quella del canale scelto), porta la radio sulla
+  // frequenza e torna in ascolto. Serve aggiornare settings_ perche' dopo MeshCom o una trasmissione si ritorna a quella.
+  bool retune(const lcr::Settings& s) {
+    settings_ = s;
+    const bool ok = applyParams(lcr::profileFor(s.profile), s.freqMhz());
+    startReceive();
+    return ok;
+  }
   bool setPower(int dbm) override { return radio_->setOutputPower(chipPower(dbm)) == RADIOLIB_ERR_NONE; }
   // Potenza ammessa dal chip: l'SX1278 va da 2 a 17 dBm e, in modo BOOST (PA_DAC), 20; l'SX1262 da -9 a 22. Su una SX1278 un 22 salvato diventa 20 e un valore sotto 2 diventa 2.
   static int8_t chipPower(int dbm) {

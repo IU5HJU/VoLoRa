@@ -17,7 +17,7 @@ static void testTable() {
   CHECK(s.maxTurnMs == kMaxTurnMs && s.rxPrebufferFrames == kPrebufferFrames && s.rxSessionTimeoutMs == kSessionTimeoutMs);
   const Profile& q = profileFor(kProfileStandard);
   CHECK(q.sf == 7 && q.bwKhz == 250.0f && !q.message && q.codecMode == kModeCodec2_3200);
-  CHECK(strcmp(q.code, "std") == 0 && strcmp(q.name, "Standard") == 0);
+  CHECK(strcmp(q.code, "std") == 0 && strcmp(q.name, "RPT") == 0);
   CHECK(frameBytesFor(q.codecMode) == 16 && frameBytesFor(kModeCodec2_1200) == 6);
   // gli id non cambiano: 0 e' sempre il Codec2 1200, 2 il Codec2 3200 (le impostazioni gia' salvate restano valide)
   CHECK(kProfileRange == 0 && kProfileMessage == 1 && kProfileStandard == 2);

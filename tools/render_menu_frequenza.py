@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 import render_display as rd  # noqa: E402
 
-CANALI = [("FI-MM", 433475), ("EMPOLI", 433620), ("IU5SEK", 433225), ("VALDARNO", 434100), None]  # None = posto vuoto
+CANALI = [("FI-MM", 433475), ("EMPOLI", 433620), ("IU5SEK", 433225), ("VALDARNO", 434100), ("MEM5", 433475)]  # cinque canali, etichetta sempre presente (di base MEM1..MEM5)
 BASE = 433475  # frequenza di base (di partenza tutte a 433.475)
 
 
@@ -41,7 +41,7 @@ def con_lettera(o, sigla):
 
 
 def etichette():
-    voci = [riga(*c) if c else "(vuoto)" for c in CANALI]
+    voci = [riga(*c) for c in CANALI]
     voci.append("Indietro")
     return voci
 
@@ -55,7 +55,7 @@ def schermate(font):
          con_lettera(rd.draw_menu(font, menu, 1, 1), "MR")),
         ("2  Sottomenu Modo Memoria", "I cinque canali con etichetta di 8 caratteri, TX e RX sulla stessa frequenza. Si apre sulla voce in uso (*); qui il cursore e' sceso su EMPOLI.",
          con_lettera(rd.draw_menu(font, voci, 2, 0), "MR")),
-        ("3  Fine dell'elenco", "Il posto vuoto si vede ma non si sceglie (si imposta da pagina o da CFG SET MEM). In fondo Indietro, che riapre il menu su Modo Memoria.",
+        ("3  Fine dell'elenco", "Le etichette si cambiano da pagina o da CFG SET MEML. In fondo Indietro, che riapre il menu su Modo Memoria.",
          con_lettera(rd.draw_menu(font, voci, 5, 0), "MR")),
         ("4  Dopo la conferma", "Il canale vale subito, senza riavvio, e si ricorda anche allo spegnimento.",
          rd.show_message(font, "MEMORIA", "FI-MM  433.475 MHz")),
@@ -66,9 +66,9 @@ def schermate(font):
         ("7  A riposo in Diretta", "Modo Diretta: sigla D in grassetto. Simplex, frequenza propria (di partenza 433.475).",
          riposo("D", "Simplex")),
         ("8  A riposo in Range", "Modo Range: sigla R in grassetto. Frequenza legata alla Diretta.",
-         riposo("R", "Range (come Diretta)")),
+         riposo("R", "Codec 2 1200")),
         ("9  A riposo in Messaggio", "Modo Messaggio: sigla M in grassetto. Frequenza legata alla Diretta.",
-         riposo("M", "Messaggio (come Dir.)")),
+         riposo("M", "Codec 2 1200")),
     ]
 
 

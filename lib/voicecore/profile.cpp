@@ -20,9 +20,9 @@ const Profile kProfiles[kProfileCount] = {
     // messaggio (o 12 s di silenzio) prima di riprodurlo. Limite di durata: 15 s di voce (11 novembre; prima 30 s, come lo
     // Standard), quanto il ripetitore ripete; a 1200 bps sono circa 139 s in aria.
     {kProfileMessage, "msg", "Messaggio", 12, 125.0f, 5, 12, kModeCodec2_1200, kMessageMaxTurnMs, true, kNever, 0x7FFFFFFFu, 12000, 0, false},
-    // Standard (dal 12/11/2026; fino ad allora "Qualita'"): SF7/BW250 e Codec2 3200 (frame da 16 byte per 40 ms). 30 s di voce
+    // Standard, dal 10/12/2026 "RPT" nei menu e sul display (dal 12/11/2026; fino ad allora "Qualita'"; la variante Memoria e' lo stesso profilo in simplex su un canale memorizzato): SF7/BW250 e Codec2 3200 (frame da 16 byte per 40 ms). 30 s di voce
     // occupano circa 12,5 s in aria (42%). Pre-buffer come il Range. E' il modo di base, quello da usare via ripetitore o nodo.
-    {kProfileStandard, "std", "Standard", 7, 250.0f, 5, 12, kModeCodec2_3200, kMaxTurnMs, false, kPrebufferFrames,
+    {kProfileStandard, "std", "RPT", 7, 250.0f, 5, 12, kModeCodec2_3200, kMaxTurnMs, false, kPrebufferFrames,
      kPrebufferTimeoutMs, kSessionTimeoutMs, 0, false},
     // Diretta (14/11/2026): gli stessi parametri radio e lo stesso Codec2 dello Standard (quindi si sente con una stazione in Standard sulla stessa
     // frequenza), ma con la propria frequenza (CFG SET FREQDIR) e senza shift: traffico in simplex con un corrispondente vicino.
@@ -47,6 +47,12 @@ bool profileFromCode(const char* code, uint8_t& id) {
   // "qua" era il nome del profilo a Codec2 3200, oggi "Standard": si accetta ancora, e vale lo stesso modo radio
   if (tolower(static_cast<unsigned char>(code[0])) == 'q' && tolower(static_cast<unsigned char>(code[1])) == 'u' &&
       tolower(static_cast<unsigned char>(code[2])) == 'a' && code[3] == 0) {
+    id = kProfileStandard;
+    return true;
+  }
+  // "rpt": il nome del modo Standard dal 10/12/2026 (Modo RPT), stesso profilo
+  if (tolower(static_cast<unsigned char>(code[0])) == 'r' && tolower(static_cast<unsigned char>(code[1])) == 'p' &&
+      tolower(static_cast<unsigned char>(code[2])) == 't' && code[3] == 0) {
     id = kProfileStandard;
     return true;
   }

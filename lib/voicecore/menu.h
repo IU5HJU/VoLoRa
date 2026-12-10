@@ -31,6 +31,8 @@ constexpr uint8_t kMenuMeshId = 102;
 constexpr uint8_t kMenuMeshListenId = 104;
 // Voce "Potenza": sceglie la potenza di trasmissione (sottomenu come quello del V3: BOOST 22/20, poi 17, 14, 10, 7, 5, 2 e sulla SX1262 fino a -9; il 22 solo sulla radio SX1262), valida in tutti i modi e subito, senza riavvio. Non e' un profilo.
 constexpr uint8_t kMenuPowerId = 105;
+// Voce "Modo Memoria": apre i cinque canali (memory_menu.h) e porta il profilo Standard in simplex sul canale scelto. Non e' un profilo.
+constexpr uint8_t kMenuMemoryId = 106;
 // Sottomenu Potenza (struttura presa dal menu Potenza del V3, 10/12/2026): BOOST in cima (22 solo SX1262, poi 20), poi 17 (massima), 14, 10, 7, 5, 2 e, sulla SX1262,
 // 0, -3, -6, -9 (minima); in fondo "Indietro". Il livello in uso ha il segno *. Le voci sopra 17 dBm sono BOOST: solo brevi periodi, al riavvio si torna a 17.
 constexpr int kMenuPowerNormalSteps[] = {17, 14, 10, 7, 5, 2, 0, -3, -6, -9};
@@ -45,7 +47,7 @@ struct MenuItem {
   bool enabled;       // false: si vede ma non si puo' scegliere (per esempio un profilo non ancora disponibile)
 };
 
-// Le voci del menu: Standard, Range, Messaggio, Diretta, Invia testo, MeshCom (escursione), MeshCom ascolto, Potenza e Wi-Fi (configurazione).
+// Le voci del menu (10/12/2026): Diretta, Memoria, RPT (il vecchio Standard), Range, Messaggio, Invia testo, MeshCom (escursione), MeshCom ascolto, Potenza e Wi-Fi (configurazione).
 // sysopMode: dopo "Invia testo" c'e' anche "Comandi Sysop" (i testi non si perdono).
 const MenuItem* defaultMenuItems(size_t& count, bool sysopMode = false);
 

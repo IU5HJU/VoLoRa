@@ -36,14 +36,14 @@ details{margin-top:.8rem}summary{font-weight:600;cursor:pointer}
 <p class="hint">Due schede possono fare da ripetitore: una <strong>RX</strong> ascolta la frequenza di ingresso (quella del profilo, qui sopra) e una <strong>TX</strong> ritrasmette sulla frequenza di uscita. Con un ruolo da ripetitore la scheda non funziona più da stazione: dopo il riavvio mostra lo stato del ripetitore. <strong>Pagina di gestione:</strong> la <strong>RX</strong> con il Wi-Fi di casa configurato apre questa pagina sulla rete di casa (indirizzo e password sul display e sulla seriale all'avvio); la <strong>TX</strong> non ha pagina e si configura dalla RX. Senza Wi-Fi configurato la pagina non si apre: per tornare stazione serve il cavo USB (sito web delle impostazioni o terminale seriale, <code>CFG SET ROLE OFF</code>). Vale dal riavvio.</p>
 </div>
 <div id="nodebox" data-modes="node">
-<p class="hint"><strong>Nodo Internet:</strong> la scheda porta i pacchetti LoRa a un'altra scheda o a un reflector via Wi-Fi (UDP firmato). Solo profilo Standard. Dopo il riavvio la pagina si apre dalla rete di casa (indirizzo e password compaiono sul display per 25 secondi e sono scritti sulla seriale all'avvio) e, per i primi 3 minuti, dal Wi-Fi della scheda.</p>
+<p class="hint"><strong>Nodo Internet:</strong> la scheda porta i pacchetti LoRa a un'altra scheda o a un reflector via Wi-Fi (UDP firmato). Solo modo RPT. Dopo il riavvio la pagina si apre dalla rete di casa (indirizzo e password compaiono sul display per 25 secondi e sono scritti sulla seriale all'avvio) e, per i primi 3 minuti, dal Wi-Fi della scheda.</p>
 </div>
 <div id="statbox" data-modes="node" hidden><h2>Stato del nodo</h2><p id="statlink" class="hint"></p><p id="statlast"></p><p id="statq"></p><p class="hint">Si aggiorna da solo ogni pochi secondi, solo dalla rete di casa. <strong>Ultima stazione</strong>: nominativo, RSSI e SNR dell'ultimo pacchetto ricevuto in radio. <strong>Ultima trasmissione</strong>: il rapporto che il nodo ha mandato al reflector a fine trasmissione, con il <strong>margine</strong> dell'SNR sopra il limite di demodulazione LoRa (per l'SF del nodo: sotto 4 dB in media o 1,5 dB al minimo il segnale è al limite) e i pacchetti persi in radio.</p></div>
 <h2>Radio</h2>
 <label for="profile">Profilo</label>
-<select id="profile"><option value="std">Standard (Codec2 3200)</option><option value="rng">Range (Codec2 1200, collegamenti difficili)</option><option value="msg">Messaggio</option><option value="dir">Diretta (Codec2 3200)</option></select>
-<p class="hint" data-modes="node rptrx rpttx">Il nodo Internet e il ripetitore lavorano solo in Standard (Codec2 3200): gli altri profili non sono selezionabili.</p>
-<div data-modes="off rptrx node"><label for="freq">Frequenza Standard (MHz)</label><input id="freq" inputmode="decimal" required>
+<select id="profile"><option value="dir">Diretta (Codec2 3200, simplex)</option><option value="mem">Memoria (Codec2 3200, canali memorizzati)</option><option value="std">RPT (Codec2 3200, ripetitori con shift)</option><option value="rng">Range (Codec2 1200, collegamenti difficili)</option><option value="msg">Messaggio</option></select>
+<p class="hint" data-modes="node rptrx rpttx">Il nodo Internet e il ripetitore lavorano solo in RPT (Codec2 3200): gli altri profili non sono selezionabili.</p>
+<div data-modes="off rptrx node"><label for="freq">Frequenza RPT (MHz)</label><input id="freq" inputmode="decimal" required>
 <p class="hint">Da 430.000 a 440.000.</p></div>
 <div id="txbox" hidden>
 <label for="freqout">Frequenza di uscita (MHz)</label><input id="freqout" inputmode="decimal">
@@ -55,15 +55,20 @@ details{margin-top:.8rem}summary{font-weight:600;cursor:pointer}
 <p class="hint">Con un altoparlante collegato (per il sysop in postazione) la RX fa ascoltare la voce che riceve. La seriale fra le due schede non cambia; i pin dell'altoparlante sono nella guida del firmware.</p>
 </div>
 <div data-modes="off">
-<label for="shiftdir">Shift (si applica solo alla frequenza del modo standard)</label><select id="shiftdir"><option value="0">Nessuno (simplex, di base)</option><option value="+">+ (trasmetto sopra)</option><option value="-">- (trasmetto sotto)</option></select>
+<label for="shiftdir">Shift (si applica solo alla frequenza del modo RPT)</label><select id="shiftdir"><option value="0">Nessuno (simplex, di base)</option><option value="+">+ (trasmetto sopra)</option><option value="-">- (trasmetto sotto)</option></select>
 <label for="shiftmhz">Scostamento dello shift (MHz, da 0 a 10)</label><input id="shiftmhz" inputmode="decimal" placeholder="7.600">
-<p class="hint">Come l'offset di un ripetitore: si ascolta sulla frequenza Standard e si trasmette sulla frequenza + o - lo scostamento (passi di 1 kHz, deve restare tra 430.000 e 440.000). Vale dal riavvio.</p>
+<p class="hint">Come l'offset di un ripetitore: si ascolta sulla frequenza RPT e si trasmette sulla frequenza + o - lo scostamento (passi di 1 kHz, deve restare tra 430.000 e 440.000). Vale dal riavvio.</p>
 </div>
-<details data-modes="off"><summary>Frequenze degli altri modi (Messaggio, Range, Diretta)</summary>
-<label for="freqmsg">Frequenza Messaggio (MHz)</label><input id="freqmsg" inputmode="decimal" required>
-<label for="freqrange">Frequenza Range (MHz)</label><input id="freqrange" inputmode="decimal" required>
+<details data-modes="off"><summary>Frequenze degli altri modi (Diretta, Range, Messaggio)</summary>
 <label for="freqdir">Frequenza Diretta (MHz)</label><input id="freqdir" inputmode="decimal" required>
-<p class="hint">Da 430.000 a 440.000. Di base seguono la frequenza dello Standard finché non le cambi a mano; possono essere uguali o diverse. La Diretta è in simplex, senza shift.</p>
+<label for="freqrange">Frequenza Range (MHz)</label><input id="freqrange" inputmode="decimal" required>
+<label for="freqmsg">Frequenza Messaggio (MHz)</label><input id="freqmsg" inputmode="decimal" required>
+<p class="hint">Da 430.000 a 440.000. Range e Messaggio seguono la frequenza della Diretta finché non le cambi a mano; possono essere uguali o diverse. La Diretta è in simplex, senza shift.</p>
+</details>
+<details data-modes="off" id="membox" hidden><summary>Canali del Modo Memoria (5)</summary>
+<label for="memsel">Canale in uso</label><select id="memsel"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+<div id="memrows"></div>
+<p class="hint">Una sola frequenza per ricevere e trasmettere (niente shift), da 430.000 a 440.000, con un'etichetta di 1-8 caratteri (lettere, cifre, - _ . /). Il canale si cambia anche dal menu della scheda (Modo Memoria) senza riavvio; dopo il riavvio riparte dall'ultimo scelto. Valgono quando il profilo è Memoria.</p>
 </details>
 <label for="power" id="powerlabel">Potenza (dBm)</label><input id="power" type="number" min="-9" max="22" required>
 <div data-modes="off rptrx"><label for="volume">Volume (0-10)</label><input id="volume" type="number" min="0" max="10" required></div>
@@ -134,7 +139,7 @@ details{margin-top:.8rem}summary{font-weight:600;cursor:pointer}
 <label for="mcdest5">Destinatario 5</label><input id="mcdest5" maxlength="15">
 <div id="textsbox">
 <h2>Testi predefiniti (SMS)</h2>
-<p class="hint">Segnaposti: %C il tuo nominativo, %M il modo del profilo voce (S Standard, R Range, M Messaggio), %F la sua frequenza. Fino a 5 testi da 150 caratteri al massimo (solo ASCII, senza accenti e senza le parentesi graffe), da inviare dal menu della scheda: <strong>Invia testo</strong>. Lascia vuoto un posto per non usarlo. Valgono subito.</p>
+<p class="hint">Segnaposti: %C il tuo nominativo, %M il modo del profilo voce (S Standard, anche per Memoria e RPT, D Diretta, R Range, M Messaggio), %F la sua frequenza. Fino a 5 testi da 150 caratteri al massimo (solo ASCII, senza accenti e senza le parentesi graffe), da inviare dal menu della scheda: <strong>Invia testo</strong>. Lascia vuoto un posto per non usarlo. Valgono subito.</p>
 <label for="text1">Testo 1</label><input id="text1" maxlength="150">
 <label for="text2">Testo 2</label><input id="text2" maxlength="150">
 <label for="text3">Testo 3</label><input id="text3" maxlength="150">
@@ -171,8 +176,10 @@ $('f').addEventListener('input',refreshButtons);$('f').addEventListener('change'
 window.addEventListener('beforeunload',e=>{if(isDirty()){e.preventDefault();e.returnValue='';}});
 let board='';
 let fp='';
-function fill(m){if(m.reboot!==undefined)pendingReboot=m.reboot==='1';if(m.board!==undefined){board=m.board;$('gpsbox').hidden=board!=='tbeam';for(const o of $('role').options)if(o.value==='rptrx'||o.value==='rpttx')o.disabled=board==='tbeam';$('rolenote').hidden=board!=='tbeam';}for(const k of ['callsign','profile','freq','freqmsg','freqrange','freqdir','power','volume','micfloor','pos','qth','gps','role','freqout'])if(m[k]!==undefined&&$(k))$(k).value=m[k];if($('freqout').value==='none')$('freqout').value='';fp=$('freq').value.trim();}
-$('freq').addEventListener('input',()=>{const v=$('freq').value.trim();for(const id of ['freqmsg','freqrange','freqdir'])if($(id).value.trim()===fp)$(id).value=v;fp=v;});   // le frequenze uguali a quella dello Standard la seguono; quelle cambiate a mano restano
+function fill(m){if(m.reboot!==undefined)pendingReboot=m.reboot==='1';if(m.board!==undefined){board=m.board;$('gpsbox').hidden=board!=='tbeam';for(const o of $('role').options)if(o.value==='rptrx'||o.value==='rpttx')o.disabled=board==='tbeam';$('rolenote').hidden=board!=='tbeam';}for(const k of ['callsign','profile','freq','freqmsg','freqrange','freqdir','memsel','power','volume','micfloor','pos','qth','gps','role','freqout'])if(m[k]!==undefined&&$(k))$(k).value=m[k];if($('freqout').value==='none')$('freqout').value='';fp=$('freqdir').value.trim();$('membox').hidden=m.memsel===undefined;}
+$('freqdir').addEventListener('input',()=>{const v=$('freqdir').value.trim();for(const id of ['freqmsg','freqrange'])if($(id).value.trim()===fp)$(id).value=v;fp=v;});   // Range e Messaggio uguali alla Diretta la seguono; quelle cambiate a mano restano
+for(let i=1;i<=5;i++)$('memrows').insertAdjacentHTML('beforeend','<label for="memk'+i+'">Canale '+i+' (MHz, etichetta)</label><div style="display:flex;gap:8px"><input id="memk'+i+'" inputmode="decimal"><input id="meml'+i+'" maxlength="8"></div>');
+async function loadMem(){if($('membox').hidden)return;for(let i=1;i<=5;i++){try{const r=await cmd('CFG GET MEM'+i);const m=/^CFG MEM\d=(\S+) (\S+)$/.exec(r);if(m){$('memk'+i).value=m[1];$('meml'+i).value=m[2];}}catch(e){}}}
 function roleShow(){const r=$('role').value;$('powerlabel').textContent=r==='rptrx'?'Potenza della scheda TX (dBm)':'Potenza (dBm)';const nd=r==='node'||r==='rptrx'||r==='rpttx';for(const o of $('profile').options){o.hidden=nd&&o.value!=='std';o.disabled=nd&&o.value!=='std';}if(nd)$('profile').value='std';   // il nodo lavora solo in Standard: gli altri profili non si scelgono
 $('rxbox').hidden=r!=='rptrx';$('txbox').hidden=r!=='rpttx'&&r!=='rptrx';for(const e of document.querySelectorAll('[data-modes]'))e.classList.toggle('nomode',!e.dataset.modes.split(' ').includes(r));}   // di ogni modalità si vedono solo i suoi campi
 $('role').addEventListener('change',roleShow);
@@ -194,19 +201,22 @@ function netPlan(role){if(role!=='node'&&role!=='rptrx')return null;const ssid=$
 async function saveNet(n){const O=c=>cmd(c).then(r=>{if(!r.startsWith('CFG OK'))throw new Error('Rifiutato ('+c.split(' ')[2]+'): '+r);});if(n.off){await O('CFG SET WIFISSID NONE');return;}await O('CFG SET WIFISSID '+n.ssid);if(n.pass!=='')await O('CFG SET WIFIPASS '+n.pass);await O('CFG SET PEER '+n.peer);await O('CFG SET NODEPORT '+n.lport);await O('CFG SET PEERID '+n.peerid);if(n.nodeid!=='')await O('CFG SET NODEID '+n.nodeid);if(n.key!=='')await O('CFG SET NODEKEY '+n.key);}
 async function loadIdint(){try{const r=await cmd('CFG GET IDINT');if(r.startsWith('CFG IDINT='))$('idint').value=r.slice(10);}catch(e){}try{const r=await cmd('CFG GET IDMORSE');if(r.startsWith('CFG IDMORSE='))$('idmorse').value=r.slice(12)==='off'?'off':'on';}catch(e){}}
 async function loadSysop(){try{const r=await cmd('CFG GET SYSOP');if(r.startsWith('CFG SYSOP ')){const m=parse(r.slice(10));$('sysop').value=m.call&&m.call!=='none'?m.call:'';$('sysopmode').value=m.mode==='on'?'on':'off';$('sysopkey').value='';$('sysopkeyhint').textContent=m.key==='set'?'Chiave impostata (non si mostra). Lascia vuoto per non cambiarla.':'Chiave non impostata.';sysopShow();}}catch(e){}}
-async function load(){try{const t=await cmd('CFG GET');if(!t.startsWith('CFG '))throw new Error(t);fill(parse(t));await loadSysop();await loadIdint();await loadShift();await loadNode();await loadNodeInfo();await loadRole();{const t=introFor(location.hostname,$('role').value);if(t)$('intro').innerHTML=t;}for(let i=1;i<=5;i++){const r=await cmd('CFG GET TEXT'+i);$('text'+i).value=r.startsWith('CFG TEXT'+i+'=')?r.slice(('CFG TEXT'+i+'=').length):'';}try{const r=await cmd('CFG GET MC');if(r.startsWith('CFG MC ')){const m=parse(r.slice(7));$('mcfreq').value=m.freqmc||'';$('mcssid').value=m.ssid||'';$('mcwindow').value=m.window||'';for(let i=1;i<=5;i++){const d=await cmd('CFG GET MCDEST'+i);$('mcdest'+i).value=d.startsWith('CFG MCDEST'+i+'=')?d.slice(('CFG MCDEST'+i+'=').length):'';}}}catch(e){}st('Valori letti dalla scheda.','ok');}catch(e){st('Lettura non riuscita: '+e.message,'err');}}
+async function load(){try{const t=await cmd('CFG GET');if(!t.startsWith('CFG '))throw new Error(t);fill(parse(t));await loadSysop();await loadIdint();await loadShift();await loadMem();await loadNode();await loadNodeInfo();await loadRole();{const t=introFor(location.hostname,$('role').value);if(t)$('intro').innerHTML=t;}for(let i=1;i<=5;i++){const r=await cmd('CFG GET TEXT'+i);$('text'+i).value=r.startsWith('CFG TEXT'+i+'=')?r.slice(('CFG TEXT'+i+'=').length):'';}try{const r=await cmd('CFG GET MC');if(r.startsWith('CFG MC ')){const m=parse(r.slice(7));$('mcfreq').value=m.freqmc||'';$('mcssid').value=m.ssid||'';$('mcwindow').value=m.window||'';for(let i=1;i<=5;i++){const d=await cmd('CFG GET MCDEST'+i);$('mcdest'+i).value=d.startsWith('CFG MCDEST'+i+'=')?d.slice(('CFG MCDEST'+i+'=').length):'';}}}catch(e){}st('Valori letti dalla scheda.','ok');}catch(e){st('Lettura non riuscita: '+e.message,'err');}}
 async function doSave(){
   st('Salvataggio…','');
   const want={callsign:$('callsign').value.trim().toUpperCase(),profile:$('profile').value,freq:$('freq').value.trim(),freqmsg:$('freqmsg').value.trim(),freqrange:$('freqrange').value.trim(),freqdir:$('freqdir').value.trim(),power:$('power').value,volume:$('volume').value,micfloor:$('micfloor').value,pos:$('pos').value,qth:$('qth').value.trim()||'none',role:$('role').value};
+  const memOn=!$('membox').hidden;if(memOn)want.memsel=$('memsel').value;
+  const memCmds=[];if(memOn){for(let i=1;i<=5;i++){const f=$('memk'+i).value.trim(),k=Math.round(parseFloat(f)*1000),l=$('meml'+i).value.trim();if(!/^\d{3}(\.\d{1,3})?$/.test(f)||!(k>=430000&&k<=440000)){st('La frequenza del canale '+i+' deve essere tra 430.000 e 440.000 MHz.','err');return;}if(!/^[A-Za-z0-9._\/-]{1,8}$/.test(l)){st("L'etichetta del canale "+i+' deve avere da 1 a 8 caratteri (lettere, cifre, - _ . /).','err');return;}memCmds.push('CFG SET MEM'+i+' '+f,'CFG SET MEML'+i+' '+l);}}
   {const pw=Number(want.power);if(!Number.isInteger(pw)||!((pw>=-9&&pw<=17)||pw===20||pw===22)){st('La potenza deve essere da -9 a 17 dBm (sotto 2 solo con la radio SX1262), oppure 20 dBm (BOOST) o 22 dBm (BOOST, solo radio SX1262).','err');return;}}
   if(board==='tbeam')want.gps=$('gps').value;
   if(want.role==='rpttx'||want.role==='rptrx'){const fo=$('freqout').value.trim();const k=Math.round(parseFloat(fo)*1000);if(!/^\d{3}(\.\d{1,3})?$/.test(fo)||!(k>=430000&&k<=440000)){st('La frequenza di uscita deve essere tra 430.000 e 440.000 MHz.','err');return;}want.freqout=fo;}   // la T3 non ha il GPS: il comando non si manda
   const net=netPlan(want.role);if(net&&net.err){st(net.err,'err');return;}
-  const keys={callsign:'CALLSIGN',role:'ROLE',freq:'FREQ',freqmsg:'FREQMSG',freqrange:'FREQRANGE',freqdir:'FREQDIR',power:'POWER',volume:'VOLUME',micfloor:'MICFLOOR',profile:'PROFILE',pos:'POS',qth:'QTH',gps:'GPS',freqout:'FREQOUT'};  // il GPS e' in want solo sulla T-Beam
+  const keys={callsign:'CALLSIGN',role:'ROLE',freq:'FREQ',freqmsg:'FREQMSG',freqrange:'FREQRANGE',freqdir:'FREQDIR',power:'POWER',volume:'VOLUME',micfloor:'MICFLOOR',profile:'PROFILE',memsel:'MEMSEL',pos:'POS',qth:'QTH',gps:'GPS',freqout:'FREQOUT'};  // il GPS e' in want solo sulla T-Beam
   const texts=[];for(let i=1;i<=5;i++){const v=$('text'+i).value.trim();if(v!==''&&!/^[\x20-\x7A\x7C\x7E]+$/.test(v)){st('Il testo '+i+' ha caratteri non ammessi: solo ASCII, senza accenti.','err');return;}texts.push(v);}
   try{
     let shk=null;if(!$('shiftdir').disabled&&want.role==='off'){const sf=shiftKhz();if(sf.err){st(sf.err,'err');return;}shk=sf.k;}
     if(shk!==null){const r0=await cmd('CFG SET SHIFT 0');if(!r0.startsWith('CFG OK')){st('Rifiutato (SHIFT): '+r0,'err');return;}}   // prima a 0: la scheda controlla che FREQ + shift resti in banda
+    for(const c of memCmds){const r=await cmd(c);if(!r.startsWith('CFG OK')){st('Rifiutato ('+c+'): '+r,'err');return;}}
     for(const k of Object.keys(keys)){if(want[k]===undefined)continue;const r=await cmd('CFG SET '+keys[k]+' '+want[k]);if(!r.startsWith('CFG OK')){st('Rifiutato ('+keys[k]+'): '+r,'err');return;}}
     if(shk!==null){const rs=await cmd('CFG SET SHIFT '+shk);if(!rs.startsWith('CFG OK')){st('Rifiutato (SHIFT): '+rs,'err');return;}}
     const mcds=[];for(let i=1;i<=5;i++){const d=$('mcdest'+i).value.trim().toUpperCase();if(d!==''&&!/^(\*|[A-Z0-9\/-]{1,15})$/.test(d)){st('Destinatario '+i+' non valido: gruppo, nominativo-SSID, * oppure vuoto.','err');return;}mcds.push(d);}
@@ -225,7 +235,7 @@ async function doSave(){
     const back=parse(await cmd('CFG GET'));const bad=[];
     for(const k of Object.keys(want)){let a=String(back[k]),b=String(want[k]);if(k.startsWith('freq')){a=parseFloat(a);b=parseFloat(b);}else if(k==='qth'&&b!=='none'){const x=b.split(',').map(parseFloat),y=a.split(',').map(parseFloat);if(Math.abs(x[0]-y[0])<2e-5&&Math.abs(x[1]-y[1])<2e-5)continue;}else if(k==='callsign'||k==='profile'||k==='role'){a=a.toLowerCase();b=b.toLowerCase();}else if(!isNaN(a)&&!isNaN(b)){a=Number(a);b=Number(b);}
       if(a!==b)bad.push(k);}
-    fill(back);await loadSysop();await loadIdint();await loadNode();await loadNodeInfo();await loadRole();markClean();
+    fill(back);await loadSysop();await loadIdint();await loadMem();await loadNode();await loadNodeInfo();await loadRole();markClean();
     if(bad.length)st('Salvato, ma la scheda riporta valori diversi: '+bad.join(', '),'err');
     else st('Salvato e riletto dalla scheda: tutto coincide. I cambi di profilo, frequenza, potenza e nominativo valgono dal riavvio.','ok');
   }catch(e){st('Errore di comunicazione: '+e.message,'err');}

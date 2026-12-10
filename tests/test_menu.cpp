@@ -49,12 +49,13 @@ static void testGesture() {
 static void testMenu() {
   size_t n = 0;
   const MenuItem* items = defaultMenuItems(n);
-  CHECK(n == 9);
-  // i tre profili si chiamano "Modo ...": Standard (id 2, Codec2 3200), Range (id 0, Codec2 1200), Messaggio (id 1); le altre voci no
-  CHECK(strcmp(items[0].label, "Modo Standard") == 0 && items[0].id == 2);
-  CHECK(strcmp(items[1].label, "Modo Range") == 0 && items[1].id == 0);
-  CHECK(strcmp(items[2].label, "Modo Messaggio") == 0 && items[2].id == 1);
-  CHECK(strcmp(items[3].label, "Modo Diretta") == 0 && items[3].id == 3);  // Diretta (14/11/2026): come lo Standard, ma frequenza propria e senza shift
+  CHECK(n == 10);
+  // Ordine del 10/12/2026: Diretta (id 3), Memoria (non e' un profilo), RPT (id 2, il vecchio Standard), Range (id 0), Messaggio (id 1)
+  CHECK(strcmp(items[0].label, "Modo Diretta") == 0 && items[0].id == 3);
+  CHECK(strcmp(items[1].label, "Modo Memoria") == 0 && items[1].id == kMenuMemoryId);
+  CHECK(strcmp(items[2].label, "Modo RPT") == 0 && items[2].id == 2);
+  CHECK(strcmp(items[3].label, "Modo Range") == 0 && items[3].id == 0);
+  CHECK(strcmp(items[4].label, "Modo Messaggio") == 0 && items[4].id == 1);
   for (size_t i = 0; i < n; i++) CHECK(strlen(items[i].label) <= 16);  // entrano nelle righe del menu (21 caratteri con "* ")
   // Modo Sysop (25/11/2026): "Comandi Sysop" si AGGIUNGE a "Invia testo", che non si perde piu'
   {
@@ -70,43 +71,45 @@ static void testMenu() {
       if (sy[i].id == kMenuWifiId) wifi = true;
       if (sy[i].id == kMenuPowerId) power = true;
     }
-    CHECK(power);                                                                       // "Potenza" c'e' anche con il modo Sysop
-    CHECK(text && sysop && mesh && wifi);                                               // i testi restano, i comandi si aggiungono
-    CHECK(sy[4].id == kMenuTextId && sy[5].id == kMenuSysopId);                         // "Invia testo" e subito dopo "Comandi Sysop"
-    for (size_t i = 0; i < 4; i++) CHECK(sy[i].id == items[i].id);                      // i profili sono gli stessi di prima
+    CHECK(power);
+    CHECK(text && sysop && mesh && wifi);
+    CHECK(sy[5].id == kMenuTextId && sy[6].id == kMenuSysopId);                         // "Invia testo" e subito dopo "Comandi Sysop"
+    for (size_t i = 0; i < 5; i++) CHECK(sy[i].id == items[i].id);                      // le cinque voci dei modi sono le stesse
     bool normalSysop = false;
     for (size_t i = 0; i < n; i++)
       if (items[i].id == kMenuSysopId) normalSysop = true;
-    CHECK(!normalSysop);                                                                // senza modo Sysop non c'e' "Comandi Sysop"
+    CHECK(!normalSysop);
   }
   Menu m(items, n);
   CHECK(!m.isOpen());
 
-  // Si apre sulla voce in uso (Range, id 0).
+  // Si apre sulla voce in uso (Range, id 0, quarta voce).
   CHECK(m.open(0, 0));
-  CHECK(m.isOpen() && m.selectedIndex() == 1);
-  // Range -> Messaggio -> Diretta -> Invia testo -> MeshCom -> MeshCom ascolto -> Potenza -> Wi-Fi -> Standard -> Range
+  CHECK(m.isOpen() && m.selectedIndex() == 3);
+  // Range -> Messaggio -> Invia testo -> MeshCom -> MeshCom ascolto -> Potenza -> Wi-Fi -> Diretta -> Memoria
   m.next(100);
-  CHECK(m.selectedIndex() == 2 && m.item(2).id == 1);
+  CHECK(m.selectedIndex() == 4 && m.item(4).id == 1);
   m.next(110);
-  CHECK(m.selectedIndex() == 3 && m.item(3).id == 3);  // Diretta
+  CHECK(m.selectedIndex() == 5 && m.item(5).id == kMenuTextId);
   m.next(120);
-  CHECK(m.selectedIndex() == 4 && m.item(4).id == kMenuTextId);  // Invia testo
+  CHECK(m.selectedIndex() == 6 && m.item(6).id == kMenuMeshId);
   m.next(125);
-  CHECK(m.selectedIndex() == 5 && m.item(5).id == kMenuMeshId);  // MeshCom (escursione)
+  CHECK(m.selectedIndex() == 7 && m.item(7).id == kMenuMeshListenId);
   m.next(128);
-  CHECK(m.selectedIndex() == 6 && m.item(6).id == kMenuMeshListenId);  // MeshCom ascolto
+  CHECK(m.selectedIndex() == 8 && m.item(8).id == kMenuPowerId);
   m.next(129);
-  CHECK(m.selectedIndex() == 7 && m.item(7).id == kMenuPowerId);  // Potenza
+  CHECK(m.selectedIndex() == 9 && m.item(9).id == kMenuWifiId);
   m.next(130);
-  CHECK(m.selectedIndex() == 8 && m.item(8).id == kMenuWifiId);
+  CHECK(m.selectedIndex() == 0 && m.item(0).id == 3);  // Diretta
   m.next(150);
-  CHECK(m.selectedIndex() == 0);
-  m.next(200);
   CHECK(m.selectedIndex() == 1);
-  // Conferma della stessa voce: niente da cambiare.
+  // Conferma di Modo Memoria: id 106, non e' un profilo
   Menu::Outcome o = m.confirm(300);
-  CHECK(o.kind == K::Closed && !m.isOpen());
+  CHECK(o.kind == K::Selected && o.id == kMenuMemoryId && !m.isOpen());
+  // Se la Memoria e' in uso, aprendo il menu si evidenzia la Memoria e confermare chiude senza cambiare
+  CHECK(m.open(kMenuMemoryId, 310) && m.selectedIndex() == 1);
+  o = m.confirm(320);
+  CHECK(o.kind == K::Closed);
 
   // Conferma di una voce diversa (da Range a Messaggio).
   CHECK(m.open(0, 1000));
@@ -114,42 +117,18 @@ static void testMenu() {
   o = m.confirm(1200);
   CHECK(o.kind == K::Selected && o.id == 1);
 
-  // Le altre voci si scelgono da qualunque profilo: Invia testo (101), MeshCom (102), Wi-Fi (100); si parte da Messaggio (id 1)
+  // Si parte da Messaggio (id 1, indice 4): Diretta e' sei passi avanti, Invia testo uno, MeshCom due, ascolto tre, Potenza quattro, Wi-Fi cinque
   CHECK(m.open(1, 490));
-  m.next(495);
+  for (int i = 0; i < 6; i++) m.next(491 + i);
   o = m.confirm(498);
   CHECK(o.kind == K::Selected && o.id == 3);  // Diretta: id 3, e' un profilo
-  CHECK(m.open(1, 500));
-  m.next(505);
-  m.next(510);
-  o = m.confirm(520);
-  CHECK(o.kind == K::Selected && o.id == kMenuTextId);  // Invia testo: id 101
-  CHECK(m.open(1, 600));
-  m.next(605);
-  m.next(610);
-  m.next(615);
-  o = m.confirm(620);
-  CHECK(o.kind == K::Selected && o.id == kMenuMeshId);  // MeshCom: id 102, non e' un profilo
-  CHECK(m.open(1, 700));
-  m.next(705);
-  m.next(710);
-  m.next(720);
-  m.next(725);
-  o = m.confirm(730);
-  CHECK(o.kind == K::Selected && o.id == kMenuMeshListenId);  // MeshCom ascolto: id 104
-  CHECK(m.open(1, 740));
-  m.next(745);
-  m.next(750);
-  m.next(760);
-  m.next(765);
-  m.next(766);
-  m.next(768);
-  o = m.confirm(770);
-  CHECK(o.kind == K::Selected && o.id == kMenuWifiId);
-  CHECK(m.open(1, 772));  // Potenza: da Messaggio sono cinque passi
-  for (int i = 0; i < 5; i++) m.next(773 + i);
-  o = m.confirm(780);
-  CHECK(o.kind == K::Selected && o.id == kMenuPowerId);
+  const struct { int steps; uint8_t id; } want[] = {{1, kMenuTextId}, {2, kMenuMeshId}, {3, kMenuMeshListenId}, {4, kMenuPowerId}, {5, kMenuWifiId}};
+  for (const auto& w : want) {
+    CHECK(m.open(1, 500));
+    for (int i = 0; i < w.steps; i++) m.next(505 + i);
+    o = m.confirm(520);
+    CHECK(o.kind == K::Selected && o.id == w.id);
+  }
   {
     int c[kMenuPowerMaxChoices];
     size_t k = menuPowerChoices(false, c, kMenuPowerMaxChoices);  // SX1278: 20, 17, 14, 10, 7, 5, 2
@@ -158,9 +137,9 @@ static void testMenu() {
     CHECK(k == 12 && c[0] == 22 && c[1] == 20 && c[2] == 17 && c[5] == 7 && c[7] == 2 && c[8] == 0 && c[11] == -9);
     CHECK(menuPowerChoices(true, c, 3) == 3);                      // non supera la capienza
   }
-  // Dallo Standard (id 2, in cima) si va al Range con un tocco
+  // Da RPT (id 2, terza voce) si va al Range con un tocco
   CHECK(m.open(2, 800));
-  CHECK(m.selectedIndex() == 0);
+  CHECK(m.selectedIndex() == 2);
   m.next(810);
   o = m.confirm(820);
   CHECK(o.kind == K::Selected && o.id == 0);
@@ -179,7 +158,7 @@ static void testMenu() {
   CHECK(pm.selectedIndex() == 0);
   pm.cancel();
   CHECK(!pm.isOpen());
-  CHECK(m.open(2, 0) && m.selectedIndex() == 0);  // lo Standard e' la prima voce
+  CHECK(m.open(3, 0) && m.selectedIndex() == 0);  // la Diretta e' la prima voce
   m.cancel();
 
   // Nessuna voce disponibile: non si apre.
@@ -213,7 +192,7 @@ static void testFlow() {
 
   // PTT nel menu: voce successiva, non trasmette, il rilascio non arriva al nodo.
   a = f.update(P::Pressed, G::None, true, 0, t += 500);
-  CHECK(!a.pttToNode && a.redraw && a.beep == MenuBeep::Next && m.selectedIndex() == 2);
+  CHECK(!a.pttToNode && a.redraw && a.beep == MenuBeep::Next && m.selectedIndex() == 4);
   a = f.update(P::Released, G::None, true, 0, t += 200);
   CHECK(!a.pttToNode);
 

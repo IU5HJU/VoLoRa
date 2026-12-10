@@ -67,11 +67,12 @@ static void runWifiConfigMode();
 static lcr::SettingsConsole* console = nullptr;  // comandi CFG sulla seriale
 static lcr::PttButton ptt(LCR_PTT_DEBOUNCE_MS);
 static lcr::ButtonGesture volumeButton(30, 2000);  // volume: breve = alza, lunga = menu delle modalita'
+static uint8_t menuCurrentId();  // voce del menu in uso: profilo, o Memoria
 static lcr::Menu* menu = nullptr;
 static lcr::MenuFlow* menuFlow = nullptr;
 static lcr::TextPicker textPicker;  // voce "Invia testo" del menu
 // Voce "MeshCom" del menu (escursione sulla rete di testo): prima si sceglie il testo (o il solo ascolto), poi il destinatario.
-enum class McStage { None, Text, Dest, Sysop, Power };
+enum class McStage { None, Text, Dest, Sysop, Power, Memory };
 static lcr::ChoicePicker mcPicker;
 static McStage mcStage = McStage::None;
 static const char* mcItems[lcr::ChoicePicker::kMaxItems];
@@ -131,7 +132,7 @@ void setup() {
     const lcr::MenuItem* items = lcr::defaultMenuItems(n, settings.sysopMode);
     menu = new lcr::Menu(items, n);
     menuFlow = new lcr::MenuFlow(*menu);
-    ui.setMenu(menu, settings.profile);
+    ui.setMenu(menu, menuCurrentId());
   }
 
   // L'alimentazione va per prima: sulla T-Beam senza il PMU la radio non e' alimentata.
@@ -766,10 +767,14 @@ static void runWifiConfigMode() {
   }
 }
 
+// Voce del menu in uso (segnata con *): il Modo Memoria non e' un profilo, e' una variante del profilo Standard (RPT e' l'altra)
+static uint8_t menuCurrentId() { return settings.memoryMode() ? lcr::kMenuMemoryId : settings.profile; }
+
 // Scelta confermata nel menu: si salva il profilo (le altre impostazioni salvate restano com'erano) e si riavvia.
 static void applyProfileChoice(uint8_t id) {
   lcr::Settings s = console->stored();
   s.profile = id;
+  s.memMode = false;  // Diretta, RPT, Range e Messaggio non sono la Memoria (la Memoria ha la sua voce)
   const lcr::Profile& p = lcr::profileFor(id);
   if (!settingsStorage.save(s)) {
     Serial.println("[menu] ERRORE: salvataggio del profilo non riuscito");
@@ -779,7 +784,7 @@ static void applyProfileChoice(uint8_t id) {
     return;
   }
   Serial.printf("[menu] profilo %s scelto e salvato: riavvio\n", p.name);
-  ui.showMessage("RIAVVIO", p.name);
+  ui.showMessage("RIAVVIO", id == lcr::kProfileStandard ? "RPT" : p.name);
   Serial.flush();
   delay(1500);
   ESP.restart();
@@ -848,6 +853,71 @@ static void powerOpenList(uint32_t now) {
   if (!mcPicker.open(mcItems, n, now, start)) mcStage = McStage::None;
 }
 
+// Voce "Modo Memoria": i cinque canali (etichetta di 8 caratteri e frequenza), in fondo "Indietro"; il canale in uso e' segnato con *.
+// Il profilo e' lo Standard in simplex (niente shift): se si e' gia' in Memoria il canale cambia a caldo, altrimenti si salva e si riavvia.
+static constexpr int kMemBackSlot = 1001;
+static char memLabels[lcr::kMemSlots + 1][28];
+static void memoryOpenList(uint32_t now) {
+  const lcr::Settings& st = console->stored();
+  size_t n = 0, start = 0;
+  for (size_t i = 0; i < lcr::kMemSlots; i++) {
+    const bool inUse = settings.memoryMode() && i == settings.memSel;
+    snprintf(memLabels[i], sizeof(memLabels[i]), "%-8s %u.%03u%s", st.memLabel[i], static_cast<unsigned>(st.memKhz[i] / 1000),
+             static_cast<unsigned>(st.memKhz[i] % 1000), inUse ? " *" : "");
+    mcItems[n] = memLabels[i];
+    if (inUse) start = n;
+    mcSlots[n++] = static_cast<int>(i);
+  }
+  mcItems[n] = "Indietro";
+  mcSlots[n++] = kMemBackSlot;
+  ui.setChoiceTitle("MEMORIA");
+  mcStage = McStage::Memory;
+  if (!mcPicker.open(mcItems, n, now, start)) mcStage = McStage::None;
+}
+
+static void memoryChosen(int slot) {
+  char reply[96];
+  char line[24];
+  const bool wasMemory = settings.memoryMode();
+  if (wasMemory && slot == settings.memSel) return;  // gia' su questo canale
+  if (!wasMemory && console->handleLine("CFG SET PROFILE MEM", reply, sizeof(reply)) != lcr::ConsoleResult::Ok) {
+    Serial.printf("[menu] ERRORE: modo memoria non salvato (%s)\n", reply);
+    ui.showMessage("ERRORE", "Salvataggio fallito");
+    delay(2000);
+    return;
+  }
+  snprintf(line, sizeof(line), "CFG SET MEMSEL %d", slot + 1);
+  if (console->handleLine(line, reply, sizeof(reply)) != lcr::ConsoleResult::Ok) {
+    Serial.printf("[menu] ERRORE: canale non salvato (%s)\n", reply);
+    ui.showMessage("ERRORE", "Salvataggio fallito");
+    delay(2000);
+    return;
+  }
+  const lcr::Settings& st = console->stored();
+  char shown[28];
+  snprintf(shown, sizeof(shown), "%u.%03u MHz", static_cast<unsigned>(st.memKhz[slot] / 1000), static_cast<unsigned>(st.memKhz[slot] % 1000));
+  if (!wasMemory) {  // dal profilo in uso alla Memoria: il profilo cambia, serve il riavvio (riparte dall'ultimo canale scelto)
+    Serial.printf("[menu] modo memoria, canale %s: riavvio\n", st.memLabel[slot]);
+    ui.showMessage("RIAVVIO", st.memLabel[slot]);
+    Serial.flush();
+    delay(1500);
+    ESP.restart();
+    return;
+  }
+  settings.memSel = static_cast<uint8_t>(slot);
+  console->setActiveMemSel(settings.memSel);
+  ui.setSettings(settings);
+  if (!radio.retune(settings)) {
+    Serial.println("[menu] ATTENZIONE: la radio non ha accettato la frequenza (salvata, vale dal riavvio)");
+    ui.showMessage("CANALE SALVATO", "vale dal riavvio");
+    delay(1500);
+    return;
+  }
+  Serial.printf("[menu] canale %s %s scelto e applicato\n", st.memLabel[slot], shown);
+  ui.showMessage(st.memLabel[slot], shown);
+  delay(1200);
+}
+
 // Potenza scelta: si salva (come CFG SET POWER) e si applica subito alla radio, senza riavvio
 static void powerChosen(int dbm) {
   char reply[96];
@@ -895,6 +965,15 @@ static void mcStart(const char* text, const char* dest, uint32_t now) {
 // Scelta confermata: nello stadio del testo, poi in quello del destinatario
 static void mcChosen(size_t index, uint32_t now) {
   const lcr::Settings& st = console->stored();
+  if (mcStage == McStage::Memory) {
+    mcStage = McStage::None;
+    if (mcSlots[index] == kMemBackSlot) {  // Indietro: si torna al menu, sulla voce Modo Memoria
+      menu->open(lcr::kMenuMemoryId, now);
+      return;
+    }
+    memoryChosen(mcSlots[index]);
+    return;
+  }
   if (mcStage == McStage::Power) {
     mcStage = McStage::None;
     if (mcSlots[index] == kPowerBackSlot) {  // Indietro: si torna al menu, sulla voce Potenza
@@ -1003,7 +1082,7 @@ void loop() {
     if (!mcPicker.isOpen() && !ca.chosen) mcStage = McStage::None;  // uscito senza scegliere
     if (ca.chosen) mcChosen(ca.index, now);
   } else {
-    act = menuFlow->update(pttEvent, volEvent, nodeIdle, settings.profile, now);
+    act = menuFlow->update(pttEvent, volEvent, nodeIdle, menuCurrentId(), now);
   }
   // Secondi che restano all'escursione MeshCom (0 se non e' in corso): lettera T, frequenza e schermo
   ui.setRepeaterBusy(node->repeaterBusyRemainingSec(now));
@@ -1027,6 +1106,10 @@ void loop() {
     case lcr::MenuBeep::Cancel: audio.beep(400, 100); break;
     case lcr::MenuBeep::None: break;
   }
+  if (act.outcome.kind == lcr::Menu::Outcome::Kind::Closed && act.outcome.id == lcr::kMenuMemoryId) {
+    memoryOpenList(now);  // Memoria gia' in uso: si aprono comunque i canali per cambiare
+    ui.refresh();
+  }
   if (act.outcome.kind == lcr::Menu::Outcome::Kind::Selected) {
     if (act.outcome.id == lcr::kMenuWifiId) {
       rebootIntoWifiConfig();
@@ -1038,6 +1121,9 @@ void loop() {
       ui.refresh();
     } else if (act.outcome.id == lcr::kMenuPowerId) {
       powerOpenList(now);
+      ui.refresh();
+    } else if (act.outcome.id == lcr::kMenuMemoryId) {
+      memoryOpenList(now);  // sempre i canali, anche se la Memoria e' gia' in uso
       ui.refresh();
     } else if (act.outcome.id == lcr::kMenuSysopId) {
       sysopOpenList(now);

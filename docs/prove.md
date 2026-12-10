@@ -1028,3 +1028,8 @@ La RX del ripetitore (`471ac35`) collegata al Wi-Fi di casa: l'operatore ha rica
 - **Provato sul PC:** `test_menu`, `test_settings`, `test_sysop`, `test_choice_picker`, `test_repeater_config`, `test_node_core`; `run.js` (421 controlli) e `run_wifi.js` (94). **Non provato su scheda**, firmware non compilato qui.
 
 - **10/12/2026, scritte del sottomenu Potenza:** su SX1262 il **22 dBm** si chiama «22 dBm BOOST» e il **20 dBm** è senza la scritta BOOST; su SX1278 il 20 resta «20 dBm BOOST». L'avviso «SOLO BREVI PERIODI» alla conferma vale per 20 e 22. Solo etichette in `src/main.cpp`: non provato su scheda, firmware non compilato qui.
+
+## 10/12/2026: Modo Memoria e Modo RPT (solo PC, nulla provato su scheda)
+
+- **Provato sul PC:** `test_settings` (577 controlli: default, `CFG SET/GET MEM`, `MEML`, `MEMSEL`, `PROFILE MEM/RPT/DIR/STD/QUA`, nessuno shift in Memoria, Range che segue la Diretta, validazione), `test_menu` (123: nuovo ordine, voce Memoria), `test_profile` (nome «RPT»), pagina interna Wi-Fi con scheda finta (`tests/page/run_wifi.js`, 99 controlli: profilo Memoria, cinque canali, validazione, firmware senza Memoria).
+- **Non provato:** compilazione del firmware (`src/main.cpp`, `ui.cpp`, `radio_lora.h`, `settings_nvs.cpp`: nessun PlatformIO qui, la compila la Build di GitHub), cambio canale a caldo sulla radio, riavvio sull'ultimo canale, sigle MR/RPT sul display, pagina del sito (`site/index.html` non aggiornata).

@@ -88,6 +88,17 @@ bool NvsSettingsStorage::load(lcr::Settings& out) {
                                  : (p.isKey("vol") ? lcr::migrateOldVolume(p.getInt("vol", 10)) : lcr::kDefaultVolume);
     out.micFloorDb = p.getInt("floor", lcr::kDefaultMicFloorDb);
     out.profile = static_cast<uint8_t>(p.getUChar("prof", newFormat ? lcr::kProfileStandard : lcr::kProfileRange));  // assente nelle versioni precedenti: erano sul Codec2 1200
+    out.memMode = p.getBool("mvar", false);  // Modo Memoria: assenti nelle versioni precedenti (restano i canali di partenza)
+    out.memSel = static_cast<uint8_t>(p.getUChar("msel", 0));
+    for (size_t i = 0; i < lcr::kMemSlots; i++) {
+      char kk[4] = {'m', 'k', static_cast<char>('1' + i), 0};
+      char kl[4] = {'m', 'l', static_cast<char>('1' + i), 0};
+      out.memKhz[i] = p.getUInt(kk, lcr::kDefaultMemKhz);
+      if (p.isKey(kl)) {
+        memset(out.memLabel[i], 0, sizeof(out.memLabel[i]));
+        p.getString(kl, out.memLabel[i], sizeof(out.memLabel[i]));
+      }
+    }
     out.gpsOn = p.getBool("gps", false);  // assenti nelle versioni precedenti
     out.posTx = p.getBool("ptx", false);
     out.qthSet = p.getBool("qset", false);
@@ -114,6 +125,14 @@ bool NvsSettingsStorage::save(const lcr::Settings& s) {
                     p.putBool("gps", s.gpsOn) > 0 && p.putBool("ptx", s.posTx) > 0 && p.putBool("qset", s.qthSet) > 0 && p.putInt("qlat", s.qthLatE7) > 0 &&
                     p.putInt("qlon", s.qthLonE7) > 0;
   p.putUShort("mcw", s.mcWindowS);
+  p.putBool("mvar", s.memMode);
+  p.putUChar("msel", s.memSel);
+  for (size_t i = 0; i < lcr::kMemSlots; i++) {
+    char kk[4] = {'m', 'k', static_cast<char>('1' + i), 0};
+    char kl[4] = {'m', 'l', static_cast<char>('1' + i), 0};
+    p.putUInt(kk, s.memKhz[i]);
+    p.putString(kl, s.memLabel[i]);
+  }
   p.putInt("shf", s.shiftKhz);
   p.remove("fqua");  // vecchio formato (prima del 12/11/2026)
   p.putString("sop", s.sysopCall);

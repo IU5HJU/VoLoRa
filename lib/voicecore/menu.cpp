@@ -6,10 +6,11 @@ const MenuItem* defaultMenuItems(size_t& count, bool sysopMode) {
   static const MenuItem kItems[] = {
       // "Modo ..." davanti ai tre profili: Standard (Codec2 3200, id 2), Range (Codec2 1200, id 0), Messaggio (id 1). Dal 12/11/2026; prima
       // erano Standard (1200), Messaggio e Qualita' (3200).
-      {"Modo Standard", 2, true},
+      {"Modo Diretta", 3, true},
+      {"Modo Memoria", kMenuMemoryId, true},
+      {"Modo RPT", 2, true},
       {"Modo Range", 0, true},
       {"Modo Messaggio", 1, true},
-      {"Modo Diretta", 3, true},
       {"Invia testo", kMenuTextId, true},
       {"MeshCom", kMenuMeshId, true},
       {"MeshCom ascolto", kMenuMeshListenId, true},
@@ -18,10 +19,11 @@ const MenuItem* defaultMenuItems(size_t& count, bool sysopMode) {
   };
   // Modo Sysop: "Comandi Sysop" si AGGIUNGE a "Invia testo" (i testi predefiniti restano: il sysop e' anche un operatore che manda messaggi)
   static const MenuItem kSysopItems[] = {
-      {"Modo Standard", 2, true},
+      {"Modo Diretta", 3, true},
+      {"Modo Memoria", kMenuMemoryId, true},
+      {"Modo RPT", 2, true},
       {"Modo Range", 0, true},
       {"Modo Messaggio", 1, true},
-      {"Modo Diretta", 3, true},
       {"Invia testo", kMenuTextId, true},
       {"Comandi Sysop", kMenuSysopId, true},
       {"MeshCom", kMenuMeshId, true},
