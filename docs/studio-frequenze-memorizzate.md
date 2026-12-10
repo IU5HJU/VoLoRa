@@ -1,0 +1,45 @@
+# Studio: frequenze memorizzate (5 canali con etichetta) e cambio a caldo
+
+**10/12/2026, studio sul codice: niente è stato implementato né provato su scheda.** Motivo: la rete dei nodi cresce e alcuni sysop usano frequenze diverse da quella del progetto (sovrapposizioni di copertura, disturbi locali). Chi è in mobilità deve poter passare alla frequenza del nodo di cui è in copertura, senza riavviare.
+
+## Cosa c'è oggi
+- La frequenza sta nelle impostazioni (`Settings`): `freqKhz` (Standard), `freqMsgKhz`, `freqRangeKhz`, `freqDirKhz` (0 = come lo Standard), più `shiftKhz`. Cambiarla oggi vale **dal riavvio**.
+- Il cambio a caldo della radio **esiste già e funziona**: `RadioLora::setParams(profilo, kHz)` → `applyParams` (standby, `setFrequency`, banda, SF, CR, sync word, preambolo, di nuovo in ascolto). Lo usano il ripetitore (alterna voce e messaggi) e l'escursione MeshCom.
+- Il campo è controllato fra **430 000 e 440 000 kHz**; sulla SX1262 il cambio di frequenza salta la calibrazione dell'immagine (valida in quella banda: `RadioLora::setFreq`).
+
+## Dove va a finire la frequenza (cosa va aggiornato a caldo)
+1. **La radio:** `rxMhz_` si aggiorna da solo, ma `RadioLora::settings_` è una **copia**: dopo un'escursione MeshCom, una prova FSK (`fskEnd` → `initLora`) o `setMeshcom(false)` la radio tornerebbe alla **frequenza vecchia**. Va aggiornata anche la copia.
+2. **Il display:** `UiNotifier::settings_` è un'altra copia (intestazione «nominativo + MHz»).
+3. **Le impostazioni in uso** (`settings` in `main.cpp`): servono ai testi con `%F` e a `profileFreqKhz()`.
+4. La console (`SettingsConsole`: `stored_`, `active_`, `defaults_`) tiene altre tre copie, che `CFG GET` legge.
+5. Non si tocca il nodo né il reflector: il nodo pubblica la propria frequenza (mappa), la mobile no.
+
+## Memoria
+**RAM** (misurato sul PC con g++, il valore sulla scheda può differire di poco per l'allineamento):
+- `sizeof(Settings)` = **1168 byte**. Copie permanenti in RAM: `settings`, tre nella console, una nella radio, una nel display, `forcedTx` (≈ 7), più due copie temporanee sullo stack (`defaults` all'avvio, `applyProfileChoice`).
+- **Strada A: i 5 canali dentro `Settings`** (5 × (frequenza 4 + etichetta 16) = 100 byte): ≈ +100 byte per copia → **≈ +700 byte** di RAM permanente e +200 byte di stack nei punti con copie locali.
+- **Strada B (consigliata): un blocco a parte** `FreqBank` (5 canali, 104 byte, più il canale scelto) con **una sola copia** in `main.cpp`; nelle copie di `Settings` resta solo la frequenza attiva, che c'è già. **≈ +104 byte** di RAM. Nessuna allocazione dinamica in nessuno dei due casi; il cambio di frequenza non alloca niente.
+- Per confronto: lo heap libero osservato su una scheda in funzione è ≈ 110 KB (registro del nodo del 10/12/2026): l'impatto è sotto lo 0,1% (B) o lo 0,7% (A).
+
+**ROM (flash)** — non misurata qui (nessun PlatformIO nell'ambiente): stima **2-4 KB** di codice (comando `CFG SET FSLOTn`, lettura/scrittura NVS, voce di menu con il selettore già esistente, campi della pagina della scheda) più circa 1-2 KB di testo nella pagina della scheda (`wifi_page.h`). Partizione del programma: 1,875 MB; il 14/11/2026 il programma era 1,30 MB (T3). Impatto **sotto lo 0,3% della partizione**. Le partizioni non si toccano (`tools/check_partitions.py`): l'aggiornamento dalla pagina non cancella le impostazioni.
+
+**NVS** (impostazioni salvate, 20 KB = 5 pagine; una resta riservata, quindi ≈ 504 voci da 32 byte): oggi ci sono ≈ 38 chiavi con testi e stringhe lunghe, stima **100-130 voci usate**. Cinque etichette (16 byte, 2 voci ciascuna) e cinque frequenze (1 voce) = **≈ 15 voci**; come un solo blob da 104 byte sono ≈ 6 voci. In più 1 voce per il canale scelto. **Margine ampio.** Usura: scrivere il canale scelto a ogni cambio è una voce nuova (l'NVS ruota le scritture); anche decine di cambi al giorno non sono un problema.
+
+## Il cambio a caldo
+Sequenza proposta: la scheda è a riposo (come per il menu: nessuna ricezione né trasmissione, nessuna escursione MeshCom, nessuna prova) → si aggiornano le copie (radio, display, impostazioni in uso) → `setParams(profilo in uso, nuova frequenza)` → `startReceive()` → si salva il canale scelto. Tempo: millisecondi (`setFrequency` + standby + ascolto; il ripetitore lo fa già a ogni trasmissione). Rischi:
+- se arriva un pacchetto durante il cambio si perde (la scheda è a riposo, quindi di norma no);
+- con lo **shift** (via ripetitore) la frequenza di trasmissione si ricalcola dalla nuova (`rxMhz_ + shift`): va bene;
+- le frequenze di **Messaggio, Range e Diretta** possono essere diverse dallo Standard: va deciso se il canale scelto sostituisce tutte e quattro o solo quelle che oggi seguono lo Standard (vedi domande);
+- prima del cambio non c'è modo di sapere se il nodo di destinazione è presente: il display deve mostrare **etichetta e frequenza** del canale in uso, per non restare su un canale vuoto senza accorgersene.
+
+## Come si userebbe
+- **Impostazione dei 5 canali:** pagina della scheda (rete di casa o AP), pagina di installazione e `CFG SET FSLOT1 <MHz> <etichetta>` … `FSLOT5`, `CFG GET FSLOT`.
+- **Scelta in mobilità:** voce **Frequenza** del menu OLED (stesso selettore della voce Potenza: elenco con etichette, `*` sulla voce in uso, «Indietro»; il selettore ora ha fino a 16 voci).
+- Il canale scelto resta anche dopo il riavvio (da decidere).
+
+## Domande aperte per l'operatore
+1. Il canale cambia **tutti i profili** (Standard, Range, Messaggio, Diretta) o solo lo Standard e quelli che lo seguono?
+2. Dopo il riavvio si torna al **canale scelto per ultimo** o al **primo/predefinito**?
+3. Le etichette: lunghezza massima (proposta 15 caratteri, 16 con il terminatore, come i destinatari MeshCom) e caratteri ASCII?
+4. Il campo resta **430-440 MHz** o servono canali fuori da quella banda?
+5. Strada **B** (blocco a parte, meno RAM) va bene?
