@@ -37,9 +37,13 @@ Sequenza proposta: la scheda è a riposo (come per il menu: nessuna ricezione n�
 - **Scelta in mobilità:** voce **Frequenza** del menu OLED (stesso selettore della voce Potenza: elenco con etichette, `*` sulla voce in uso, «Indietro»; il selettore ora ha fino a 16 voci).
 - Il canale scelto resta anche dopo il riavvio (da decidere).
 
-## Domande aperte per l'operatore
-1. Il canale cambia **tutti i profili** (Standard, Range, Messaggio, Diretta) o solo lo Standard e quelli che lo seguono?
-2. Dopo il riavvio si torna al **canale scelto per ultimo** o al **primo/predefinito**?
-3. Le etichette: lunghezza massima (proposta 15 caratteri, 16 con il terminatore, come i destinatari MeshCom) e caratteri ASCII?
-4. Il campo resta **430-440 MHz** o servono canali fuori da quella banda?
-5. Strada **B** (blocco a parte, meno RAM) va bene?
+## Decisioni dell'operatore (10/12/2026)
+1. **I canali dei nodi sono indipendenti dalla logica dei profili** e valgono **solo per la voce Standard**, l'unico modo che passa dai nodi ([standard-rete.md](standard-rete.md)). Range, Messaggio e Diretta restano sulle loro frequenze; le frequenze dei profili non si toccano né si riscrivono. Serve anche la scelta «nessun canale» (frequenza normale dello Standard).
+2. **Dopo il riavvio** si riparte dall'**ultimo canale scelto** (si salva 1 byte a ogni cambio).
+3. **Etichette di 8 caratteri ASCII** (blocco dei 5 canali ≈ 5 × (4 + 9) = 65 byte).
+4. **Solo 430-440 MHz**, come oggi (stesso controllo, calibrazione SX1262 invariata).
+5. **Memoria:** blocco a parte (strada B), scelta tecnica mia in assenza di una risposta: una sola copia, ≈ +65 byte di RAM invece di ≈ +100 sulla strada A con le etichette da 15 caratteri.
+
+Conseguenza sul cambio a caldo: cambiano solo la copia della radio e quella del display **quando il profilo in uso è lo Standard**; passando a un altro modo la radio torna alla frequenza di quel modo (`applyParams` con la frequenza del profilo), e tornando allo Standard rientra sul canale scelto. Da fare: il passaggio fra profili a caldo oggi avviene con riavvio, quindi basta applicare il canale all'avvio dello Standard e dal menu; da provare su scheda.
+
+**Non ancora implementato.**
