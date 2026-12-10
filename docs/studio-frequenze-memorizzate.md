@@ -34,7 +34,7 @@ Sequenza proposta: la scheda è a riposo (come per il menu: nessuna ricezione n�
 
 ## Come si userebbe
 - **Impostazione dei 5 canali:** pagina della scheda (rete di casa o AP), pagina di installazione e `CFG SET FSLOT1 <MHz> <etichetta>` … `FSLOT5`, `CFG GET FSLOT`.
-- **Scelta in mobilità:** voce **Frequenza** del menu OLED (stesso selettore della voce Potenza: elenco con etichette, `*` sulla voce in uso, «Indietro»; il selettore ora ha fino a 16 voci).
+- **Scelta in mobilità:** voce **Modo Memoria** del menu OLED (nome scelto dall'operatore il 10/12/2026; prima «Frequenza») (stesso selettore della voce Potenza: elenco con etichette, `*` sulla voce in uso, «Indietro»; il selettore ora ha fino a 16 voci).
 - Il canale scelto resta anche dopo il riavvio (da decidere).
 
 ## Decisioni dell'operatore (10/12/2026)

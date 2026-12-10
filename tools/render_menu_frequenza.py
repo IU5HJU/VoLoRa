@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mockup della voce di menu "Frequenza" (cinque canali dei nodi con etichetta di 8 caratteri, studio del 10/12/2026:
+"""Mockup della voce di menu "Modo Memoria" (cinque canali dei nodi con etichetta di 8 caratteri, studio del 10/12/2026:
 docs/studio-frequenze-memorizzate.md). NON e' ancora nel firmware: usa le stesse funzioni di disegno di tools/render_display.py.
 
 Uso:  python3 tools/render_menu_frequenza.py PERCORSO/glcdfont.c [uscita.png]
@@ -29,21 +29,21 @@ def etichette():
 
 
 def schermate(font):
-    menu = ["Modo Standard", "Modo Range", "Modo Messaggio", "Modo Diretta", "Invia testo", "MeshCom", "MeshCom ascolto", "Frequenza", "Potenza", "Wi-Fi"]
+    menu = ["Modo Standard", "Modo Range", "Modo Messaggio", "Modo Diretta", "Invia testo", "MeshCom", "MeshCom ascolto", "Modo Memoria", "Potenza", "Wi-Fi"]
     voci = etichette()
     return [
-        ("1  Menu principale", "Nuova voce \"Frequenza\", prima di Potenza. Si apre dal menu a volume lungo, come le altre.",
+        ("1  Menu principale", "Nuova voce \"Modo Memoria\", prima di Potenza. Si apre dal menu a volume lungo, come le altre.",
          rd.draw_menu(font, menu, 7, 2)),
-        ("2  Frequenza", "Elenco dei canali: \"Normale\" (nessun canale, la frequenza dello Standard) e i cinque canali con etichetta di 8 caratteri. Si apre sulla voce in uso (*); qui il cursore e' sceso su EMPOLI.",
+        ("2  Modo Memoria", "Elenco dei canali: \"Normale\" (nessun canale, la frequenza dello Standard) e i cinque canali con etichetta di 8 caratteri. Si apre sulla voce in uso (*); qui il cursore e' sceso su EMPOLI.",
          rd.draw_menu(font, voci, 2, 1)),
-        ("3  Fine dell'elenco", "Il posto vuoto si vede ma non si sceglie (si imposta da pagina o da CFG SET FSLOT). In fondo Indietro, che riapre il menu su Frequenza.",
+        ("3  Fine dell'elenco", "Il posto vuoto si vede ma non si sceglie (si imposta da pagina o da CFG SET FSLOT). In fondo Indietro, che riapre il menu su Modo Memoria.",
          rd.draw_menu(font, voci, 6, 1)),
         ("4  Dopo la conferma", "Il canale vale subito, senza riavvio, e si ricorda anche allo spegnimento.",
-         rd.show_message(font, "FREQUENZA", "FI-MM  433.475 MHz")),
+         rd.show_message(font, "MEMORIA", "FI-MM  433.475 MHz")),
         ("5  A riposo sul canale", "Voce Standard sul canale FI-MM: la frequenza in alto e' quella del canale, l'etichetta compare sulla riga libera.",
          rd.draw_main(font, "ASCOLTO", "Canale: FI-MM", "Premi PTT per parlare", badge="S", freq="433.475")),
         ("6  Da un altro modo", "I canali valgono solo per la voce Standard (l'unica che passa dai nodi): da Range, Messaggio o Diretta il menu lo dice e la frequenza non cambia.",
-         rd.show_message(font, "FREQUENZA", "Solo in modo Standard")),
+         rd.show_message(font, "MEMORIA", "Solo in modo Standard")),
     ]
 
 
