@@ -1037,4 +1037,5 @@ La RX del ripetitore (`471ac35`) collegata al Wi-Fi di casa: l'operatore ha rica
 ## 11/12/2026: Modo Memoria, Modo RPT e menu a elenco su scheda (riferito dall'operatore)
 
 - **Riferito dall'operatore (T3 V1.6.1, SX1278):** dopo i firmware del 10-11/12/2026 «il firmware funziona a dovere e i menù sono a posto». Foto e log visti in sessione: elenco a righe di Potenza e Memoria, riga «Canale: ETICHETTA» a riposo con frequenza 433.475 MHz in alto, sigla MR, cambio Diretta ↔ RPT con salvataggio e riavvio (log), riavvio sul canale scelto.
-- **Non registrato nel dettaglio:** il cambio canale a caldo in Memoria con la frequenza in prima riga che segue il canale, la resa della nuova sigla MR 7x9, la prima accensione in Modo Diretta su memoria vuota, la T-Beam (SX1278 e SX1262), la pagina del sito su una scheda vera. Restano da dichiarare quando l'operatore li prova.
+- **Riferito dall'operatore (11/12/2026, T3):** «il cambio di frequenza della lista memoria funziona» (cambio canale a caldo dall'elenco Memoria). Non ho il dettaglio di cosa si è visto in prima riga.
+- **Non registrato nel dettaglio:** la frequenza in prima riga che segue il canale, la resa della nuova sigla MR 7x9, la prima accensione in Modo Diretta su memoria vuota, la T-Beam (SX1278 e SX1262), la pagina del sito su una scheda vera. Restano da dichiarare quando l'operatore li prova.
