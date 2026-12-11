@@ -283,7 +283,7 @@ void setup() {
     Serial.printf("Via ripetitore: ascolto su %.3f MHz, trasmetto su %.3f MHz (shift %+ld kHz)\n", static_cast<double>(settings.freqMhz()),
                   static_cast<double>(settings.txFreqKhz()) / 1000.0, static_cast<long>(settings.shiftKhz));
   }
-  char reply[128];
+  char reply[320];  // la riga CFG GET e' ormai piu' lunga di 128 caratteri (memsel in coda): prima si tagliava
   console->handleLine("CFG GET", reply, sizeof(reply));
   Serial.println(reply);  // la pagina di configurazione legge questa riga
 }

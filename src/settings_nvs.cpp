@@ -18,7 +18,7 @@ lcr::Settings compileTimeSettings() {
   s.powerDbm = LCR_TX_POWER_DBM;
   s.volume = LCR_VOLUME_STEP;
   s.micFloorDb = LCR_MIC_FLOOR_DBFS;
-  s.profile = lcr::kProfileStandard;
+  s.profile = lcr::kProfileDirect;  // prima accensione (memoria vuota): la mobile parte in Modo Diretta (11/12/2026); le schede gia' configurate restano come sono
   s.gpsOn = false;  // il GPS consuma batteria: acceso solo se l'operatore lo sceglie
   s.posTx = false;  // la posizione e' un dato personale: non si trasmette finche' l'operatore non lo sceglie
   s.qthSet = false;
