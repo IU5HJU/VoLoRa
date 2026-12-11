@@ -254,6 +254,18 @@ async function scenario(name, fn, opts = {}) {
     await p.selectOption('#board', 'tbeam');
     check('con la T-Beam SX1278 la release c\'\u00e8', await p.isVisible('#installer'));
   });
+  // T3 studio per GPS esterno BT (11/12/2026): voce a parte nell'elenco delle schede, solo nello sviluppo, con l'avviso che non e' VoLoRa
+  versionsData = { default: BETA.id, versions: [Object.assign({}, BETA, { boards: ['t3', 'tbeam'] }), Object.assign({}, DEV, { boards: ['t3', 'tbeam', 't3gpsbt'] })] };
+  await scenario('T3 studio per GPS esterno BT: voce, avviso e manifest', async (p) => {
+    await until(p, () => !document.getElementById('fwverbox').hidden);
+    check('voce nell\'elenco delle schede', (await p.textContent('#board option[value=t3gpsbt]')).includes('T3 studio per GPS esterno BT'));
+    check('avviso nascosto con la T3 normale', await p.isHidden('#studiohint'));
+    await p.selectOption('#board', 't3gpsbt');
+    check('avviso visibile: non e\' VoLoRa', await p.isVisible('#studiohint') && (await p.textContent('#studiohint')).includes('non è il firmware VoLoRa'));
+    check('passa allo sviluppo, che ha il firmware, e punta al suo manifest', (await p.inputValue('#fwver')) === 'dev' && (await p.getAttribute('#installer', 'manifest')) === 'firmware/dev/t3gpsbt/manifest.json' && await p.isVisible('#installer'));
+    await p.selectOption('#board', 't3');
+    check('tornando alla T3 l\'avviso sparisce', await p.isHidden('#studiohint'));
+  });
   versionsData = { default: BETA.id, versions: [Object.assign({}, BETA, { boards: ['t3'] }), Object.assign({}, DEV, { boards: ['t3'] })] };
   await scenario('menu delle versioni: nessuna versione per la scheda, niente pulsante', async (p) => {
     await until(p, () => !document.getElementById('fwverbox').hidden);

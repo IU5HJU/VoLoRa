@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Assembla il sito statico (pagina di installazione e configurazione) in una cartella.
 #   tools/make_site.sh <cartella-artefatti> <cartella-uscita> <versione> <commit> [<cartella-release>]
-# <cartella-artefatti> contiene firmware-t3-v161/, firmware-tbeam-v12/ e firmware-tbeam-v12-sx1262/ (come li scarica actions/download-artifact),
+# <cartella-artefatti> contiene firmware-t3-v161/, firmware-tbeam-v12/, firmware-tbeam-v12-sx1262/ e firmware-t3-studio-gpsbt/ (come li scarica actions/download-artifact),
 # ognuna con web_factory.bin e ota_update.bin: e' il build corrente.
 # <cartella-release> (facoltativa) contiene una sottocartella per ogni release gia' pubblicata (nome = tag, per esempio
 # v0.1.0-beta.1) con i suoi *-web_factory.bin, piu' index.json di `gh release list --json tagName,publishedAt`:
@@ -64,7 +64,7 @@ manifest() {
 EOF
 }
 
-for pair in "t3:firmware-t3-v161" "tbeam:firmware-tbeam-v12" "tbeam1262:firmware-tbeam-v12-sx1262"; do
+for pair in "t3:firmware-t3-v161" "tbeam:firmware-tbeam-v12" "tbeam1262:firmware-tbeam-v12-sx1262" "t3gpsbt:firmware-t3-studio-gpsbt"; do
   board=${pair%%:*}
   art=${pair#*:}
   test -f "$in/$art/web_factory.bin" || { echo "manca $in/$art/web_factory.bin" >&2; exit 1; }

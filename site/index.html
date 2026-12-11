@@ -89,7 +89,9 @@
       <option value="t3">LILYGO LoRa32 T3 V1.6.1</option>
       <option value="tbeam">LILYGO T-Beam V1.2 (AXP2101) con radio SX1278</option>
       <option value="tbeam1262">LILYGO T-Beam V1.2 (AXP2101) con radio SX1262</option>
+      <option value="t3gpsbt">T3 studio per GPS esterno BT (solo prova, non è VoLoRa)</option>
     </select>
+    <p class="hint" id="studiohint" hidden><strong>Questo non è il firmware VoLoRa</strong>: è un programma di <strong>studio</strong> per la T3 che prova il collegamento Bluetooth classico (SPP) con un GPS esterno, di base il Nokia LD-3W (PIN 0000), e misura la RAM che il Bluetooth si prende. Non trasmette in radio. Dopo l&rsquo;installazione la scheda si collega da sola al GPS e scrive sulla seriale (115200) le frasi NMEA, il fix e l&rsquo;heap libero; lo stesso testo compare nel registro in fondo a questa pagina dopo <em>Collega</em> (il passo 2 non serve: questo programma non ha le impostazioni VoLoRa). Per cambiare indirizzo, PIN o canale del GPS e per cercare i dispositivi serve un monitor seriale a 115200 (comandi <code>HELP</code>, <code>MAC</code>, <code>PIN</code>, <code>CANALE</code>, <code>SCAN</code>). Per tornare a VoLoRa scegli di nuovo una scheda VoLoRa e reinstalla: le impostazioni VoLoRa restano. Studio non provato su scheda: <a href="https://github.com/IU5HJU/VoLoRa/blob/main/docs/studio-gps-bt.md">docs/studio-gps-bt.md</a>.</p>
     <div id="fwverbox" hidden>
       <label for="fwver">Versione del firmware</label>
       <select id="fwver" disabled></select>
@@ -440,6 +442,7 @@
     return false;
   }
   function applyVersion() {
+    $('studiohint').hidden = $('board').value !== 't3gpsbt';
     const have = ensureBoardVersion();
     $('installer').hidden = !have;   // nessuna versione per questa scheda: niente pulsante di installazione
     $('installer').setAttribute('manifest', manifestPath());
