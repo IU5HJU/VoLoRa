@@ -468,6 +468,26 @@ void UiNotifier::repeaterBusy(const char* callsign, uint16_t seconds) {
 
 // Scelta del testo o del destinatario dell'escursione MeshCom: titolo, posizione, voce a capo e istruzioni.
 void UiNotifier::drawChoice() {
+  if (choiceList_) {  // elenco a righe come il menu: intestazione della scheda, cinque righe, la scelta in negativo, la finestra scorre
+    display_.setTextSize(1);
+    constexpr size_t kRows = 5;
+    const size_t sel = choice_->index();
+    const size_t first = sel >= kRows ? sel - (kRows - 1) : 0;
+    for (size_t i = first; i < choice_->count() && i < first + kRows; i++) {
+      const int y = 12 + static_cast<int>(i - first) * 9;
+      if (i == sel) {
+        display_.fillRect(0, y - 1, 128, 9, SSD1306_WHITE);
+        display_.setTextColor(SSD1306_BLACK);
+      }
+      display_.setCursor(2, y);
+      display_.print(choice_->item(i));
+      display_.setTextColor(SSD1306_WHITE);
+    }
+    display_.setCursor(0, 57);
+    display_.print("PTT=avanti  VOL=ok");
+    display_.display();
+    return;
+  }
   display_.clearDisplay();
   display_.setTextSize(1);
   display_.setCursor(0, 0);

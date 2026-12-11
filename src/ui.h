@@ -51,7 +51,9 @@ class UiNotifier : public lcr::INotifier {
   void setPicker(const lcr::TextPicker* picker) { picker_ = picker; }
   // Scelta del testo e del destinatario dell'escursione MeshCom (titolo sulla prima riga).
   void setChoicePicker(const lcr::ChoicePicker* picker) { choice_ = picker; }
-  void setChoiceTitle(const char* title) {
+  // list = true: le voci si mostrano in elenco a righe come il menu (Potenza, Memoria); false: una voce per volta, a capo (testi e destinatari MeshCom)
+  void setChoiceTitle(const char* title, bool list = false) {
+    choiceList_ = list;
     strncpy(choiceTitle_, title, sizeof(choiceTitle_) - 1);
     choiceTitle_[sizeof(choiceTitle_) - 1] = 0;
   }
@@ -176,6 +178,7 @@ class UiNotifier : public lcr::INotifier {
   bool message_ = false;         // profilo Messaggio
   const lcr::ChoicePicker* choice_ = nullptr;
   char choiceTitle_[22] = {0};
+  bool choiceList_ = false;
   int meshSec_ = 0;              // secondi che restano all'escursione MeshCom
   char badge_ = 'S';             // lettera del profilo in uso (S Standard, R Range, M Messaggio), nel riquadro in alto a destra
   uint32_t maxTurnSec_ = 30;     // durata massima di un turno o di un messaggio, secondi

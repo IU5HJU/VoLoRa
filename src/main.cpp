@@ -841,14 +841,14 @@ static void powerOpenList(uint32_t now) {
     const int d = choices[i];
     // "BOOST" sulla potenza piu' alta (22 sulla SX1262, 20 sulla SX1278); il 20 della SX1262 e' senza scritta. L'avviso "solo brevi periodi" compare alla conferma di 20 e 22.
     const char* note = (i == 0 && d > lcr::kMaxPowerDbm) ? " BOOST" : (d == lcr::kMaxPowerDbm ? " (massima)" : (d == minDbm ? " (minima)" : ""));
-    snprintf(powerLabels[n], sizeof(powerLabels[n]), "%d dBm%s%s", d, note, d == settings.powerDbm ? " *" : "");
+    snprintf(powerLabels[n], sizeof(powerLabels[n]), "%c %d dBm%s", d == settings.powerDbm ? '*' : ' ', d, note);
     mcItems[n] = powerLabels[n];
     if (d == settings.powerDbm) start = n;  // si apre sulla voce in uso
     mcSlots[n++] = d;
   }
-  mcItems[n] = "Indietro";
+  mcItems[n] = "  Indietro";
   mcSlots[n++] = kPowerBackSlot;
-  ui.setChoiceTitle("POTENZA");
+  ui.setChoiceTitle("POTENZA", true);
   mcStage = McStage::Power;
   if (!mcPicker.open(mcItems, n, now, start)) mcStage = McStage::None;
 }
@@ -862,15 +862,15 @@ static void memoryOpenList(uint32_t now) {
   size_t n = 0, start = 0;
   for (size_t i = 0; i < lcr::kMemSlots; i++) {
     const bool inUse = settings.memoryMode() && i == settings.memSel;
-    snprintf(memLabels[i], sizeof(memLabels[i]), "%-8s %u.%03u%s", st.memLabel[i], static_cast<unsigned>(st.memKhz[i] / 1000),
-             static_cast<unsigned>(st.memKhz[i] % 1000), inUse ? " *" : "");
+    snprintf(memLabels[i], sizeof(memLabels[i]), "%c %-8s %u.%03u", inUse ? '*' : ' ', st.memLabel[i], static_cast<unsigned>(st.memKhz[i] / 1000),
+             static_cast<unsigned>(st.memKhz[i] % 1000));
     mcItems[n] = memLabels[i];
     if (inUse) start = n;
     mcSlots[n++] = static_cast<int>(i);
   }
-  mcItems[n] = "Indietro";
+  mcItems[n] = "  Indietro";
   mcSlots[n++] = kMemBackSlot;
-  ui.setChoiceTitle("MEMORIA");
+  ui.setChoiceTitle("MEMORIA", true);
   mcStage = McStage::Memory;
   if (!mcPicker.open(mcItems, n, now, start)) mcStage = McStage::None;
 }

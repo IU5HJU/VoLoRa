@@ -32,6 +32,7 @@ class ChoicePicker {
 
   size_t index() const { return index_; }
   size_t count() const { return n_; }
+  const char* item(size_t i) const { return i < n_ ? items_[i] : ""; }
   const char* text() const { return open_ || n_ ? items_[index_] : ""; }
 
  private:
