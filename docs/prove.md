@@ -1041,3 +1041,9 @@ La RX del ripetitore (`471ac35`) collegata al Wi-Fi di casa: l'operatore ha rica
 - **Riferito dall'operatore, con foto (11/12/2026, T3):** la pagina del sito ha permesso di inserire frequenze ed etichette dei canali (LAMPOREC 433.475, VINCI 433.225, MONTELUP 433.620, FIRENZE 433.475, MEM5 433.475). Nella foto l'elenco Memoria è a righe con la scelta in negativo, la sigla MR (7x9) si legge e la frequenza in prima riga (433.225 MHz) corrisponde al canale in uso (VINCI).
 - **Riferito dall'operatore (11/12/2026):** «prima accensione in modo memoria OK». Il firmware su memoria vuota parte in Modo Diretta: da confermare in quale modo si è avviata la scheda.
 - **Non registrato nel dettaglio:** la T-Beam (SX1278 e SX1262) e un nodo vero ricevuto in Memoria. Restano da dichiarare quando l'operatore li prova.
+
+## 11/12/2026: T3 studio per GPS esterno BT, voce nella pagina di installazione
+
+- **Compilato da GitHub:** la Build di `9ad3625` compila il programma di studio (`src/studio_gps_bt.cpp`, ambiente `t3_gpsbt`): flash 1 122 993 byte su 1 966 080 (57%), RAM statica 40 596 byte. Test sul PC e prova della pagina passati.
+- **Riferito dall'operatore, con screenshot (telefono, 11/12/2026):** nella pagina pubblica compare la voce «T3 studio per GPS esterno BT», scelta la scheda compare l'avviso e la versione passa a «Sviluppo main-11/12/2026 (9ad3625)»: «funziona».
+- **Non provato:** l'installazione del programma sulla scheda, il collegamento Bluetooth con il Nokia LD-3W, la lettura delle frasi NMEA, il costo in RAM del Bluetooth classico (riga `COSTO del Bluetooth classico all'avvio`).
