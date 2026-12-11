@@ -61,13 +61,13 @@ void UiNotifier::drawProfileBadge() {
     display_.print("RPT");
     return;
   }
-  if (b == 'S') {  // Memoria: MR in grassetto, due glifi da 5 punti
-    static const char* const kMm[9] = {"X...X", "XX.XX", "X.X.X", "X...X", "X...X", "X...X", "X...X", "X...X", "X...X"};
-    static const char* const kRr[9] = {"XXXX.", "XXXXX", "X...X", "X...X", "XXXX.", "XXX..", "X.XX.", "X..XX", "X...X"};
+  if (b == 'S') {  // Memoria: MR in grassetto, due glifi da 7x9 punti con tratti di 2 punti (x 113-127; il testo della prima riga finisce a x 102)
+    static const char* const kMm[9] = {"XX...XX", "XXX.XXX", "XXXXXXX", "XX.X.XX", "XX...XX", "XX...XX", "XX...XX", "XX...XX", "XX...XX"};
+    static const char* const kRr[9] = {"XXXXXX.", "XXXXXXX", "XX...XX", "XX...XX", "XXXXXX.", "XXXXX..", "XX.XX..", "XX..XX.", "XX...XX"};
     for (int y = 0; y < 9; y++)
-      for (int x = 0; x < 5; x++) {
-        if (kMm[y][x] == 'X') display_.drawPixel(118 + x, y, SSD1306_WHITE);
-        if (kRr[y][x] == 'X') display_.drawPixel(123 + x, y, SSD1306_WHITE);
+      for (int x = 0; x < 7; x++) {
+        if (kMm[y][x] == 'X') display_.drawPixel(113 + x, y, SSD1306_WHITE);
+        if (kRr[y][x] == 'X') display_.drawPixel(121 + x, y, SSD1306_WHITE);
       }
     return;
   }

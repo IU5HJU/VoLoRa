@@ -31,6 +31,16 @@ def con_lettera(o, sigla):
         o.set_cursor(128 - 18, 0)
         o.write("RPT")
         return o
+    if sigla == "MR":  # stessi glifi 7x9 del firmware (src/ui.cpp, drawProfileBadge), x 113 e 121
+        gM = ["XX...XX", "XXX.XXX", "XXXXXXX", "XX.X.XX", "XX...XX", "XX...XX", "XX...XX", "XX...XX", "XX...XX"]
+        gR = ["XXXXXX.", "XXXXXXX", "XX...XX", "XX...XX", "XXXXXX.", "XXXXX..", "XX.XX..", "XX..XX.", "XX...XX"]
+        for y in range(9):
+            for x in range(7):
+                if gM[y][x] == "X":
+                    o.px[y][113 + x] = True
+                if gR[y][x] == "X":
+                    o.px[y][121 + x] = True
+        return o
     x0 = 128 - 10 * len(sigla) - (len(sigla) - 1)
     for i, ch in enumerate(sigla):
         for y, r in enumerate(rd.BADGES[ch]):
