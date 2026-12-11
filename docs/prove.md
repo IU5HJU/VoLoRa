@@ -1040,4 +1040,4 @@ La RX del ripetitore (`471ac35`) collegata al Wi-Fi di casa: l'operatore ha rica
 - **Riferito dall'operatore (11/12/2026, T3):** «il cambio di frequenza della lista memoria funziona» (cambio canale a caldo dall'elenco Memoria). Non ho il dettaglio di cosa si è visto in prima riga.
 - **Riferito dall'operatore, con foto (11/12/2026, T3):** la pagina del sito ha permesso di inserire frequenze ed etichette dei canali (LAMPOREC 433.475, VINCI 433.225, MONTELUP 433.620, FIRENZE 433.475, MEM5 433.475). Nella foto l'elenco Memoria è a righe con la scelta in negativo, la sigla MR (7x9) si legge e la frequenza in prima riga (433.225 MHz) corrisponde al canale in uso (VINCI).
 - **Riferito dall'operatore (11/12/2026):** «prima accensione in modo memoria OK». Il firmware su memoria vuota parte in Modo Diretta: da confermare in quale modo si è avviata la scheda.
-- **Non registrato nel dettaglio:** la T-Beam (SX1278 e SX1262), la pagina del sito su una scheda vera. Restano da dichiarare quando l'operatore li prova.
+- **Non registrato nel dettaglio:** la T-Beam (SX1278 e SX1262) e un nodo vero ricevuto in Memoria. Restano da dichiarare quando l'operatore li prova.
