@@ -193,40 +193,48 @@
 
       <label for="profile">Profilo di trasmissione</label>
       <select id="profile" disabled>
-        <option value="std">Standard: voce in tempo reale, più fedele (SF7, 250 kHz, Codec2 3200)</option>
+        <option value="dir">Diretta: voce in tempo reale in simplex (SF7, 250 kHz, Codec2 3200)</option>
+        <option value="mem">Memoria: come la Diretta ma su uno dei 5 canali memorizzati (SF7, 250 kHz, Codec2 3200)</option>
+        <option value="std">RPT: voce in tempo reale via ripetitore o nodo, con lo shift (SF7, 250 kHz, Codec2 3200)</option>
         <option value="rng">Range: collegamenti difficili, un po' più di portata, meno fedele (SF8, 250 kHz, Codec2 1200)</option>
         <option value="msg">Messaggio: lungo raggio, registra e invia (SF12, 125 kHz)</option>
-        <option value="dir">Diretta: voce in tempo reale, come lo Standard (SF7, 250 kHz, Codec2 3200)</option>
       </select>
-      <p class="hint" data-modes="node rptrx rpttx">Il nodo Internet e il ripetitore lavorano solo in Standard (Codec2 3200): gli altri profili non sono selezionabili.</p>
-      <p class="hint" id="profilehint"><strong>Standard</strong>: voce in tempo reale con Codec2 3200, la più naturale: è il modo di base, quello da usare via ripetitore o nodo. <strong>Range</strong>: voce in tempo reale con Codec2 1200 (il vecchio &ldquo;Standard&rdquo; di prima del 12/11/2026), un po&rsquo; più di portata (circa 2,5 dB teorici in più; sul campo, a circa -115&nbsp;dBm, in Standard si sentiva solo un debole borbottio e in Range ci si sentiva) ma meno fedele: da usare per i collegamenti in condizioni difficili, quando serve quel poco in più. <strong>Diretta</strong>: come lo Standard (stessa voce, stessi parametri radio) ma su una <strong>frequenza tutta sua</strong> e <strong>senza shift</strong>, per il traffico in simplex con un corrispondente vicino quando di solito lavori via ripetitore o nodo. <strong>Messaggio</strong>: tieni premuto il PTT e registra fino a 15 secondi (quanto ripete il ripetitore); un secondo dopo il rilascio la scheda trasmette il messaggio, molto più lentamente del parlato (circa 94 secondi in aria ogni 10 secondi di voce) e con circa 13 dB di sensibilità in più; chi riceve lo ascolta <strong>a ricezione conclusa</strong>. <strong>Le schede con profili diversi non si sentono</strong>: usa lo stesso profilo (e la stessa frequenza) su tutte. Vale dal riavvio.</p>
+      <p class="hint" data-modes="node rptrx rpttx">Il nodo Internet e il ripetitore lavorano solo in RPT (Codec2 3200): gli altri profili non sono selezionabili.</p>
+      <p class="hint" id="profilehint"><strong>RPT</strong> (il vecchio &ldquo;Standard&rdquo;, dal 10/12/2026): voce in tempo reale con Codec2 3200, la più naturale: è il modo di base, quello da usare via ripetitore o nodo, con lo shift. <strong>Memoria</strong>: come lo Standard ma in simplex (ricevi e trasmetti sulla stessa frequenza, senza shift) su uno dei <strong>5 canali memorizzati</strong> con un&rsquo;etichetta di 8 caratteri, per scegliere in mobilità il nodo di cui sei in copertura; il canale si cambia anche dal menu della scheda (&ldquo;Modo Memoria&rdquo;) senza riavvio. <strong>Range</strong>: voce in tempo reale con Codec2 1200 (il vecchio &ldquo;Standard&rdquo; di prima del 12/11/2026), un po&rsquo; più di portata (circa 2,5 dB teorici in più; sul campo, a circa -115&nbsp;dBm, in Standard si sentiva solo un debole borbottio e in Range ci si sentiva) ma meno fedele: da usare per i collegamenti in condizioni difficili, quando serve quel poco in più. <strong>Diretta</strong>: come l&rsquo;RPT (stessa voce, stessi parametri radio) ma su una <strong>frequenza tutta sua</strong> e <strong>senza shift</strong>, per il traffico in simplex con un corrispondente vicino quando di solito lavori via ripetitore o nodo. <strong>Messaggio</strong>: tieni premuto il PTT e registra fino a 15 secondi (quanto ripete il ripetitore); un secondo dopo il rilascio la scheda trasmette il messaggio, molto più lentamente del parlato (circa 94 secondi in aria ogni 10 secondi di voce) e con circa 13 dB di sensibilità in più; chi riceve lo ascolta <strong>a ricezione conclusa</strong>. <strong>Le schede con profili diversi non si sentono</strong>: usa lo stesso profilo (e la stessa frequenza) su tutte. Vale dal riavvio.</p>
 
       <div id="freqbox" data-modes="off rptrx node">
-      <label for="freq" id="freqlabel">Frequenza (MHz)</label>
+      <label for="freq" id="freqlabel">Frequenza RPT (MHz)</label>
       <input id="freq" inputmode="decimal" pattern="[0-9]{3}(\.[0-9]{1,3})?" placeholder="433.475" disabled required>
       <p class="hint" id="freqhint">Da 430.000 a 440.000. Il valore predefinito è un segnaposto: scegli il canale con il band plan IARU Regione 1 / ARI. Le stazioni che si ascoltano devono usare la stessa frequenza.</p>
       </div>
 
       <div id="shiftbox" data-modes="off">
-        <label for="shiftdir">Shift (si applica solo alla frequenza del modo standard)</label>
+        <label for="shiftdir">Shift (si applica solo alla frequenza del modo RPT)</label>
         <select id="shiftdir" disabled><option value="0">Nessuno (simplex, di base)</option><option value="+">+ (trasmetto sopra la frequenza di ascolto)</option><option value="-">&minus; (trasmetto sotto la frequenza di ascolto)</option></select>
         <label for="shiftmhz">Shift: scostamento (MHz, da 0 a 10)</label>
         <input id="shiftmhz" inputmode="decimal" autocomplete="off" placeholder="per esempio 7.600" disabled>
         <p class="hint" id="shifthint">Come l'offset di un ripetitore su una radio: una <strong>direzione</strong> (+ o &minus;) e uno <strong>scostamento libero da 0 a 10 MHz</strong>, a passi di 1 kHz (per esempio 7.600). La scheda <strong>ascolta</strong> sulla frequenza qui sopra (l'uscita del ripetitore) e <strong>trasmette</strong> sulla frequenza + o &minus; lo scostamento (l'ingresso). Con &laquo;Nessuno&raquo; tutto come prima, ascolto e trasmissione sulla stessa frequenza. La frequenza di trasmissione deve restare tra 430.000 e 440.000 MHz (per lo Standard e il Range): altrimenti la scheda rifiuta lo shift. Vale dal riavvio; sul display e in seriale (<code>Via ripetitore: ...</code>) si vede la frequenza di trasmissione. Non vale per i ruoli ripetitore e nodo n&eacute; durante l'escursione MeshCom n&eacute; nei profili <strong>Diretta</strong> (simplex) e <strong>Messaggio</strong> (i messaggi si mandano e si ricevono sulla frequenza di uscita del ripetitore, dove la TX li ascolta).</p>
       </div>
       <details class="falsi" id="otherfreq" data-modes="off">
-      <summary>Frequenze degli altri profili (Range, Messaggio e Diretta)</summary>
-      <label for="freqmsg">Frequenza del profilo Messaggio (MHz)</label>
-      <input id="freqmsg" inputmode="decimal" pattern="[0-9]{3}(\.[0-9]{1,3})?" placeholder="433.475" disabled required>
-      <p class="hint" id="freqmsghint">La scheda usa la frequenza del profilo scelto. Di base seguono la frequenza dello Standard: se la cambi, quelle uguali la seguono. Le frequenze <strong>possono essere uguali</strong> (nelle prove si usa spesso una frequenza nota) e le puoi cambiare a piacere per configurazioni particolari. <button id="sameFreq" type="button" class="secondary" disabled>Usa quella dello Standard</button></p>
-      <label for="freqrange">Frequenza del profilo Range (MHz)</label>
-      <input id="freqrange" inputmode="decimal" pattern="[0-9]{3}(\.[0-9]{1,3})?" placeholder="433.475" disabled required>
-      <p class="hint">Come sopra, per il profilo Range: di base segue lo Standard, e può essere uguale alle altre.</p>
+      <summary>Frequenze degli altri profili (Diretta, Range e Messaggio)</summary>
       <label for="freqdir">Frequenza del profilo Diretta (MHz)</label>
       <input id="freqdir" inputmode="decimal" pattern="[0-9]{3}(\.[0-9]{1,3})?" placeholder="433.475" disabled required>
-      <p class="hint" id="freqdirhint">Il profilo <strong>Diretta</strong> serve per il traffico <strong>in simplex</strong> con un corrispondente vicino: la voce è quella dello Standard (stessi parametri radio, quindi si sente anche con una stazione in Standard sulla stessa frequenza), ma su <strong>questa frequenza, libera da 430.000 a 440.000 MHz, e senza shift</strong>. Si passa dal menu della scheda (&ldquo;Modo Diretta&rdquo;) senza riconfigurare niente: lo shift e le altre frequenze restano per quando torni allo Standard.</p>
+      <p class="hint" id="freqdirhint">Il profilo <strong>Diretta</strong> serve per il traffico <strong>in simplex</strong> con un corrispondente vicino: la voce è quella dell&rsquo;RPT (stessi parametri radio, quindi si sente anche con una stazione in RPT sulla stessa frequenza), ma su <strong>questa frequenza, libera da 430.000 a 440.000 MHz, e senza shift</strong>. Si passa dal menu della scheda (&ldquo;Modo Diretta&rdquo;) senza riconfigurare niente: lo shift e le altre frequenze restano per quando torni all&rsquo;RPT.</p>
+      <label for="freqmsg">Frequenza del profilo Messaggio (MHz)</label>
+      <input id="freqmsg" inputmode="decimal" pattern="[0-9]{3}(\.[0-9]{1,3})?" placeholder="433.475" disabled required>
+      <p class="hint" id="freqmsghint">La scheda usa la frequenza del profilo scelto. Range e Messaggio, di base, seguono la frequenza della Diretta: se la cambi, quelle uguali la seguono. Le frequenze <strong>possono essere uguali</strong> (nelle prove si usa spesso una frequenza nota) e le puoi cambiare a piacere per configurazioni particolari. <button id="sameFreq" type="button" class="secondary" disabled>Usa quella della Diretta</button></p>
+      <label for="freqrange">Frequenza del profilo Range (MHz)</label>
+      <input id="freqrange" inputmode="decimal" pattern="[0-9]{3}(\.[0-9]{1,3})?" placeholder="433.475" disabled required>
+      <p class="hint">Come sopra, per il profilo Range: di base segue la Diretta, e può essere uguale alle altre.</p>
       <p class="hint" id="freqnote" hidden>Stessa frequenza per i due profili: va bene per le prove, ma <strong>non è un canale condiviso</strong>. Profili diversi non si decodificano a vicenda e il controllo "canale occupato" non vede un segnale dell'altro profilo.</p>
 
+      </details>
+      <details class="falsi" id="membox" data-modes="off" hidden>
+      <summary>Canali del Modo Memoria (5)</summary>
+      <label for="memsel">Canale in uso</label>
+      <select id="memsel" disabled><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+      <div id="memrows"></div>
+      <p class="hint">Una sola frequenza per ricevere e trasmettere (niente shift), da 430.000 a 440.000 MHz, con un&rsquo;etichetta di 1-8 caratteri (lettere, cifre, - _ . /). Di base sono tutte 433.475 con etichetta MEM1&hellip;MEM5. Valgono quando il profilo è Memoria; dopo il riavvio la scheda riparte dall&rsquo;ultimo canale scelto.</p>
       </details>
       <label for="power" id="powerlabel">Potenza (dBm)</label>
       <input id="power" type="number" min="2" max="17" step="1" placeholder="10" disabled required>
@@ -518,6 +526,7 @@
   let lastFw = null, lastProto = '';   // firmware letto dalla scheda collegata (null = nessuna scheda)
   function refreshFwInfo() { if (lastFw !== null) $('fwinfo').textContent = fwDescription(lastFw, lastProto); }
   let profileSeen = false;   // l'ultimo CFG GET conteneva il profilo
+  let memSeen = false;     // il firmware conosce il Modo Memoria (CFG GET con memsel=)
   let legacyFw = false;     // il firmware collegato e' precedente alla ridenominazione Standard/Range (12/11/2026)
   let freqRangeSeen = false;
   let freqDirSeen = false;
@@ -549,9 +558,9 @@
     const r = roleSeen ? $('role').value : 'off';  // senza ruolo (firmware vecchio, scheda non collegata) si vedono le impostazioni della stazione
     $('powerlabel').textContent = r === 'rptrx' ? 'Potenza della scheda TX (dBm)' : 'Potenza (dBm)';
     $('powerhint').textContent = r === 'rptrx' ? 'Da 2 a 17 dBm (da -9 con la SX1262), oppure 20 (BOOST) o 22 (BOOST, solo SX1262). È la potenza con cui trasmette la TX: la RX non trasmette e gliela manda insieme al resto.' : 'Da 2 a 17 dBm (da -9 con la SX1262), oppure 20 (BOOST) o 22 (BOOST, solo SX1262).';
-    $('freqlabel').textContent = r === 'rptrx' ? 'Frequenza di ingresso (MHz)' : 'Frequenza (MHz)';
+    $('freqlabel').textContent = r === 'rptrx' ? 'Frequenza di ingresso (MHz)' : 'Frequenza RPT (MHz)';
     $('freqhint').textContent = r === 'rptrx' ? "Da 430.000 a 440.000. È la frequenza su cui la scheda RX ascolta le stazioni (l'ingresso del ripetitore); l'uscita si imposta sulla scheda TX." : 'Da 430.000 a 440.000. Il valore predefinito è un segnaposto: scegli il canale con il band plan IARU Regione 1 / ARI. Le stazioni che si ascoltano devono usare la stessa frequenza.';
-    const nd = r === 'node' || r === 'rptrx' || r === 'rpttx';   // nodo e ripetitore (RX e TX) lavorano solo in Standard (Codec2 3200): gli altri profili non si scelgono
+    const nd = r === 'node' || r === 'rptrx' || r === 'rpttx';   // nodo e ripetitore (RX e TX) lavorano solo in RPT (Codec2 3200): gli altri profili non si scelgono
     for (const o of $('profile').options) { o.hidden = nd && o.value !== 'std'; o.disabled = nd && o.value !== 'std'; }
     if (nd) $('profile').value = 'std';
     $('rxbox').hidden = r !== 'rptrx'; $('txbox').hidden = r !== 'rpttx' && r !== 'rptrx'; $('nodebox').hidden = r !== 'node';
@@ -707,14 +716,15 @@
     }
   }
   function updateFreqNote() {
-    const same = !$('freqmsg').disabled && $('freq').value.trim() !== '' && $('freq').value.trim() === $('freqmsg').value.trim();
+    const fm = $('freqmsg').value.trim();
+    const same = !$('freqmsg').disabled && fm !== '' && (fm === $('freq').value.trim() || (!$('freqdir').disabled && fm === $('freqdir').value.trim()));
     $('freqnote').hidden = !same;
   }
   function setConnected(on) {
     $('connect').disabled = on;
     $('disconnect').disabled = !on;
     for (const id of ['callsign', 'freq', 'power', 'volume', 'micfloor', 'floorDown', 'floorUp', 'measure', 'save', 'reload', 'reset', 'testOn', 'testOff', 'hwMic', 'hwTones']) $(id).disabled = !on;
-    if (!on) { legacyFw = false; profileSeen = false; freqMsgSeen = false; freqRangeSeen = false; freqDirSeen = false; posSeen = false; gpsSeen = false; textSeen = false; mcSeen = false; sysopSeen = false; nodeInfoSeen = false; idintSeen = false; idmorseSeen = false; shiftSeen = false; nodeSeen = false; roleSeen = false; roleShow(); }
+    if (!on) { memSeen = false; legacyFw = false; profileSeen = false; freqMsgSeen = false; freqRangeSeen = false; freqDirSeen = false; posSeen = false; gpsSeen = false; textSeen = false; mcSeen = false; sysopSeen = false; nodeInfoSeen = false; idintSeen = false; idmorseSeen = false; shiftSeen = false; nodeSeen = false; roleSeen = false; roleShow(); }
     $('idint').disabled = !on || !idintSeen;
     for (const id of NET_IDS) $(id).disabled = !on || !nodeSeen;
     for (const id of ['nodessid', 'nodetext']) $(id).disabled = !on || !nodeInfoSeen;
@@ -730,6 +740,8 @@
     $('freqrange').disabled = !on || !freqRangeSeen;
     $('freqdir').disabled = !on || !freqDirSeen;
     $('profile').disabled = !on || !profileSeen;   // il firmware piu' vecchio non ha i profili
+    for (const el of document.querySelectorAll('#memrows input, #memsel')) el.disabled = !on || !memSeen;
+    $('membox').hidden = !memSeen;
   }
 
   const sinks = [];   // ascoltatori di righe (prove che raccolgono piu' risposte)
@@ -749,7 +761,9 @@
         if (m.freqmsg !== undefined) { $('freqmsg').value = m.freqmsg; freqMsgSeen = true; $('freqmsg').disabled = !port; $('sameFreq').disabled = !port; }
         if (m.freqrange !== undefined) { $('freqrange').value = m.freqrange; freqRangeSeen = true; $('freqrange').disabled = !port; }
         if (m.freqdir !== undefined) { $('freqdir').value = m.freqdir; freqDirSeen = true; $('freqdir').disabled = !port; }
+        freqPrev = m.freqdir !== undefined ? m.freqdir : m.freq;   // Range e Messaggio seguono la Diretta
         updateFreqNote();
+        if (m.memsel !== undefined) { memSeen = true; $('memsel').value = m.memsel; $('membox').hidden = false; for (const el of document.querySelectorAll('#memrows input, #memsel')) el.disabled = !port; }
         if (m.profile !== undefined) { $('profile').value = m.profile; profileSeen = true; $('profile').disabled = !port; }
         if (m.micfloor !== undefined) { $('micfloor').value = m.micfloor; lastFloor = Number(m.micfloor); }
         $('testState').textContent = m.test === '1' ? 'Prova ATTIVA' : 'Prova spenta';
@@ -774,6 +788,14 @@
     });
   }
 
+  for (let i = 1; i <= 5; i++) $('memrows').insertAdjacentHTML('beforeend', '<label for="memk' + i + '">Canale ' + i + ' (MHz, etichetta)</label><div style="display:flex;gap:8px"><input id="memk' + i + '" inputmode="decimal" placeholder="433.475" disabled><input id="meml' + i + '" maxlength="8" placeholder="MEM' + i + '" disabled></div>');
+  async function loadMem() {   // CFG GET MEMn -> "CFG MEMn=433.475 ETICHETTA"
+    for (let i = 1; i <= 5; i++) {
+      const r = await send('CFG GET MEM' + i, /^CFG MEM\d=/, 2000);
+      const mm = /^CFG MEM\d=(\S+) (\S+)/.exec(r);
+      if (mm) { $('memk' + i).value = mm[1]; $('meml' + i).value = mm[2]; }
+    }
+  }
   async function send(cmd, re, ms = 3000) {
     const p = waitFor(re, ms);
     log('> ' + cmd);
@@ -843,7 +865,8 @@
       try {
         await send('CFG GET', /^CFG callsign=/, patient ? 2500 : 3000);
         if (legacyFw) setStatus('Questo firmware è precedente al 12/11/2026: i profili si chiamavano Standard (Codec2 1200) e Qualità (Codec2 3200). Aggiorna il firmware (passo 1 della pagina) prima di salvare le impostazioni da qui.', 'err');
-        else setStatus('Impostazioni lette' + (lastBoard ? ' (scheda ' + lastBoard + ')' : '') + '.', 'ok');
+        else if (memSeen) { try { await loadMem(); } catch (e) { log('[memoria] ' + e.message); } }
+        if (!legacyFw) setStatus('Impostazioni lette' + (lastBoard ? ' (scheda ' + lastBoard + ')' : '') + '.', 'ok');
         try {
           const v = await send('CFG VERSION', /^CFG VERSION /, 2000);
           const m = /fw=(\S+)/.exec(v);
@@ -902,7 +925,18 @@
     const fl = Number($('micfloor').value);
     if ($('micfloor').value === '' || !Number.isInteger(fl) || fl < -80 || fl > -36) return { err: 'Il fondo del microfono deve essere un intero da -80 a -36 dBFS.' };
     const prof = $('profile').value;
-    if (!$('profile').disabled && prof !== 'std' && prof !== 'msg' && prof !== 'rng' && prof !== 'dir') return { err: 'Profilo non valido.' };
+    if (!$('profile').disabled && prof !== 'std' && prof !== 'mem' && prof !== 'msg' && prof !== 'rng' && prof !== 'dir') return { err: 'Profilo non valido.' };
+    let mem = null;
+    if (!$('memsel').disabled) {
+      mem = { sel: $('memsel').value, cmds: [] };
+      for (let i = 1; i <= 5; i++) {
+        const f = $('memk' + i).value.trim(), l = $('meml' + i).value.trim();
+        const k = Math.round(parseFloat(f) * 1000);
+        if (!/^\d{3}(\.\d{1,3})?$/.test(f) || k < LIMITS.freqMin || k > LIMITS.freqMax) return { err: 'La frequenza del canale ' + i + ' deve essere tra 430.000 e 440.000 MHz.' };
+        if (!/^[A-Za-z0-9._\/-]{1,8}$/.test(l)) return { err: "L'etichetta del canale " + i + ' deve avere da 1 a 8 caratteri (lettere, cifre, - _ . /).' };
+        mem.cmds.push('CFG SET MEM' + i + ' ' + f, 'CFG SET MEML' + i + ' ' + l);
+      }
+    }
     let pos = null, qth = null, gps = null;
     if (!$('pos').disabled) pos = $('pos').value === 'on' ? 'on' : 'off';
     if (!$('qthlat').disabled) {
@@ -1012,7 +1046,7 @@
       if (+ns > 0 && qth === 'none') return { err: 'Per comparire sulla mappa APRS il nodo ha bisogno della posizione fissa (latitudine e longitudine).' };
       nodeInfo = { ssid: String(+ns), text: nt === '' ? 'NONE' : nt };
     }
-    return { net, shift, nodeInfo, cs, freq: fm, fmsg, frng, fdir, pw, vol, fl, prof, pos, qth, gps, texts, mc, sysop, idint, idmorse, role, freqout, monitor };
+    return { mem, net, shift, nodeInfo, cs, freq: fm, fmsg, frng, fdir, pw, vol, fl, prof, pos, qth, gps, texts, mc, sysop, idint, idmorse, role, freqout, monitor };
   }
 
   // La scheda stampa la posizione fissa con 5 decimali: si confronta con una tolleranza di circa 2 metri.
@@ -1043,6 +1077,7 @@
       replies.push(await send('CFG SET POWER ' + v.pw, /^CFG (OK|ERR)/));
       replies.push(await send('CFG SET VOLUME ' + v.vol, /^CFG (OK|ERR)/));
       replies.push(await send('CFG SET MICFLOOR ' + v.fl, /^CFG (OK|ERR)/));
+      if (v.mem) { for (const c of v.mem.cmds) replies.push(await send(c, /^CFG (OK|ERR)/)); replies.push(await send('CFG SET MEMSEL ' + v.mem.sel, /^CFG (OK|ERR)/)); }
       if (!$('profile').disabled) replies.push(await send('CFG SET PROFILE ' + v.prof, /^CFG (OK|ERR)/));
       if (v.pos !== null) replies.push(await send('CFG SET POS ' + v.pos, /^CFG (OK|ERR)/));
       if (v.qth !== null) replies.push(await send('CFG SET QTH ' + v.qth, /^CFG (OK|ERR)/));
@@ -1127,14 +1162,15 @@
         : 'Il browser non riesce a ricavare la posizione: scrivi i numeri a mano.';
     }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
   });
-  // Le frequenze di Range e Messaggio che erano uguali a quella dello Standard la seguono mentre si scrive; quelle cambiate a mano restano
+  // Le frequenze di Range e Messaggio che erano uguali a quella della Diretta la seguono mentre si scrive; quelle cambiate a mano restano
   let freqPrev = '';
-  $('freq').addEventListener('input', () => {
-    const v = $('freq').value.trim();
-    for (const id of ['freqmsg', 'freqrange', 'freqdir']) if (!$(id).disabled && $(id).value.trim() === freqPrev) $(id).value = v;
+  $('freqdir').addEventListener('input', () => {
+    const v = $('freqdir').value.trim();
+    for (const id of ['freqmsg', 'freqrange']) if (!$(id).disabled && $(id).value.trim() === freqPrev) $(id).value = v;
     freqPrev = v;
     updateFreqNote();
   });
+  $('freq').addEventListener('input', updateFreqNote);
   // La chiave si genera per il nominativo della scheda: a caso (non si puo' ricavare dal nominativo, che e' pubblico) e nuova a ogni pressione. Si ricorda
   // solo QUANDO si e' generata l'ultima per quel nominativo (mai la chiave), per avvisare che la nuova sostituisce la vecchia dopo la registrazione.
   $('genNodeKey').addEventListener('click', () => {
@@ -1170,7 +1206,7 @@
     catch (e) { setStatus('Copia non riuscita: seleziona il testo a mano.', 'err'); }
   });
   $('freqmsg').addEventListener('input', updateFreqNote);
-  $('sameFreq').addEventListener('click', () => { $('freqmsg').value = $('freq').value.trim(); updateFreqNote(); });
+  $('sameFreq').addEventListener('click', () => { $('freqmsg').value = $('freqdir').value.trim(); updateFreqNote(); });
 
   async function reset() {
     if (!confirm('Cancellare le impostazioni salvate e tornare ai valori di fabbrica (N0CALL)?')) return;

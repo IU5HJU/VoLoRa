@@ -6,6 +6,8 @@
   const st = window.__st = {
     cfg: { callsign: 'N0CALL', freq: '433.900', freqmsg: '433.900', freqrange: '433.900', freqdir: '433.900', power: 10, volume: 7, micfloor: -60, profile: 'std', pos: 'off', qth: 'none', gps: 'off' },
     active: { callsign: 'N0CALL', freq: '433.900', freqmsg: '433.900', power: 10, volume: 7, profile: 'std' },
+    noMem: false,         // firmware senza Modo Memoria (10/12/2026): CFG GET senza memsel= e comandi MEM sconosciuti
+    mem: [['433.475', 'MEM1'], ['433.475', 'MEM2'], ['433.475', 'MEM3'], ['433.475', 'MEM4'], ['433.475', 'MEM5']],
     noFreqDir: false,     // firmware senza il profilo Diretta (piu' vecchio)
     noFreqMsg: false,     // firmware con una sola frequenza (piu' vecchio)
     noPos: false,         // firmware senza posizione (piu' vecchio): CFG GET senza pos=/qth= e CFG SET POS/QTH sconosciuti
@@ -47,7 +49,7 @@
   const get = () => {
     const c = st.cfg, a = st.active;
     const reboot = (c.callsign !== a.callsign || c.freq !== a.freq || c.power !== a.power || c.volume !== a.volume || c.profile !== a.profile || c.freqmsg !== a.freqmsg || c.freqrange !== a.freqrange) ? 1 : 0;
-    return `CFG callsign=${c.callsign} freq=${c.freq}${st.noFreqMsg ? '' : ' freqmsg=' + c.freqmsg + (st.legacyFw ? ' freqqual=' : ' freqrange=') + c.freqrange + (st.legacyFw || st.noFreqDir ? '' : ' freqdir=' + c.freqdir)} power=${c.power} volume=${c.volume} micfloor=${c.micfloor}${st.noProfile ? '' : ' profile=' + c.profile} board=${st.board} reboot=${reboot} test=${st.test ? 1 : 0}${st.noPos ? '' : ' pos=' + c.pos + ' qth=' + c.qth}${st.noGps ? '' : ' gps=' + c.gps}${st.noRole ? '' : ' role=' + (c.role || 'off') + ' freqout=' + (c.freqout || c.freq)}`;
+    return `CFG callsign=${c.callsign} freq=${c.freq}${st.noFreqMsg ? '' : ' freqmsg=' + c.freqmsg + (st.legacyFw ? ' freqqual=' : ' freqrange=') + c.freqrange + (st.legacyFw || st.noFreqDir ? '' : ' freqdir=' + c.freqdir)} power=${c.power} volume=${c.volume} micfloor=${c.micfloor}${st.noProfile ? '' : ' profile=' + c.profile} board=${st.board} reboot=${reboot} test=${st.test ? 1 : 0}${st.noPos ? '' : ' pos=' + c.pos + ' qth=' + c.qth}${st.noGps ? '' : ' gps=' + c.gps}${st.noRole ? '' : ' role=' + (c.role || 'off') + ' freqout=' + (c.freqout || c.freq)}${st.noMem ? '' : ' memsel=' + (c.memsel || '1')}`;
   };
   const inRange = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
   const handle = (line) => {
@@ -56,6 +58,16 @@
     if (t[0] !== 'CFG') return;
     const cmd = t[1];
     // CFG SET TEXTn <testo> (il testo e' il resto della riga) e CFG GET TEXTn, come il firmware
+    if (!st.noMem) {
+      let mm = /^CFG\s+GET\s+MEM([1-5])$/i.exec(line.trim());
+      if (mm) return out('CFG MEM' + mm[1] + '=' + st.mem[+mm[1] - 1][0] + ' ' + st.mem[+mm[1] - 1][1]);
+      mm = /^CFG\s+SET\s+MEM([1-5])\s+(\S+)$/i.exec(line.trim());
+      if (mm) { const k = Math.round(parseFloat(mm[2]) * 1000); if (!(k >= 430000 && k <= 440000)) return out('CFG ERR mem fuori dai limiti'); st.mem[+mm[1] - 1][0] = mm[2]; return out('CFG OK mem' + mm[1] + '=' + mm[2]); }
+      mm = /^CFG\s+SET\s+MEML([1-5])\s+(\S+)$/i.exec(line.trim());
+      if (mm) { if (!/^[A-Za-z0-9._\/-]{1,8}$/.test(mm[2])) return out('CFG ERR etichetta'); st.mem[+mm[1] - 1][1] = mm[2]; return out('CFG OK meml' + mm[1] + '=' + mm[2]); }
+      mm = /^CFG\s+SET\s+MEMSEL\s+([1-5])$/i.exec(line.trim());
+      if (mm) { st.cfg.memsel = mm[1]; return out('CFG OK memsel=' + mm[1]); }
+    }
     if (!st.noRole) {
       if (/^CFG\s+GET\s+MONITOR$/i.test(line.trim())) return out('CFG MONITOR=' + st.monitor);
       const rm = /^CFG\s+SET\s+(ROLE|MONITOR|FREQOUT)\s+(\S+)$/i.exec(line.trim());
@@ -186,7 +198,7 @@
         st.cfg.volume = +v; out('CFG OK volume=' + v);
       } else if (key === 'PROFILE' && !st.noProfile) {
         const pv = v.toLowerCase();
-        if (pv !== 'std' && pv !== 'msg' && pv !== 'rng' && !(pv === 'dir' && !st.noFreqDir)) return out('CFG ERR profile usa STD (Standard), RNG (Range), MSG (Messaggio) oppure DIR (Diretta)');
+        if (pv !== 'std' && pv !== 'msg' && pv !== 'rng' && !(pv === 'dir' && !st.noFreqDir) && !(pv === 'mem' && !st.noMem)) return out('CFG ERR profile usa STD (Standard), RNG (Range), MSG (Messaggio) oppure DIR (Diretta)');
         st.cfg.profile = pv; out('CFG OK profile=' + pv);
       } else if (key === 'POS' && !st.noPos) {
         const pv = v.toLowerCase();

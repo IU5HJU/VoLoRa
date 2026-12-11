@@ -163,7 +163,7 @@ async function scenario(name, fn, opts = {}) {
     const c = await cmds(p);
     const idx = (s) => c.indexOf(s);
     check('callsign maiuscolo', idx('CFG SET CALLSIGN IU5HJU') >= 0, c.join(' | '));
-    const order = ['CFG SET CALLSIGN IU5HJU', 'CFG SET FREQ 434.125', 'CFG SET FREQMSG 434.125', 'CFG SET FREQRANGE 434.125', 'CFG SET POWER 12', 'CFG SET VOLUME 4', 'CFG SET MICFLOOR -60', 'CFG SET PROFILE std', 'CFG REBOOT'].map(idx);
+    const order = ['CFG SET CALLSIGN IU5HJU', 'CFG SET FREQ 434.125', 'CFG SET FREQMSG 433.900', 'CFG SET FREQRANGE 433.900', 'CFG SET POWER 12', 'CFG SET VOLUME 4', 'CFG SET MICFLOOR -60', 'CFG SET PROFILE std', 'CFG REBOOT'].map(idx);
     check('ordine dei comandi', order.every((v, i) => v >= 0 && (i === 0 || v > order[i - 1])), c.join(' | '));
     check('messaggio di salvataggio', (await status(p)).includes('Salvato'));
     const st = await p.evaluate(() => window.__st.cfg);
@@ -528,7 +528,7 @@ async function scenario(name, fn, opts = {}) {
           await p.$$eval('#profile option', (os) => os.every((o) => o.value === 'std' ? !o.disabled && !o.hidden : o.disabled && o.hidden)));
     check('nodo: il sysop (nominativo, chiave) c\'e\' perche\' il nodo si comanda via radio, il modo Sysop no', (await p.isVisible('#sysop')) && (await p.isVisible('#sysopkey')) && !(await p.isVisible('#sysopmode')));
     await p.selectOption('#role', 'off');
-    check('stazione normale: tutti i profili selezionabili', await p.$$eval('#profile option', (os) => os.length === 4 && os.every((o) => !o.disabled && !o.hidden)));
+    check('stazione normale: tutti i profili selezionabili', await p.$$eval('#profile option', (os) => os.length === 5 && os.every((o) => !o.disabled && !o.hidden)));
     await p.selectOption('#role', 'node');
     await p.fill('#wifissid', 'CasaWifi'); await p.fill('#peer', '192.168.1.51:5400'); await p.fill('#nodeid', '1'); await p.fill('#nodekey', '000102030405060708090a0b0c0d0e0f');
     await p.click('#save');
@@ -629,12 +629,11 @@ async function scenario(name, fn, opts = {}) {
     await connect(p);
     check('profilo Diretta nell\'elenco', (await p.evaluate(() => Array.from(document.getElementById('profile').options).map((o) => o.value))).includes('dir'));
     check('frequenza Diretta letta e attiva', !(await p.isDisabled('#freqdir')) && (await p.inputValue('#freqdir')) === '433.900');
-    // la frequenza della Diretta uguale a quella dello Standard la segue; quella cambiata a mano resta
+    // la Diretta e' indipendente dalla frequenza RPT (dal 10/12/2026 e' lei il riferimento di Range e Messaggio)
     await p.fill('#freq', '434.100');
-    check('segue lo Standard finche\' e\' uguale', (await p.inputValue('#freqdir')) === '434.100');
+    check('la Diretta non segue la frequenza RPT', (await p.inputValue('#freqdir')) === '433.900');
     await p.fill('#freqdir', '433.500');
-    await p.fill('#freq', '433.000');
-    check('cambiata a mano resta', (await p.inputValue('#freqdir')) === '433.500');
+    check('Range e Messaggio seguono la Diretta', (await p.inputValue('#freqmsg')) === '433.500' && (await p.inputValue('#freqrange')) === '433.500');
     // salvataggio: FREQDIR e PROFILE dir
     await p.fill('#callsign', 'IU5HJU'); await p.selectOption('#profile', 'dir');
     await p.click('#save');
@@ -647,7 +646,7 @@ async function scenario(name, fn, opts = {}) {
     await p.fill('#freqdir', '445.000');
     await p.click('#save');
     await until(p, () => document.getElementById('status').className === 'err');
-    check('Diretta fuori banda rifiutata', (await status(p)).includes('Diretta'), await status(p));
+    check('Diretta fuori banda rifiutata', /Diretta|Messaggio/.test(await status(p)), await status(p));
     check('nessun SET con la Diretta non valida', !(await cmds(p)).some((x) => x.startsWith('CFG SET')));
   });
 
@@ -687,9 +686,9 @@ async function scenario(name, fn, opts = {}) {
     check('nessun errore', !(await status(p)).includes('Errore') && (await status(p)).includes('Salvato'), await status(p));
   });
 
-  await scenario('frequenze dei profili: il pulsante copia quella dello Standard', async (p) => {
+  await scenario('frequenze dei profili: il pulsante copia quella della Diretta', async (p) => {
     await connect(p);
-    await p.fill('#freq', '435.250');
+    await p.fill('#freqdir', '435.250');
     await p.fill('#freqmsg', '433.100');
     await p.click('#sameFreq');
     check('copiata', (await p.inputValue('#freqmsg')) === '435.250');
@@ -1050,25 +1049,51 @@ async function scenario(name, fn, opts = {}) {
     check('Nessuno: shift 0', await p.evaluate(() => window.__st.shift === 0));
   });
 
-  await scenario('frequenze: Range e Messaggio seguono lo Standard finche\' non si cambiano a mano', async (p) => {
+  await scenario('frequenze: Range e Messaggio seguono la Diretta finche\' non si cambiano a mano', async (p) => {
     await connect(p);
-    await p.fill('#freq', '434.100');
+    await p.fill('#freqdir', '434.100');
     check('di base seguono', (await p.inputValue('#freqmsg')) === '434.100' && (await p.inputValue('#freqrange')) === '434.100');
     await p.fill('#freqmsg', '435.500');
-    await p.fill('#freq', '432.000');
+    await p.fill('#freqdir', '432.000');
     check('Messaggio cambiato a mano resta, Range segue', (await p.inputValue('#freqmsg')) === '435.500' && (await p.inputValue('#freqrange')) === '432.000');
     await p.fill('#freqrange', '436.000');
-    await p.fill('#freq', '433.000');
+    await p.fill('#freqdir', '433.000');
     check('anche Range cambiato a mano resta', (await p.inputValue('#freqmsg')) === '435.500' && (await p.inputValue('#freqrange')) === '436.000');
     await p.fill('#freqmsg', '433.000');
-    await p.fill('#freq', '431.000');
+    await p.fill('#freqdir', '431.000');
     check('Messaggio riportato uguale torna a seguire', (await p.inputValue('#freqmsg')) === '431.000' && (await p.inputValue('#freqrange')) === '436.000');
     await p.fill('#callsign', 'IU5HJU');
     await p.click('#save');
     await until(p, () => window.__st.cmds.includes('CFG REBOOT'), null, 15000);
     const c = await cmds(p);
-    check('salvate come nei campi', c.includes('CFG SET FREQ 431.000') && c.includes('CFG SET FREQMSG 431.000') && c.includes('CFG SET FREQRANGE 436.000'), c.join(' | '));
+    check('salvate come nei campi', c.includes('CFG SET FREQDIR 431.000') && c.includes('CFG SET FREQMSG 431.000') && c.includes('CFG SET FREQRANGE 436.000'), c.join(' | '));
     check('nessun errore JavaScript', p.errors.length === 0);
+  });
+
+  await scenario('Modo Memoria: cinque canali, profilo Memoria, canale in uso, validazione', async (p) => {
+    await connect(p);
+    check('riquadro canali visibile e letti', !(await p.isHidden('#membox')) && (await p.inputValue('#memk1')) === '433.475' && (await p.inputValue('#meml5')) === 'MEM5');
+    check('profilo: RPT e Memoria nel menu, ordine Diretta, Memoria, RPT, Range, Messaggio', JSON.stringify(await p.$$eval('#profile option', (os) => os.map((o) => o.value))) === JSON.stringify(['dir', 'mem', 'std', 'rng', 'msg']));
+    await p.fill('#callsign', 'IU5HJU');
+    await p.selectOption('#profile', 'mem'); await p.fill('#memk2', '433.600'); await p.fill('#meml2', 'CASA'); await p.selectOption('#memsel', '2');
+    await p.evaluate(() => { window.__st.cmds.length = 0; });
+    await p.click('#save');
+    await until(p, () => window.__st.cmds.includes('CFG REBOOT'), null, 15000);
+    const c = await cmds(p);
+    check('comandi Memoria salvati', c.includes('CFG SET MEM2 433.600') && c.includes('CFG SET MEML2 CASA') && c.includes('CFG SET MEMSEL 2') && c.includes('CFG SET PROFILE mem'), c.join(' | '));
+    check('stato della scheda', await p.evaluate(() => window.__st.mem[1][0] === '433.600' && window.__st.mem[1][1] === 'CASA' && window.__st.cfg.memsel === '2' && window.__st.cfg.profile === 'mem'));
+    await p.fill('#meml3', 'TROPPO LUNGA'); await p.evaluate(() => { window.__st.cmds.length = 0; });
+    await p.click('#save');
+    await until(p, () => /etichetta/.test(document.getElementById('status').textContent), null, 5000);
+    check('etichetta non valida: non salva', !(await cmds(p)).some((x) => x.startsWith('CFG SET')));
+    check('nessun errore JavaScript', p.errors.length === 0);
+  });
+
+  await scenario('Modo Memoria: firmware senza Memoria, riquadro nascosto e nessun comando MEM', async (p) => {
+    await p.evaluate(() => { window.__st.noMem = true; });
+    await connect(p);
+    check('riquadro nascosto', await p.isHidden('#membox'));
+    check('nessun comando MEM', !(await cmds(p)).some((x) => /MEM/.test(x)));
   });
 
   await scenario('rete: nodo Internet e RX del ripetitore, campi della rete', async (p) => {
