@@ -103,3 +103,11 @@ Il tag e la release li crea chi pubblica, a mano.
 
 - Tag `v0.1.0-rc.1` sul commit `0efa2a3` (Build #473 su `main` e #474 sul tag, verdi), pre-release con i binari delle tre schede e `SHA256SUMS`; note incollate a mano dalla pagina della release.
 - **Pagine:** il tag e `main` avevano lo stesso commit, e la pubblicazione di GitHub Pages del tag ha lo stesso identificativo (`pages_build_version` = commit) di quella di `main`: il sito è rimasto quello di `main` (`version.json` dice `main-19/11/2026`) e il menu non mostrava la rc.1 finché non è partita una nuova pubblicazione da `main` dopo la release (che scarica le release esistenti, rc.1 compresa). Per le prossime release: il commit del tag conviene sia diverso da quello dell'ultima pubblicazione di `main`.
+
+## Pubblicazione della v1.0.0 (12/12/2026)
+
+- Tag `v1.0.0` sul commit `139196c` (Build su `main` e sul tag verdi: test sul PC, prova della pagina, tre schede, release e Pages). Release **non** pre-release, con i binari delle tre schede e `SHA256SUMS`.
+- Le Build dei due commit precedenti (`bd54cf2`, `9ddc42a`) erano fallite per una prova instabile dell'ascolto dal web (`tests/listen_smoke.sh`, controllo dello storico): corretta in `139196c`, nessuna modifica al firmware.
+- Il tag è stato spinto dall'operatore dal proprio computer: dalla sessione di Claude Code il push dei tag è rifiutato (403).
+- Le prove sui binari finali e l'aggiornamento del reflector sono **riferiti** dall'operatore, senza registri ([prove.md](prove.md)).
+- Un commit nuovo su `main` dopo il tag fa ripartire la pubblicazione del sito con le release esistenti (il sito del tag ha lo stesso identificativo di quello di `main`).
