@@ -1047,3 +1047,8 @@ La RX del ripetitore (`471ac35`) collegata al Wi-Fi di casa: l'operatore ha rica
 - **Compilato da GitHub:** la Build di `9ad3625` compila il programma di studio (`src/studio_gps_bt.cpp`, ambiente `t3_gpsbt`): flash 1 122 993 byte su 1 966 080 (57%), RAM statica 40 596 byte. Test sul PC e prova della pagina passati.
 - **Riferito dall'operatore, con screenshot (telefono, 11/12/2026):** nella pagina pubblica compare la voce «T3 studio per GPS esterno BT», scelta la scheda compare l'avviso e la versione passa a «Sviluppo main-11/12/2026 (9ad3625)»: «funziona».
 - **Non provato:** l'installazione del programma sulla scheda, il collegamento Bluetooth con il Nokia LD-3W, la lettura delle frasi NMEA, il costo in RAM del Bluetooth classico (riga `COSTO del Bluetooth classico all'avvio`).
+
+## 12/12/2026 - T3 studio per GPS esterno BT: concluso
+
+- **Riferito dall'operatore:** le prove sul campo con il programma di studio e il GPS Nokia sono risultate positive, l'uso reale non ha rilevato criticità. (Non ho il log della seriale: il costo in RAM del Bluetooth classico misurato resta da annotare, non è nei dati ricevuti.)
+- **Decisione dell'operatore:** il programma di studio viene tolto dalla pagina di installazione; non entra in VoLoRa. Tolto anche dalla Build (il sorgente e l'ambiente `t3_gpsbt` restano). Test della pagina (431 controlli) e del sito (11) passati sul PC.

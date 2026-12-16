@@ -1,5 +1,7 @@
 # Studio: GPS esterno Bluetooth (Nokia LD-3W) sulla T3
 
+> **12/12/2026 - studio concluso.** La prova sul campo con il Nokia LD-3W è andata bene, riferita dall'operatore: nessuna criticità nell'uso reale. Il programma di studio **non è più sulla pagina di installazione né compilato dalla Build**: il sorgente (`src/studio_gps_bt.cpp`) e l'ambiente `t3_gpsbt` restano nel repository per chi vuole ripartire da lì (`pio run -e t3_gpsbt`). **Non è una funzione di VoLoRa**: il firmware VoLoRa non ha il Bluetooth.
+
 **Stato (11/12/2026): programma di prova scritto, compilato solo da GitHub, mai eseguito su una scheda.** Non è VoLoRa e non trasmette in radio.
 
 ## La domanda
