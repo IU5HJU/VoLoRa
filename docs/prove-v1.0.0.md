@@ -49,7 +49,7 @@ Per **ogni scheda** (T3, T-Beam SX1278, T-Beam SX1262 se c'è), con i **binari d
 
 | # | Prova | Stato |
 |---|---|---|
-| 4.1 | README, roadmap, indice, `reflector.md`, `firmware.md`, `protocollo.md` allineati al commit del tag | da rileggere a fine prove |
+| 4.1 | README, roadmap, indice, `reflector.md`, `firmware.md`, `protocollo.md` allineati al commit del tag | fatto il 12/12/2026 |
 | 4.2 | Note [v1.0.0.md](note-rilascio/v1.0.0.md): tolto l'avviso di **BOZZA**, confermate o tolte le righe **[DA CONFERMARE]** | da fare |
 | 4.3 | «Cosa NON è ancora stato provato» aggiornata con quello che resta (più nodi, giudizi di qualità degradati, rinnovo del certificato, SX1262, MeshCom di terzi, Morse) | da fare |
 | 4.4 | Nessuna frase «in preparazione» o «pronta, non pubblicata» nei documenti | da controllare |

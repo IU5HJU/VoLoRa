@@ -1052,3 +1052,8 @@ La RX del ripetitore (`471ac35`) collegata al Wi-Fi di casa: l'operatore ha rica
 
 - **Riferito dall'operatore:** le prove sul campo con il programma di studio e il GPS Nokia sono risultate positive, l'uso reale non ha rilevato criticità. (Non ho il log della seriale: il costo in RAM del Bluetooth classico misurato resta da annotare, non è nei dati ricevuti.)
 - **Decisione dell'operatore:** il programma di studio viene tolto dalla pagina di installazione; non entra in VoLoRa. Tolto anche dalla Build (il sorgente e l'ambiente `t3_gpsbt` restano). Test della pagina (431 controlli) e del sito (11) passati sul PC.
+
+## 12/12/2026 - prove sui binari finali e reflector (riferito dall'operatore)
+
+- **Riferito dall'operatore, dagli utilizzatori e dal progettista:** le prove sui binari finali delle tre schede (avvio con `CFG VERSION`, voce a turni, aggiornamento dalla pagina, collegamento al reflector) e l'aggiornamento del reflector sul server sono state fatte sul campo e funzionano. Non ho registri né foto di queste prove: l'esito è solo riferito, non verificato da me.
+- Su questa base l'operatore ha chiesto di pubblicare il tag `v1.0.0`.
