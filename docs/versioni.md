@@ -7,10 +7,10 @@ e confondeva chi arriva da fuori (la fase di una versione non si capisce dal num
 |---|---|
 | `v0.1.0-beta.1`, `-beta.2` … | **beta**: funziona, ma è ancora in prova sul campo. La prima beta è la prima versione in cui la voce passa davvero da una scheda all'altra |
 | `v0.1.0-rc.1`, `-rc.2` … | **release candidate**: la versione che si pensa sia quella buona; se non emergono difetti diventa la stabile senza modifiche |
-| `v0.1.0` | **stabile** |
+| `v1.0.0` | **stabile**: la prima, decisa il 12/12/2026 dopo prove sul campo senza criticità. La `v0.1.0` prevista non è mai uscita: dalla rc.1 si passa alla 1.0.0 ([note](note-rilascio/v1.0.0.md)) |
 | `v0.1.1` | solo correzioni di difetti, nessuna funzione nuova |
 | `v0.2.0` | funzioni nuove (per esempio il TOT fino a 3 minuti con i profili) |
-| `v1.0.0` | protocollo e funzioni stabili e provati sul campo |
+| `v1.0.1` | solo correzioni (da qui la maggiore `1` vale: protocollo e funzioni non cambiano senza avviso) |
 
 Il numero che sale è sempre più recente; la fase si legge dall'etichetta. Finché la maggiore è `0` ci si riserva di cambiare anche funzioni già presenti.
 
@@ -52,18 +52,18 @@ Una rc è la versione che si pensa sia quella buona: prima di proporla si contro
 
 Il tag lo crea chi pubblica, a mano: i documenti non lo creano.
 
-## Prima della stabile `v0.1.0` (checklist, preparata il 21/11/2026)
+## Prima della stabile (checklist, preparata il 21/11/2026; la stabile è diventata la `v1.0.0` il 12/12/2026)
 
-Una stabile è una rc che **non ha richiesto modifiche**. La rc.1 (19/11/2026, commit `0efa2a3`) è però **più indietro di `main`**: dopo di lei sono arrivati HTTPS, APRS di stazioni e nodi (messaggio `INFO`), qualità del collegamento sulla pagina pubblica, riquadro "Stato del nodo" e `NODESSID`/`NODETEXT`, cioè **cambiamenti al firmware dei nodi**. Quindi, a regola, il percorso corretto è **una rc.2 con queste novità** e, se non emergono difetti, la stabile con gli stessi binari. Pubblicare la stabile direttamente da `main` è una scelta di chi pubblica e va detta nelle note (le note [v0.1.0.md](note-rilascio/v0.1.0.md) sono già scritte per questo caso e comprendono le novità dalla rc.1).
+Una stabile è una rc che **non ha richiesto modifiche**. La rc.1 (19/11/2026, commit `0efa2a3`) è però **più indietro di `main`**: dopo di lei sono arrivati HTTPS, APRS di stazioni e nodi (messaggio `INFO`), qualità del collegamento sulla pagina pubblica, riquadro "Stato del nodo" e `NODESSID`/`NODETEXT`, cioè **cambiamenti al firmware dei nodi**. Quindi, a regola, il percorso corretto è **una rc.2 con queste novità** e, se non emergono difetti, la stabile con gli stessi binari. Pubblicare la stabile direttamente da `main` è una scelta di chi pubblica e va detta nelle note (le note [v1.0.0.md](note-rilascio/v1.0.0.md) sono già scritte per questo caso e comprendono le novità dalla rc.1).
 
-Prima del tag `v0.1.0`:
+Prima del tag `v1.0.0` (le prove, da spuntare, sono in [prove-v1.0.0.md](prove-v1.0.0.md)):
 
 1. **`main` verde** su GitHub Actions (test sul PC, prova della pagina, prova del reflector, compilazione di **tutte** le schede) e `make test` in locale; si annota il numero della Build in [prove.md](prove.md).
 2. **Binari provati:** le tre schede (T3, T-Beam SX1278, T-Beam SX1262 se si ha una scheda) aggiornate **dalla pagina web** con il firmware del commit che si tagga, senza perdere le impostazioni; sul firmware **di quel commit**: avvio (`CFG VERSION`), voce a turni, prova di potenza, collegamento al reflector, pagina dalla rete di casa e riquadro "Stato del nodo". Ogni esito in [prove.md](prove.md).
 3. **Reflector:** `tools/aggiorna-reflector.sh` sul server alla stessa versione, `--tls-check` dice `TLS: si`, pagina pubblica in HTTPS raggiungibile da fuori casa, APRS acceso con il nodo e almeno una stazione visti su aprs.fi.
-4. **Documenti allineati al commit del tag:** [README](../README.md), [roadmap](roadmap.md), [indice](README.md), [reflector.md](reflector.md), [firmware.md](firmware.md), [protocollo.md](protocollo.md), [prove-da-fare-rc1.md](prove-da-fare-rc1.md) (le prove ancora aperte, riportate come tali) e le note [v0.1.0.md](note-rilascio/v0.1.0.md): tolto l'avviso di **BOZZA** e confermate o tolte le righe **[DA CONFERMARE]**; nessuna frase "in preparazione" o "pronta, non pubblicata" nei documenti.
+4. **Documenti allineati al commit del tag:** [README](../README.md), [roadmap](roadmap.md), [indice](README.md), [reflector.md](reflector.md), [firmware.md](firmware.md), [protocollo.md](protocollo.md), [prove-da-fare-rc1.md](prove-da-fare-rc1.md) (le prove ancora aperte, riportate come tali) e le note [v1.0.0.md](note-rilascio/v1.0.0.md): tolto l'avviso di **BOZZA** e confermate o tolte le righe **[DA CONFERMARE]**; nessuna frase "in preparazione" o "pronta, non pubblicata" nei documenti.
 5. **Note di rilascio oneste:** cosa è provato su scheda e cosa no (le prove ancora aperte sono nell'elenco "Cosa NON è ancora stato provato" delle note). Non bloccano la stabile ma vanno dette: T-Beam SX1262 (Standard, Range, trasmissione verso SX1278, toni), MeshCom con dispositivi di terzi, deviazione del Morse, reflector con più nodi, giudizi di qualità degradati, primo rinnovo del certificato, distanze lunghe.
-6. **Dopo il tag:** controllare la Build del tag e che la release sia **non** pre-release (tag senza trattino), che la pagina proponga la versione nuova e che `CFG VERSION` mostri `fw=v0.1.0`; annotare tutto in [prove.md](prove.md).
+6. **Dopo il tag:** controllare la Build del tag e che la release sia **non** pre-release (tag senza trattino), che la pagina proponga la versione nuova e che `CFG VERSION` mostri `fw=v1.0.0`; annotare tutto in [prove.md](prove.md).
 
 Il tag lo crea chi pubblica, a mano: i documenti non lo creano.
 

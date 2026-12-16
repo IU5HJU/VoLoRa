@@ -1,6 +1,6 @@
-# Prove per rilasciare la stabile v0.1.0
+# Prove per rilasciare la stabile v1.0.0
 
-Aperta il **01/12/2026**, su richiesta dell'operatore («iniziamo a eseguire i test necessari per rilasciare la V1»; reflector e dispositivi sul campo «sembrano stabili»). Si riferisce alla checklist **«Prima della stabile `v0.1.0`»** di [versioni.md](versioni.md). Il tag lo crea chi pubblica, a mano: questo documento non lo crea. Chi ha scritto «V1» intendeva la `v0.1.0`; una `v1.0.0` ha un'altra soglia ([versioni.md](versioni.md): «protocollo e funzioni stabili e provati sul campo») e andrebbe decisa a parte.
+Aperta il **01/12/2026**, su richiesta dell'operatore («iniziamo a eseguire i test necessari per rilasciare la V1»; reflector e dispositivi sul campo «sembrano stabili»). Si riferisce alla checklist **«Prima della stabile»** di [versioni.md](versioni.md). **12/12/2026:** su richiesta dell'operatore («prepara tutto il necessario per il rilascio della versione V 1.0.0», dopo prove sul campo senza criticità) la versione da pubblicare è la **`v1.0.0`**: la `v0.1.0` non uscirà, il documento è stato rinominato. Il tag lo crea chi pubblica, a mano: questo documento non lo crea. La soglia della `v1.0.0` ([versioni.md](versioni.md)) è «protocollo e funzioni stabili e provati sul campo»: la decisione è dell'operatore.
 
 **Commit in prova:** quello di `main` al momento del tag; l'ultimo controllato qui è `1e6bc7b`. Dopo ogni modifica a `main` le prove su scheda vanno ripetute su quel commit.
 
@@ -50,13 +50,13 @@ Per **ogni scheda** (T3, T-Beam SX1278, T-Beam SX1262 se c'è), con i **binari d
 | # | Prova | Stato |
 |---|---|---|
 | 4.1 | README, roadmap, indice, `reflector.md`, `firmware.md`, `protocollo.md` allineati al commit del tag | da rileggere a fine prove |
-| 4.2 | Note [v0.1.0.md](note-rilascio/v0.1.0.md): tolto l'avviso di **BOZZA**, confermate o tolte le righe **[DA CONFERMARE]** | da fare |
+| 4.2 | Note [v1.0.0.md](note-rilascio/v1.0.0.md): tolto l'avviso di **BOZZA**, confermate o tolte le righe **[DA CONFERMARE]** | da fare |
 | 4.3 | «Cosa NON è ancora stato provato» aggiornata con quello che resta (più nodi, giudizi di qualità degradati, rinnovo del certificato, SX1262, MeshCom di terzi, Morse) | da fare |
 | 4.4 | Nessuna frase «in preparazione» o «pronta, non pubblicata» nei documenti | da controllare |
 
 ## Dopo il tag
 
-Controllare la Build del tag, che la release **non** sia pre-release (tag senza trattino), che la pagina proponga la versione nuova e che `CFG VERSION` dia `fw=v0.1.0`; annotare tutto in [prove.md](prove.md).
+Controllare la Build del tag, che la release **non** sia pre-release (tag senza trattino), che dopo il tag parta una nuova Build da `main` con un commit diverso (la pagina del tag ha lo stesso identificativo di quella di `main` e non la sostituisce, vedi [versioni.md](versioni.md)), che la pagina proponga la versione nuova e che `CFG VERSION` dia `fw=v1.0.0`; annotare tutto in [prove.md](prove.md).
 
 ## Registro di questa sessione di prove
 
