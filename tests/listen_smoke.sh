@@ -145,11 +145,14 @@ pub -H "X-Ascolto: $TICKET" $P/ascolto/api/stato | grep -q '"valid":false' && ok
 [ "$(code -H "X-Ascolto: $TICKET" $P/ascolto/audio)" = "403" ] && ok "dopo il kick l'audio e' negato (403)" || ko "kick: audio ancora aperto"
 waitfor "$D/ref.out" "IU5HJU: tolto dal sysop" 15 && ok "il registro dice che e' stato tolto" || ko "il registro dice che e' stato tolto"
 waitfor "$D/ref.out" "IU5HJU: ascolto finito" 15 && ok "il registro dice che l'ascolto e' finito" || ko "il registro dice che l'ascolto e' finito"
-# il registro scrive "ascolto finito" un attimo prima di aggiungere la riga allo storico: si aspetta la riga (senza, la prova era instabile)
-waitfor "$D/ascolto-storico.log" "^[0-9-]* [0-9:]*;IU5HJU;[0-9]* s;tolto dal sysop" 5
-grep -q "^[0-9-]* [0-9:]*;IU5HJU;[0-9]* s;tolto dal sysop" "$D/ascolto-storico.log" && ok "lo storico su file ha la riga con nominativo, durata e motivo" || ko "storico su file"
-api http://127.0.0.1:$WEB/api/ascolto | grep -q '"history":\[{"at":"[0-9-]* [0-9:]*","call":"IU5HJU","durationS":[0-9]*,"end":"tolto dal sysop' && ok "lo storico e' nella pagina di amministrazione" || ko "storico in amministrazione"
-grep -qE '@|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' "$D/ascolto-storico.log" && ko "lo storico ha indirizzi" || ok "lo storico non ha email ne' indirizzi di rete"
+# il registro scrive "ascolto finito" un attimo prima di aggiungere la riga allo storico, e altre sessioni (i curl dell'audio) possono
+# chiudersi dopo: la riga del kick puo' non essere l'ultima ne' stare ancora nel file corrente (qui si ruota ogni 100 byte)
+sleep 2
+cat "$D"/ascolto-storico.log* > "$D/storico-tutto.txt" 2>/dev/null
+grep -q "^[0-9-]* [0-9:]*;IU5HJU;[0-9]* s;tolto dal sysop" "$D/storico-tutto.txt" && ok "lo storico su file ha la riga con nominativo, durata e motivo" || { ko "storico su file"; ls -la "$D" | grep storico; cat "$D/storico-tutto.txt"; }
+AH=$(api http://127.0.0.1:$WEB/api/ascolto)
+echo "$AH" | grep -q '"call":"IU5HJU","durationS":[0-9]*,"end":"tolto dal sysop' && ok "lo storico e' nella pagina di amministrazione" || { ko "storico in amministrazione"; echo "$AH" | cut -c1-600; }
+grep -qE '@|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' "$D/storico-tutto.txt" && ko "lo storico ha indirizzi" || ok "lo storico non ha email ne' indirizzi di rete"
 wait $CURL 2>/dev/null
 wait $NODE 2>/dev/null
 # lo spegnimento dalla pagina di amministrazione
