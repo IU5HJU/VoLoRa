@@ -1057,3 +1057,9 @@ La RX del ripetitore (`471ac35`) collegata al Wi-Fi di casa: l'operatore ha rica
 
 - **Riferito dall'operatore, dagli utilizzatori e dal progettista:** le prove sui binari finali delle tre schede (avvio con `CFG VERSION`, voce a turni, aggiornamento dalla pagina, collegamento al reflector) e l'aggiornamento del reflector sul server sono state fatte sul campo e funzionano. Non ho registri né foto di queste prove: l'esito è solo riferito, non verificato da me.
 - Su questa base l'operatore ha chiesto di pubblicare il tag `v1.0.0`.
+
+## 12/12/2026 - v1.0.0 pubblicata
+
+- **Build:** il tag `v1.0.0` (commit `139196c`) e i due commit successivi su `main` (`b2a7d8a`, `4f0eeef`) sono verdi: test sul PC, prova della pagina, tre schede, release e Pages.
+- **Release:** non pre-release, con i binari delle tre schede e `SHA256SUMS`; le note sono state incollate dall'operatore.
+- **Riferito dall'operatore:** la pagina di installazione propone la 1.0.0 e funziona.
