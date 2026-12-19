@@ -1067,3 +1067,8 @@ La RX del ripetitore (`471ac35`) collegata al Wi-Fi di casa: l'operatore ha rica
 ## 19/12/2026 - documentazione allineata (solo documenti)
 
 - Aggiornati: `README.md`, `docs/guida-rapida.md` (Modo Memoria con i cinque canali alfanumerici, menu Potenza, BOOST, prima accensione in Diretta), `docs/firmware.md` (nuova sezione Potenza e BOOST; Memoria non più «solo PC»), `docs/display.md`, `docs/protocollo.md` (comando Sysop POTENZA: ammessi anche 20 e 22), `docs/standard-rete.md` (riga Memoria nella tabella), `docs/studio-frequenze-memorizzate.md` (studio ora implementato). Nessuna modifica al firmware; i contenuti vengono dal codice e dalle prove già registrate sopra, non c'è nessuna prova nuova.
+
+## 19/12/2026 - pagina di installazione con lo stile Material 3
+
+- La pagina `site/index.html` ha ora lo stesso stile Material 3 di www.iu5hju.it (barra superiore, schede e campi arrotondati, pulsanti a pillola, avviso e messaggio di stato rifatti, spaziature su griglia da 8 px, modo chiaro e scuro). Cambia solo la grafica: nessun identificativo né comportamento della pagina è stato toccato.
+- **Sul PC:** prova della pagina 431 controlli, pagina Wi-Fi 99, sito 11, tutti passati; aperta in un browser di prova a 1000 e 390 px, senza scorrimento orizzontale. **Non provata** con una scheda collegata né da un telefono vero.

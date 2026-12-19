@@ -2,68 +2,98 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#0b57d0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VoLoRa: installa e configura</title>
 <style>
-  :root { --bg:#f6f7f9; --fg:#1b1f24; --muted:#5b6570; --card:#fff; --line:#d5dae0; --accent:#0b5fc2; --warn-bg:#fff4d6; --warn-line:#e0b400; --err:#b3261e; --ok:#1a7f37; --log-bg:#10151b; --log-fg:#c9d4df; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#12161b; --fg:#e6eaee; --muted:#9aa5b1; --card:#1a2028; --line:#2d3641; --accent:#5aa2ff; --warn-bg:#3a3116; --warn-line:#b38f00; --err:#ff8a80; --ok:#56d364; --log-bg:#0b0e12; --log-fg:#c9d4df; } }
+  /* Material 3 (come www.iu5hju.it): token di colore chiari e scuri, forme arrotondate, griglia da 8 px */
+  :root { color-scheme: light dark;
+    --bg:#f8f9ff; --fg:#191c20; --muted:#43474e; --card:#f2f3fa; --line:#c3c6cf; --accent:#0b57d0; --on-accent:#fff; --accent-soft:#d3e3fd; --on-accent-soft:#041e49;
+    --tonal:#dde3ea; --on-tonal:#151c22; --field:#fff; --bar:#eceef4;
+    --warn-bg:#ffdea6; --warn-fg:#261900; --warn-line:transparent; --err:#ba1a1a; --ok:#146c2e; --log-bg:#10151b; --log-fg:#c9d4df; }
+  @media (prefers-color-scheme: dark) { :root {
+    --bg:#111318; --fg:#e2e2e9; --muted:#c3c6cf; --card:#191b20; --line:#43474e; --accent:#a8c7fa; --on-accent:#062e6f; --accent-soft:#0842a0; --on-accent-soft:#d3e3fd;
+    --tonal:#3f4850; --on-tonal:#dde3ea; --field:#1d2024; --bar:#1d2024;
+    --warn-bg:#4b3a00; --warn-fg:#ffdea6; --err:#ffb4ab; --ok:#6dd58c; --log-bg:#0b0e12; --log-fg:#c9d4df; } }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
-  main { max-width:760px; margin:0 auto; padding:16px; }
-  .eyebrow { font-size:.8rem; font-weight:700; letter-spacing:.18em; color:var(--accent); margin:.6em 0 0; }   /* IU5HJU sopra il titolo, come nel sito personale */
-  .eyebrow + h1 { margin-top:.15em; }
-  h1 { font-size:1.5rem; margin:.4em 0 .2em; }
-  h2 { font-size:1.15rem; margin:0 0 .6em; }
-  h3 { font-size:1rem; margin:1.2em 0 .3em; }
-  p { margin:.4em 0; }
-  .muted { color:var(--muted); font-size:.92rem; }
-  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:14px 0; }
-  .warn { background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px; padding:12px 16px; margin:14px 0; }
-  .warn ul { margin:.3em 0 0 1.2em; padding:0; }
-  label { display:block; font-weight:600; margin:.8em 0 .2em; }
-  input, select { width:100%; max-width:22rem; padding:8px 10px; font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:6px; }
+  html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:400 1rem/1.6 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing:.01em; }
+  .topbar { position:sticky; top:0; z-index:20; background:var(--bar); border-bottom:1px solid var(--line); }
+  .topbar div { max-width:800px; margin:0 auto; padding:0 16px; min-height:56px; display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; }
+  .topbar .brand { font-size:1.25rem; font-weight:500; margin-right:auto; }
+  .topbar a { color:var(--muted); text-decoration:none; font-size:.875rem; font-weight:500; padding:8px 16px; border-radius:999px; }
+  .topbar a:hover { background:color-mix(in srgb, var(--fg) 8%, transparent); }
+  main { max-width:800px; margin:0 auto; padding:24px 16px 120px; }
+  .eyebrow { display:inline-block; font-size:.75rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; background:var(--accent-soft); color:var(--on-accent-soft); padding:4px 12px; border-radius:8px; margin:8px 0 0; }   /* IU5HJU sopra il titolo, come nel sito personale */
+  .eyebrow + h1 { margin-top:16px; }
+  h1 { font-size:clamp(2rem,6vw,2.75rem); font-weight:400; line-height:1.15; margin:16px 0 8px; letter-spacing:-.01em; }
+  h2 { font-size:1.375rem; font-weight:400; line-height:1.3; margin:0 0 16px; }
+  h3 { font-size:1rem; font-weight:500; margin:24px 0 8px; }
+  p { margin:8px 0; }
+  .muted { color:var(--muted); font-size:.9375rem; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; margin:24px 0; }
+  .warn { background:var(--warn-bg); color:var(--warn-fg); border:0; border-radius:16px; padding:16px 24px; margin:24px 0; }
+  .warn a { color:inherit; }
+  .warn ul { margin:8px 0 0 20px; padding:0; }
+  .warn li { margin:4px 0; }
+  label { display:block; font-weight:500; font-size:.875rem; letter-spacing:.02em; margin:16px 0 4px; color:var(--muted); }
+  input, select { width:100%; max-width:24rem; min-height:48px; padding:10px 14px; font:inherit; color:var(--fg); background:var(--field); border:1px solid var(--line); border-radius:8px; }
+  input:hover, select:hover { border-color:var(--muted); }
+  input:focus, select:focus { outline:2px solid var(--accent); outline-offset:-1px; border-color:var(--accent); }
   input:invalid { border-color:var(--err); }
-  button { font:inherit; padding:9px 16px; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; margin:.5em .5em 0 0; }
-  button.secondary { background:transparent; color:var(--accent); }
-  button:disabled { opacity:.45; cursor:not-allowed; }
-  .verhelp { margin: 8px 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; font-size: .92rem; }
-  .verhelp p { margin: 4px 0; }
-  .verhelp ul { margin: 6px 0; padding-left: 22px; }
+  input:disabled, select:disabled { opacity:.55; }
+  button { font-family:inherit; font-size:.875rem; font-weight:500; line-height:1.25; letter-spacing:.02em; min-height:40px; padding:10px 24px; border-radius:999px; border:1px solid transparent; background:var(--accent); color:var(--on-accent); cursor:pointer; margin:8px 8px 0 0; transition:box-shadow .15s, background-color .15s; }
+  button:hover:not(:disabled) { box-shadow:0 1px 3px rgba(0,0,0,.3); background:color-mix(in srgb, var(--on-accent) 8%, var(--accent)); }
+  button.secondary { background:transparent; color:var(--accent); border-color:var(--line); }
+  button.secondary:hover:not(:disabled) { box-shadow:none; background:color-mix(in srgb, var(--accent) 8%, transparent); }
+  button:focus-visible, a:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  button:disabled { opacity:.38; cursor:not-allowed; }
+  .verhelp { margin:16px 0; padding:16px 24px; background:var(--bg); border:1px solid var(--line); border-radius:12px; font-size:.9375rem; }
+  .verhelp p { margin:8px 0; }
+  .verhelp ul { margin:8px 0; padding-left:24px; }
   .nomode { display:none !important; }
   /* la password del Wi-Fi e' un campo di testo con i caratteri nascosti: cosi' il browser non propone di generarla ne' di salvarla come password di questo sito */
   .secret { -webkit-text-security: disc; text-security: disc; }
-  .regline { background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:8px 10px; overflow:auto; white-space:pre-wrap; word-break:break-all; font-size:.9rem; }
-  .hint { font-size:.85rem; color:var(--muted); margin:.2em 0 0; }
-  /* Messaggio di stato: fisso in basso nella finestra, cosi' si vede accanto al pulsante premuto, ovunque sia nella pagina. */
-  #status { font-weight:600; }
+  .regline { background:var(--field); border:1px solid var(--line); border-radius:8px; padding:12px 16px; overflow:auto; white-space:pre-wrap; word-break:break-all; font-size:.9rem; }
+  .hint { font-size:.8125rem; line-height:1.5; color:var(--muted); margin:4px 0 0; }
+  /* Messaggio di stato: snackbar fisso in basso nella finestra, cosi' si vede accanto al pulsante premuto, ovunque sia nella pagina. */
+  #status { font-weight:500; }
   #status:empty { display:none; }
-  #status:not(:empty) { position:fixed; left:50%; transform:translateX(-50%); bottom:12px; z-index:50; width:calc(100% - 24px); max-width:736px; max-height:40vh; overflow:auto; padding:.7em .9em; border-left:5px solid var(--muted); border-radius:8px; background:var(--card); color:var(--fg); box-shadow:0 4px 18px rgba(0,0,0,.35); cursor:pointer; }
+  #status:not(:empty) { position:fixed; left:50%; transform:translateX(-50%); bottom:16px; z-index:50; width:calc(100% - 32px); max-width:768px; max-height:40vh; overflow:auto; padding:14px 24px; border-left:6px solid var(--muted); border-radius:12px; background:var(--bar); color:var(--fg); box-shadow:0 6px 20px rgba(0,0,0,.35); cursor:pointer; }
   #status.err { color:var(--err); border-left-color:var(--err); }
   #status.ok { color:var(--ok); border-left-color:var(--ok); }
-  main { padding-bottom:110px; }
-  #log { background:var(--log-bg); color:var(--log-fg); font:12px/1.4 ui-monospace, monospace; padding:10px; border-radius:6px; height:11rem; overflow:auto; white-space:pre-wrap; margin-top:.8em; }
+  #log { background:var(--log-bg); color:var(--log-fg); font:12px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding:16px; border-radius:12px; height:11rem; overflow:auto; white-space:pre-wrap; margin-top:16px; }
   #nosupport { display:none; }
-  .floorhint { margin:.2em 0 .6em; }
-  .floorrow { display:flex; flex-wrap:wrap; gap:.4em; align-items:center; }
+  .floorhint { margin:4px 0 8px; }
+  .floorrow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
   .floorrow button { margin:0; }
   .floorrow input { width:7rem; max-width:7rem; text-align:center; }
-  .qthrow { display:flex; flex-wrap:wrap; gap:.4em; align-items:center; }
+  .qthrow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
   .qthrow button { margin:0; }
   .qthrow input { width:9rem; max-width:9rem; text-align:center; }
-  .hwout { margin-top:.6em; min-height:1.2em; font-weight:600; }
+  .hwout { margin-top:12px; min-height:1.2em; font-weight:500; }
   .hwout.ok { color:var(--ok); } .hwout.err { color:var(--err); }
-  .hwout table { border-collapse:collapse; margin:.4em 0; font-weight:400; font-size:.92rem; }
-  .hwout th, .hwout td { border:1px solid var(--line); padding:3px 8px; text-align:right; }
+  .hwout table { border-collapse:collapse; margin:8px 0; font-weight:400; font-size:.9rem; }
+  .hwout th, .hwout td { border:1px solid var(--line); padding:4px 12px; text-align:right; }
   .hwout td:last-child, .hwout th:last-child { text-align:left; }
-  .falsi { margin-top:1em; font-size:.92rem; }
-  .falsi summary { cursor:pointer; font-weight:600; }
-  #logtools { margin-top:.4em; }
-  #logtools button { padding:5px 12px; font-size:.9rem; }
-  footer { font-size:.85rem; color:var(--muted); margin:20px 0; }
-  a { color:var(--accent); }
+  .falsi { margin-top:16px; font-size:.9375rem; }
+  .falsi summary { cursor:pointer; font-weight:500; padding:4px 0; }
+  #logtools { margin-top:8px; }
+  #logtools button { padding:6px 16px; min-height:32px; }
+  code { background:color-mix(in srgb, var(--fg) 10%, transparent); padding:2px 6px; border-radius:4px; font-size:.9em; }
+  footer { font-size:.8125rem; color:var(--muted); margin:32px 0 0; padding:24px 0 0; border-top:1px solid var(--line); }
+  a { color:var(--accent); text-underline-offset:3px; }
+  @media (max-width:560px) { .topbar a { padding:8px 10px; } section { padding:16px; border-radius:12px; } .warn { padding:16px; } main { padding-top:16px; } input, select { max-width:none; } }
 </style>
 </head>
 <body>
+<div class="topbar"><div>
+  <span class="brand">VoLoRa</span>
+  <a href="https://www.iu5hju.it/">Il progetto</a>
+  <a href="https://github.com/IU5HJU/VoLoRa/blob/main/docs/guida-rapida.md">Guida rapida</a>
+  <a href="https://github.com/IU5HJU/VoLoRa">GitHub</a>
+</div></div>
 <main>
   <div class="eyebrow">IU5HJU</div>
   <h1>VoLoRa</h1>
