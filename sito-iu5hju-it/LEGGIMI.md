@@ -1,14 +1,11 @@
-# File per www.iu5hju.it (preparati il 19/12/2026, non pubblicati)
+# File per www.iu5hju.it (rifatti il 19/12/2026 sul sito vero, non pubblicati)
 
-Cartella da copiare **così com'è** nella radice del sito, sopra i file esistenti:
+Costruiti a partire dal tuo `www.iu5hju.it-3.zip` (`index.php`, `rc1.php`, `og-image.png`): restano le variabili, la funzione `h()`, la lettura di `version.json`, gli schemi dal repository e il resto del PHP. Cambiano lo stile (Material 3, scritto dentro ogni pagina come prima, nessun file in più) e i contenuti.
 
-| File | Cosa è |
+| File | Cosa cambia |
 |---|---|
-| `stile.css` | stile comune (Material 3: barra superiore, schede, pulsanti pieni/tonali/con bordo, tabelle, schema chiaro e scuro, griglia da 8 px) |
-| `index.html` | pagina del progetto: aggiornata alla **1.0.0** (cinque modi, Memoria, Potenza e BOOST, stato) |
-| `v1.php` | **nuova** pagina «VoLoRa 1.0.0» (novità, cosa è provato e cosa manca, come aggiornare) |
-| `rc1.php` | la vecchia pagina della rc.1, con lo stesso testo ma con lo stile nuovo e un rimando alla 1.0.0 |
+| `index.php` | stile Material 3 (barra superiore, schede, pulsanti, tabelle); testi alla **1.0.0**: cinque modi (RPT, Memoria, Diretta, Range, Messaggio), nuove schede «Cinque memorie» e «Potenza e BOOST», stato del progetto e `$ultima_release = 'v1.0.0 (12/12/2026)'` |
+| `v1.php` | **nuova** pagina «VoLoRa 1.0.0»: novità, cosa è provato e cosa manca, come aggiornare |
+| `rc1.php` | stesso testo di prima, stile nuovo, etichetta «STORICO» e rimando alla 1.0.0 |
 
-Restano al loro posto `og-image.png` e il resto del sito. Le pagine non usano PHP (l'estensione `.php` è solo quella già in uso) né font o script esterni: usano solo `stile.css`.
-
-Prima di copiare, ricontrolla a mano che l'`og-image.png` e le descrizioni (`<meta>`) vadano bene. Le informazioni vengono da `docs/note-rilascio/v1.0.0.md` e da `docs/prove.md`; se cambia il firmware, vanno aggiornate anche qui.
+`og-image.png` non cambia. Copia `index.php`, `rc1.php` e `v1.php` nella cartella del sito sopra ai vecchi (come per `index.php`, il vecchio `index.html` non deve esserci). Controllato sul PC con `php -l` e con PHP da riga di comando: nessun errore né avviso; non provato sul tuo server.
