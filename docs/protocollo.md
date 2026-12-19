@@ -116,7 +116,7 @@ Un solo pacchetto `START`+`END`+`CALLSIGN` (nominativo di chi manda), `seq` 0, s
 | 4 | SPEGNI A TEMPO | minuti 1..1440 | spenta per N minuti |
 | 5 | RIAVVIA | – | riavvio delle due schede |
 | 6 | IDENTIFICA | – | trasmette il nominativo (testo "Ripetitore VoLoRa") |
-| 7 | POTENZA | dBm 2..17 | potenza di uscita, **salvata in memoria** (come `CFG SET POWER`) |
+| 7 | POTENZA | dBm 2..17, 20, 22 (da -9 con la SX1262) | potenza di uscita, **salvata in memoria** (come `CFG SET POWER`); 20 e 22 sono il modo **BOOST** (per brevi periodi; al riavvio si torna a 17) |
 
 **Risposta:** firmata con la stessa chiave, trasmessa con i parametri della voce, **una volta** (se il sysop non la vede, ripete il comando: l'esito è lo stesso). Esito: 0 ok, 1 parametro fuori limiti, 2 comando sconosciuto, 3 non consentito, 4 contatore troppo basso. Dati: byte 3 = 1 se la TX è spenta, byte 2 = potenza in dBm, byte 1-0 = minuti che restano allo spegnimento a tempo (0xFFFF = senza scadenza). A TX spenta la risposta **non si trasmette**, salvo quella al comando che l'ha appena spenta.
 

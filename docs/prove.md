@@ -1063,3 +1063,7 @@ La RX del ripetitore (`471ac35`) collegata al Wi-Fi di casa: l'operatore ha rica
 - **Build:** il tag `v1.0.0` (commit `139196c`) e i due commit successivi su `main` (`b2a7d8a`, `4f0eeef`) sono verdi: test sul PC, prova della pagina, tre schede, release e Pages.
 - **Release:** non pre-release, con i binari delle tre schede e `SHA256SUMS`; le note sono state incollate dall'operatore.
 - **Riferito dall'operatore:** la pagina di installazione propone la 1.0.0 e funziona.
+
+## 19/12/2026 - documentazione allineata (solo documenti)
+
+- Aggiornati: `README.md`, `docs/guida-rapida.md` (Modo Memoria con i cinque canali alfanumerici, menu Potenza, BOOST, prima accensione in Diretta), `docs/firmware.md` (nuova sezione Potenza e BOOST; Memoria non più «solo PC»), `docs/display.md`, `docs/protocollo.md` (comando Sysop POTENZA: ammessi anche 20 e 22), `docs/standard-rete.md` (riga Memoria nella tabella), `docs/studio-frequenze-memorizzate.md` (studio ora implementato). Nessuna modifica al firmware; i contenuti vengono dal codice e dalle prove già registrate sopra, non c'è nessuna prova nuova.

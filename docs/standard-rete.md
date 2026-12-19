@@ -16,6 +16,7 @@
 | Range | SF8, 250 kHz | 1200 | **No** | solo punto a punto fra le schede |
 | **Messaggio** | SF12, **125 kHz** | 1200 | **No** | solo punto a punto, o ripetuto dalla **scheda TX del ripetitore** senza entrare in rete (vedi sotto) |
 | Diretta | SF7, 250 kHz, frequenza propria, senza shift | 3200 | **No** | solo punto a punto (stessi pacchetti dello Standard, ma fuori dalla rete) |
+| **Memoria** (MR) | SF7, 250 kHz, una delle cinque frequenze memorizzate, senza shift | 3200 | **No** come modo della scheda: è la stazione utente che cambia canale (a caldo) per parlare con un nodo di cui è in copertura, in aria con gli stessi pacchetti dello Standard | punto a punto con la radio del nodo (la rete resta solo Standard) |
 | MeshCom (escursione) | SF11, 250 kHz, CR 4/6 | testo | **No** | reti di testo di terzi, a parte |
 
 **Cosa fa oggi il repository** (da tenere allineato a questa regola):

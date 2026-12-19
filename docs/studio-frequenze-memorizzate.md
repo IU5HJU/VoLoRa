@@ -1,6 +1,8 @@
 # Studio: frequenze memorizzate (5 canali con etichetta) e cambio a caldo
 
-**10/12/2026, studio sul codice: niente è stato implementato né provato su scheda.** Motivo: la rete dei nodi cresce e alcuni sysop usano frequenze diverse da quella del progetto (sovrapposizioni di copertura, disturbi locali). Chi è in mobilità deve poter passare alla frequenza del nodo di cui è in copertura, senza riavviare.
+**Studio del 10/12/2026; implementato l'11/12/2026 e provato su T3 V1.6.1 (riferito dall'operatore).** Le decisioni sono in [firmware.md](firmware.md) e [display.md](display.md); questo documento resta lo studio originale. Non provati: T-Beam e un nodo vero in ricezione.
+
+*Testo originale dello studio:* **niente era stato implementato né provato su scheda.** Motivo: la rete dei nodi cresce e alcuni sysop usano frequenze diverse da quella del progetto (sovrapposizioni di copertura, disturbi locali). Chi è in mobilità deve poter passare alla frequenza del nodo di cui è in copertura, senza riavviare.
 
 ## Cosa c'è oggi
 - La frequenza sta nelle impostazioni (`Settings`): `freqKhz` (Standard), `freqMsgKhz`, `freqRangeKhz`, `freqDirKhz` (0 = come lo Standard), più `shiftKhz`. Cambiarla oggi vale **dal riavvio**.

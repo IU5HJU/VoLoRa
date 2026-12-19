@@ -90,6 +90,8 @@ Aggiornato il 14/11/2026.
 | **Casella dei messaggi** (11/11/2026): la voce non parte più da sola, si apre con il PTT breve e si cancella dopo l'ascolto; **messaggi di testo** da 150 caratteri ("SMS", busta sul display), cinque testi predefiniti impostabili da web e Wi-Fi, menu "Invia testo" | scritta e provata sul PC, **da provare su scheda** |
 | Profilo **Standard** (ex Qualità: Codec2 3200, SF7/BW250) | **provato sulle schede**: suona meglio del 1200; CPU misurata sulla scheda: codifica 10,0 ms e decodifica 13,3 ms per frame da 40 ms (25% e 33%) |
 | Menu a bordo (volume lungo, PTT, conferma; riavvio sul profilo scelto) e lettera S/M/Q sul display | **provato** |
+| **Modo Memoria** (MR, dal 10/12/2026): cinque canali con etichetta alfanumerica di 8 caratteri, cambio a caldo dall'elenco del menu, pagina web e `CFG SET MEMn`/`MEMLn`/`MEMSEL`; **Modo RPT** (ex Standard); prima accensione in Diretta | **provato su T3** (riferito dall'operatore, 11/12/2026); T-Beam e nodo vero in ricezione non provati ([docs/firmware.md](docs/firmware.md)) |
+| **Potenza** dal menu (elenco da 2 a 17 dBm, fino a −9 sulla SX1262) e **modi BOOST** (20 dBm su tutte le schede, 22 dBm sulla SX1262; solo brevi periodi, al riavvio si torna a 17) | **provato su T3**; 22 dBm della SX1262 e BOOST sulla T-Beam **non** provati ([docs/firmware.md](docs/firmware.md)) |
 | Configurazione dal Wi-Fi della scheda (voce "Wi-Fi", pagina su 192.168.4.1, password salvata) | **provata** |
 | Volume con guadagno (passo 5 = 0 dB, fino a +15 dB) | **provato** all'aperto |
 | Posizione (spenta di default), QTH fisso, distanza dalla stazione ricevuta; GPS sulla T-Beam | **provati** (fix con 4 satelliti) |
