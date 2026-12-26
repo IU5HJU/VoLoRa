@@ -75,7 +75,7 @@ Il parlato (apertura in camera e voce fuori campo) ha **835 parole** (tabella de
 
 ## 5. Cosa serve girare e preparare
 
-La lista completa, voce per voce, con codici, durate utili e ordine di lavoro è in [lista-riprese.md](lista-riprese.md). Qui sotto il riepilogo.
+I testi delle sovrimpressioni e delle animazioni sono in [testi-grafica.md](testi-grafica.md). La lista completa, voce per voce, con codici, durate utili e ordine di lavoro è in [lista-riprese.md](lista-riprese.md). Qui sotto il riepilogo.
 
 | Cosa | Dove serve | Stato |
 |---|---|---|

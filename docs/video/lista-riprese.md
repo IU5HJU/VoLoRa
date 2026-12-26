@@ -1,6 +1,6 @@
 # Video divulgativo: lista delle riprese
 
-**Bozza 1 del 26/12/2026**, legata al [brogliaccio](brogliaccio.md) (6:05, apertura in camera dell'autore e poi voce fuori campo, niente sottotitoli, chiusura solo con il sito). Ogni voce ha un codice (`R` = ripresa con la telecamera, `S` = registrazione dello schermo, `A` = animazione o grafica da realizzare, `E` = immagine già nel repository), il blocco del brogliaccio a cui serve e la durata che compare nel montaggio. **Si gira molto di più di quanto compare**: regola pratica, 3 take per ogni ripresa e 10 secondi di margine prima e dopo.
+**Bozza 1 del 26/12/2026**, legata al [brogliaccio](brogliaccio.md) e ai [testi delle scritte](testi-grafica.md) (6:05, apertura in camera dell'autore e poi voce fuori campo, niente sottotitoli, chiusura solo con il sito). Ogni voce ha un codice (`R` = ripresa con la telecamera, `S` = registrazione dello schermo, `A` = animazione o grafica da realizzare, `E` = immagine già nel repository), il blocco del brogliaccio a cui serve e la durata che compare nel montaggio. **Si gira molto di più di quanto compare**: regola pratica, 3 take per ogni ripresa e 10 secondi di margine prima e dopo.
 
 Legenda stato: ☐ da fare, ☑ fatto.
 
