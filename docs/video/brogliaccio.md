@@ -1,6 +1,6 @@
 # Video divulgativo su VoLoRa: brogliaccio
 
-**Bozza 1 del 26/12/2026.** Durata obiettivo **5-7 minuti** (previsti 6:10, con circa 837 parole di parlato (apertura in camera più voce fuori campo): a 150 parole al minuto sono 5,6 minuti di voce, il resto è fatto di pause, musica e immagini senza parole). Tutto ciò che si dice nel video è preso dal codice e da [prove.md](../prove.md): dove una cosa non è provata su scheda, il video non la presenta come provata.
+**Bozza 1 del 26/12/2026.** Durata obiettivo **5-7 minuti** (previsti 6:05, con circa 835 parole di parlato (apertura in camera più voce fuori campo): a 150 parole al minuto sono 5,6 minuti di voce, il resto è fatto di pause, musica e immagini senza parole). Tutto ciò che si dice nel video è preso dal codice e da [prove.md](../prove.md): dove una cosa non è provata su scheda, il video non la presenta come provata.
 
 ## 1. Impostazione (da confermare)
 
@@ -9,9 +9,9 @@
 | Pubblico | radioamatori e curiosi di radio digitali, anche senza basi di LoRa | sì/no |
 | Tono | spiegato, concreto, niente slogan: si vede la scheda che lavora | sì/no |
 | Voce | **decisione del 26/12/2026:** apre l'autore **in camera** (blocco 1), poi **voce fuori campo** con schermate, schede e riprese in esterno fino alla fine | il saluto finale: in voce fuori campo (come ora) oppure con un ritorno in camera |
-| Formato | 16:9, 1080p, sottotitoli in italiano (chi guarda senza audio) | anche inglese? |
+| Formato | 16:9, 1080p, **senza sottotitoli** (decisione del 26/12/2026): il parlato deve quindi reggere da solo e le sovrimpressioni (cifre, nomi dei modi) restano brevi | niente |
 | Musica | solo musica libera da diritti, a volume basso sotto la voce | scegliere il brano |
-| Chiusura | sito del progetto e repository GitHub, nessuna richiesta di denaro nel video | sì/no |
+| Chiusura | **solo il sito** del progetto (www.iu5hju.it); **nessuna richiesta di denaro**, nessun rimando a PayPal né a GitHub nel video (decisione del 26/12/2026) | niente |
 
 ## 2. Scaletta con i tempi
 
@@ -24,8 +24,8 @@
 | 5 | Installarlo dal browser | 3:15 | 0:45 | 101 |
 | 6 | Ripetitore, Internet e reflector | 4:00 | 0:50 | 118 |
 | 7 | Prove sul campo e limiti | 4:50 | 0:50 | 110 |
-| 8 | Chiusura | 5:40 | 0:30 | 60 |
-| | **Totale** | | **6:10** | **837** |
+| 8 | Chiusura | 5:40 | 0:25 | 58 |
+| | **Totale** | | **6:05** | **835** |
 
 ## 3. Testo e immagini, blocco per blocco
 
@@ -64,14 +64,14 @@
 
 **Voce:** «Funziona? In una prova di potenza a cinque chilometri, con una scheda in auto in movimento, la voce passava anche con la potenza minima di due dBm. Il ripetitore a due schede, il nodo e il reflector sono stati provati più volte, e un QSO su rete LTE in auto è durato oltre un'ora, con soltanto buchi di qualche secondo. Ma siamo onesti: il Modo Memoria sulla T-Beam, il Boost a ventidue dBm sulla SX1262 e le distanze lunghe non sono ancora provati. Il progetto è passato da beta a candidato al rilascio fino alla versione uno punto zero, ma resta sperimentale, e lo dice apertamente nelle note di rilascio.»
 
-### 8. Chiusura (5:40-6:10)
-**Immagini:** l'autore in camera (o foto della postazione); sito e repository a tutto schermo; avviso a piè di schermo: «Trasmetti solo con il tuo nominativo, sulle frequenze e con le potenze consentite».
+### 8. Chiusura (5:40-6:05)
+**Immagini:** l'autore in camera (o foto della postazione); la home di www.iu5hju.it a tutto schermo, con il pulsante della pagina di installazione in evidenza; avviso a piè di schermo: «Trasmetti solo con il tuo nominativo, sulle frequenze e con le potenze consentite».
 
-**Voce:** «Se vuoi provarlo, trovi tutto sul sito del progetto e su GitHub: pagina di installazione, guida rapida e documentazione. Il codice è libero, licenza GPL-3.0, e le prove sul campo, le segnalazioni e i miglioramenti sono benvenuti. Ricorda: antenna sempre collegata, trasmetti con il tuo nominativo e solo con le potenze consentite. Grazie per aver guardato, e buoni collegamenti. Settantatré.»
+**Voce:** «Se vuoi provarlo, trovi tutto sul mio sito, i-u-cinque-acca-jei-u punto it: la pagina di installazione, la guida rapida e la documentazione. Il progetto è libero, e le prove sul campo e le segnalazioni sono benvenute. Ricorda: antenna sempre collegata, trasmetti con il tuo nominativo e solo con le potenze consentite. Grazie per aver guardato, e buoni collegamenti. Settantatré.»
 
 ## 4. Controllo della durata
 
-Il parlato (apertura in camera e voce fuori campo) ha **837 parole** (tabella della sezione 2): a 150 parole al minuto sono circa **5,6 minuti**; le durate dei blocchi aggiungono il 5% per respiro e pause, e il video arriva a **6:10**. Si resta in 5-7 minuti se le parole restano fra 750 e 1050. Il conteggio si ricalcola dopo ogni modifica al testo; se si supera 7:00 si accorcia prima il blocco 6, poi il 4.
+Il parlato (apertura in camera e voce fuori campo) ha **835 parole** (tabella della sezione 2): a 150 parole al minuto sono circa **5,6 minuti**; le durate dei blocchi aggiungono il 5% per respiro e pause, e il video arriva a **6:05**. Si resta in 5-7 minuti se le parole restano fra 750 e 1050. Il conteggio si ricalcola dopo ogni modifica al testo; se si supera 7:00 si accorcia prima il blocco 6, poi il 4.
 
 ## 5. Cosa serve girare e preparare
 
@@ -86,7 +86,7 @@ Il parlato (apertura in camera e voce fuori campo) ha **837 parole** (tabella de
 | Pagina pubblica del reflector dal telefono, con un QSO | 6, 7 | da girare |
 | Schermata aprs.fi con il simbolo VoLoRa | 6 | da fare |
 | Schemi, display, grafico della prova a 5 km | 3, 4, 6, 7 | già in `docs/images/` |
-| Musica libera da diritti, sottotitoli, titoli in sovrimpressione | tutti | da scegliere |
+| Musica libera da diritti e titoli in sovrimpressione (niente sottotitoli) | tutti | da scegliere |
 
 ## 6. Cose da non dire (regole del progetto)
 
@@ -94,6 +94,7 @@ Il parlato (apertura in camera e voce fuori campo) ha **837 parole** (tabella de
 - **Non provato su scheda:** Memoria sulla T-Beam, ricezione in Memoria da un nodo vero, BOOST a 22 dBm sulla SX1262, distanze oltre i 5,02 km: non si mostrano come provati.
 - **Niente funzioni inventate:** niente cifratura, niente garanzie di portata («fino a X km»): si dice solo la prova fatta (5,02 km, in movimento, 14/11/2026).
 - **Persone:** nel video compare il solo nominativo dell'autore; altri radioamatori e le loro schede si citano solo con il loro consenso.
+- **Chiusura:** si cita solo il sito; niente donazioni, PayPal o rimandi a GitHub.
 - **Pubblicazione:** il caricamento del video su un canale e la modifica del sito li fa chi pubblica; qui si prepara soltanto il materiale.
 
 ## 7. Prossimi passi
@@ -101,5 +102,5 @@ Il parlato (apertura in camera e voce fuori campo) ha **837 parole** (tabella de
 1. Rivedere la scaletta e il testo; rispondere alle voci «da decidere» della tabella 1.
 2. Aggiustare il testo fino a 800-1050 parole e leggerlo ad alta voce con il cronometro (obiettivo 6:00-6:30).
 3. Girare le riprese della tabella 5 e registrare lo schermo con la versione 1.0.0 già installata.
-4. Girare per primo il blocco 1 in camera (più riprese, si sceglie la migliore); registrare la voce fuori campo con lo stesso microfono e nella stessa stanza se possibile, per non sentire lo stacco; poi montare con i titoli, la musica e per ultimi i sottotitoli.
+4. Girare per primo il blocco 1 in camera (più riprese, si sceglie la migliore); registrare la voce fuori campo con lo stesso microfono e nella stessa stanza se possibile, per non sentire lo stacco; poi montare con i titoli, la musica e per ultimi i titoli in sovrimpressione.
 5. Controllare di nuovo le affermazioni della sezione 6 sulla versione finale.
