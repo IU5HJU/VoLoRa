@@ -2,13 +2,11 @@
 
 **Bozza 1 del 26/12/2026.** Testo da incollare nella descrizione del video, titolo e parole chiave proposti. La descrizione cita **solo il sito** www.iu5hju.it (decisione del 26/12/2026): niente GitHub, PayPal o donazioni. Il video esce solo sul canale di Pier; i capitoli seguono il [brogliaccio](brogliaccio.md) e vanno ritoccati sui tempi del montaggio finale. Le parti tra `[parentesi quadre]` le decide Pier, che sul suo canale è libero (crediti, pubblicità e sponsor concordati).
 
-## 1. Titolo (da scegliere, massimo 70 caratteri)
+## 1. Titolo (scelto, senza prezzo)
 
-1. **VoLoRa: una radio vocale digitale con una scheda LoRa da pochi euro** (68)
-2. **Voce digitale a 433 MHz con LoRa e Codec2: si installa dal browser** (67)
-3. **VoLoRa, la radio vocale LoRa fatta da un radioamatore** (55)
+**VoLoRa, la radio vocale LoRa fatta da un radioamatore** (55 caratteri, dentro il limite di 70)
 
-*Il prezzo «pochi euro» del titolo 1 va tolto se non si vuole dichiarare una cifra: nel progetto non c'è un prezzo ufficiale delle schede.*
+Scelto il 26/12/2026 fra tre proposte: nomina il progetto, dice subito cos'è e chi lo fa, e non dichiara cifre né prezzi (nel progetto non c'è un prezzo ufficiale delle schede). Scartate: «…con una scheda LoRa da pochi euro» (prezzo) e «Voce digitale a 433 MHz con LoRa e Codec2: si installa dal browser» (più tecnica, ma meno chiara per chi non conosce LoRa). La scelta finale resta di Pier.
 
 ## 2. Descrizione (testo da incollare)
 
@@ -58,7 +56,6 @@ Voce e idea: Michele, IU5HJU
 
 | ☐ | Punto |
 |---|---|
-| ☐ | **Titolo** tra le tre proposte, e se si dichiara un prezzo |
 | ☐ | **Capitoli:** tempi definitivi dopo il montaggio; i capitoli devono essere almeno tre e il primo deve partire da 0:00 |
 | ☐ | **Elenco dei modi nel testo:** l'ho scritto per intero; va tolto se nel video i modi non sono nominati tutti |
 | ☐ | **Hashtag e parole chiave:** i cinque indicati sono una proposta |
