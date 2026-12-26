@@ -34,6 +34,7 @@ I documenti da dare a chi monta, in quest'ordine:
 | Sottotitoli | **nessuno** |
 | Musica | **nessuna musica di sottofondo**: solo voce, audio originale delle riprese e suoni delle schede |
 | Dove esce | **solo sul canale di Pier Aisa**; l'autore non lo ripubblica altrove |
+| Pubblicità, sponsor e crediti | **concordati con Pier, che è libero di gestirli come vuole** sul suo canale. Nel video fornito dall'autore **non ci sono richieste di denaro**; cosa aggiunge Pier sul proprio canale non riguarda questi documenti |
 | Chiusura | **solo il sito**; nessuna richiesta di denaro, né PayPal né donazioni, e nessun rimando a GitHub o ad altri canali |
 | Contenuto | il testo della voce e le cifre del [brogliaccio](brogliaccio.md) e dei [testi](testi-grafica.md): se si cambia una frase, si ricontrolla che non si dica nulla di non provato |
 | Regola della rete | nel video la rete (nodi, ripetitore, reflector, Internet) è **solo lo Standard**; Range, Messaggio, Diretta e Memoria non si presentano mai come modi di rete ([standard-rete.md](../standard-rete.md)) |
@@ -46,8 +47,6 @@ I documenti da dare a chi monta, in quest'ordine:
 | ☐ | Punto | Nota |
 |---|---|---|
 | ☐ | **Diritti e licenza del video** (chi ne è titolare, se può essere riutilizzato, con quali condizioni) | il progetto è GPL-3.0, il video è un'altra opera |
-| ☐ | **Pubblicità, sponsor e inserzioni:** su un canale con monetizzazione compaiono annunci di terzi; questo non va contro la scelta «nessuna richiesta di denaro» solo se l'autore è d'accordo | chiarire prima della pubblicazione |
-| ☐ | **Crediti:** il nome di chi monta compare nel video o solo nella descrizione? | oggi i titoli finali sono ridotti a «73 de IU5HJU» |
 | ☐ | **Grafica:** si usano le animazioni descritte in [testi-grafica.md](testi-grafica.md) (stile del sito) oppure lo stile di chi monta, con gli stessi testi | per ogni scelta, cosa va consegnato (SVG o solo i testi) |
 | ☐ | **Voce fuori campo:** registrata dall'autore e consegnata a pezzi per blocco; se chi monta preferisce un'altra registrazione, va concordata | serve lo stesso microfono e la stessa stanza della R1.1 |
 | ☐ | **Titolo, miniatura e descrizione** del video | testo della descrizione da scrivere insieme; la descrizione cita solo il sito |

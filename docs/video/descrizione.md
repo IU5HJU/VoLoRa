@@ -1,6 +1,6 @@
 # Video divulgativo: descrizione per il canale di Pier Aisa
 
-**Bozza 1 del 26/12/2026.** Testo da incollare nella descrizione del video, titolo e parole chiave proposti. La descrizione cita **solo il sito** www.iu5hju.it (decisione del 26/12/2026): niente GitHub, PayPal o donazioni. Il video esce solo sul canale di Pier; i capitoli seguono il [brogliaccio](brogliaccio.md) e vanno ritoccati sui tempi del montaggio finale. Le parti tra `[parentesi quadre]` le decide chi pubblica.
+**Bozza 1 del 26/12/2026.** Testo da incollare nella descrizione del video, titolo e parole chiave proposti. La descrizione cita **solo il sito** www.iu5hju.it (decisione del 26/12/2026): niente GitHub, PayPal o donazioni. Il video esce solo sul canale di Pier; i capitoli seguono il [brogliaccio](brogliaccio.md) e vanno ritoccati sui tempi del montaggio finale. Le parti tra `[parentesi quadre]` le decide Pier, che sul suo canale è libero (crediti, pubblicità e sponsor concordati).
 
 ## 1. Titolo (da scegliere, massimo 70 caratteri)
 
@@ -37,7 +37,7 @@ In una prova in movimento, a potenza minima, il collegamento ha raggiunto 5,02 k
 IMPORTANTE
 Per trasmettere serve la licenza di radioamatore. Trasmetti solo con il tuo nominativo, sulle frequenze e con le potenze consentite, e con l'antenna sempre collegata alla scheda.
 
-Video: [chi ha girato e montato: nomi e ruoli]
+Video: [crediti scelti da Pier]
 Voce e idea: Michele, IU5HJU
 
 #VoLoRa #LoRa #radioamatori #Codec2 #433MHz
@@ -59,11 +59,9 @@ Voce e idea: Michele, IU5HJU
 | ☐ | Punto |
 |---|---|
 | ☐ | **Titolo** tra le tre proposte, e se si dichiara un prezzo |
-| ☐ | **Crediti:** come scrivere nome e ruolo di Pier nella riga «Video» (la riga è un segnaposto) |
 | ☐ | **Capitoli:** tempi definitivi dopo il montaggio; i capitoli devono essere almeno tre e il primo deve partire da 0:00 |
 | ☐ | **Elenco dei modi nel testo:** l'ho scritto per intero; va tolto se nel video i modi non sono nominati tutti |
 | ☐ | **Hashtag e parole chiave:** i cinque indicati sono una proposta |
-| ☐ | **Sponsor e pubblicità** sul canale: la descrizione non ne cita; se Pier ha obblighi di dichiarazione, vanno aggiunti da lui |
 | ☐ | **Miniatura:** proposta di testo breve, per esempio «Radio vocale LoRa» con la scheda in primo piano, senza cifre non provate |
 
 La pubblicazione, il testo finale e le impostazioni del canale sono di Pier: qui si prepara soltanto il materiale.
