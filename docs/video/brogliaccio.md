@@ -1,6 +1,6 @@
 # Video divulgativo su VoLoRa: brogliaccio
 
-**Bozza 1 del 26/12/2026.** Durata obiettivo **5-7 minuti** (previsti 6:15, con circa 810 parole di voce fuori campo: a 150 parole al minuto sono 5.4 minuti di voce, il resto è fatto di pause, musica e immagini senza parole). Tutto ciò che si dice nel video è preso dal codice e da [prove.md](../prove.md): dove una cosa non è provata su scheda, il video non la presenta come provata.
+**Bozza 1 del 26/12/2026.** Durata obiettivo **5-7 minuti** (previsti 6:15, con circa 817 parole di voce fuori campo: a 150 parole al minuto sono 5,4 minuti di voce, il resto è fatto di pause, musica e immagini senza parole). Tutto ciò che si dice nel video è preso dal codice e da [prove.md](../prove.md): dove una cosa non è provata su scheda, il video non la presenta come provata.
 
 ## 1. Impostazione (da confermare)
 
@@ -22,10 +22,10 @@
 | 3 | Come funziona | 1:15 | 1:00 | 127 |
 | 4 | I cinque modi | 2:15 | 0:45 | 126 |
 | 5 | Installarlo dal browser | 3:00 | 0:45 | 101 |
-| 6 | Ripetitore, Internet e reflector | 3:45 | 1:00 | 111 |
+| 6 | Ripetitore, Internet e reflector | 3:45 | 1:00 | 118 |
 | 7 | Prove sul campo e limiti | 4:45 | 0:45 | 110 |
 | 8 | Chiusura | 5:30 | 0:45 | 60 |
-| | **Totale** | | **6:15** | **810** |
+| | **Totale** | | **6:15** | **817** |
 
 ## 3. Testo e immagini, blocco per blocco
 
@@ -71,31 +71,7 @@
 
 ## 4. Controllo della durata
 
-La voce fuori campo ha **810 parole** (tabella della sezione 2): a 150 parole al minuto sono circa **5.4 minuti** di parlato, e con le pause fra un blocco e l'altro, le animazioni e le riprese senza voce il video arriva a **6:15**. Si resta in 5-7 minuti se le parole restano fra 750 e 1050. Il conteggio si ricalcola dopo ogni modifica al testo; se si supera 7:00 si accorcia prima il blocco 6, poi il 4.
-
-## 5. Installarlo dal browser (3:00-3:45)
-**Immagini:** registrazione schermo della pagina di installazione (versione 1.0.0 proposta): scelta della scheda, «Installa il firmware», passo 2 «Collega», nominativo, frequenza, riquadro dei cinque canali; poi la scheda che riparte.
-
-**Voce:** «Per installarlo non serve niente: apri la pagina del progetto con Chrome, Edge od Opera, colleghi la scheda con il cavo USB, scegli il modello e premi Installa. La pagina propone da sola la versione stabile, e quando aggiorni le tue impostazioni restano al loro posto. Poi, nello stesso posto, imposti il nominativo, la frequenza e i canali della Memoria. Il firmware parte con il nominativo N0CALL, che riceve soltanto: finché non metti il tuo, la scheda non trasmette. Puoi configurare tutto anche senza cavo e senza computer, dal Wi-Fi della scheda. Prima di collegare, antenna a quattrocentotrentatré megahertz sempre inserita.»
-
-### 6. Ripetitore, Internet e reflector (3:45-4:45)
-**Immagini:** i due T3 del ripetitore con i quattro fili ([collegamenti-ripetitore.png](../images/collegamenti-ripetitore.png)); mappa schematica con nodo, reflector, nodo; pagina pubblica del reflector sul telefono (chi è collegato, ultime trasmissioni, qualità del collegamento); aprs.fi con il simbolo VoLoRa.
-
-**Voce:** «Il progetto non finisce con due schede. Due T3 diventano un ripetitore: una ascolta, una ritrasmette, collegate con quattro fili, e il responsabile può comandarlo via radio con comandi firmati. Un nodo con il Wi-Fi porta i pacchetti fino a un reflector su Internet, senza aprire porte sul router. Il reflector ha una pagina pubblica, fatta per il telefono: vedi chi è collegato, chi sta trasmettendo e la qualità di ogni collegamento, radio o rete. Nella rete viaggia soltanto lo Standard; gli altri modi restano da scheda a scheda, e i messaggi vocali li può ritrasmettere solo la scheda di trasmissione del ripetitore, in radio. Se vuoi, nodi e stazioni compaiono anche su APRS, con un simbolo dedicato.»
-
-### 7. Prove sul campo e limiti (4:45-5:30)
-**Immagini:** [prova-distanza-14-11-2026.png](../images/prova-distanza-14-11-2026.png) e il suo schema; riprese dell'auto; foto della pagina pubblica durante il QSO su LTE; schermata «Cosa non è ancora provato» delle note di rilascio.
-
-**Voce:** «Funziona? In una prova di potenza a cinque chilometri, con una scheda in auto in movimento, la voce passava anche con la potenza minima di due dBm. Il ripetitore a due schede, il nodo e il reflector sono stati provati più volte, e un QSO su rete LTE in auto è durato oltre un'ora, con soltanto buchi di qualche secondo. Ma siamo onesti: il Modo Memoria sulla T-Beam, il Boost a ventidue dBm sulla SX1262 e le distanze lunghe non sono ancora provati. Il progetto è passato da beta a candidato al rilascio fino alla versione uno punto zero, ma resta sperimentale, e lo dice apertamente nelle note di rilascio.»
-
-### 8. Chiusura (5:30-6:15)
-**Immagini:** l'autore in camera (o foto della postazione); sito e repository a tutto schermo; avviso a piè di schermo: «Trasmetti solo con il tuo nominativo, sulle frequenze e con le potenze consentite».
-
-**Voce:** «Se vuoi provarlo, trovi tutto sul sito del progetto e su GitHub: pagina di installazione, guida rapida e documentazione. Il codice è libero, licenza GPL-3.0, e le prove sul campo, le segnalazioni e i miglioramenti sono benvenuti. Ricorda: antenna sempre collegata, trasmetti con il tuo nominativo e solo con le potenze consentite. Grazie per aver guardato, e buoni collegamenti. Settantatré.»
-
-## 4. Controllo della durata
-
-Parole di voce fuori campo: si contano con `python3 tools/conta_parole_video.py` (vedi sotto) e restano fra 800 e 1050 per stare in 5-7 minuti. Con le pause per le immagini e i cambi di scena il totale previsto è 6:15; se si supera 7:00 si accorcia prima il blocco 6, poi il 4.
+La voce fuori campo ha **817 parole** (tabella della sezione 2): a 150 parole al minuto sono circa **5,4 minuti** di parlato, e con le pause fra un blocco e l'altro, le animazioni e le riprese senza voce il video arriva a **6:15**. Si resta in 5-7 minuti se le parole restano fra 750 e 1050. Il conteggio si ricalcola dopo ogni modifica al testo; se si supera 7:00 si accorcia prima il blocco 6, poi il 4.
 
 ## 5. Cosa serve girare e preparare
 
