@@ -10,7 +10,7 @@
 | Tono | spiegato, concreto, niente slogan: si vede la scheda che lavora | sì/no |
 | Voce | **decisione del 26/12/2026:** apre l'autore **in camera** (blocco 1), poi **voce fuori campo** con schermate, schede e riprese in esterno fino alla fine | il saluto finale: in voce fuori campo (come ora) oppure con un ritorno in camera |
 | Formato | 16:9, 1080p, **senza sottotitoli** (decisione del 26/12/2026): il parlato deve quindi reggere da solo e le sovrimpressioni (cifre, nomi dei modi) restano brevi | niente |
-| Musica | solo musica libera da diritti, a volume basso sotto la voce | scegliere il brano |
+| Musica | **nessuna musica di sottofondo** (decisione del 26/12/2026): solo voce, audio originale dove serve e suoni della scheda | niente |
 | Chiusura | **solo il sito** del progetto (www.iu5hju.it); **nessuna richiesta di denaro**, nessun rimando a PayPal né a GitHub nel video (decisione del 26/12/2026) | niente |
 
 ## 2. Scaletta con i tempi
@@ -88,7 +88,7 @@ I testi delle sovrimpressioni e delle animazioni sono in [testi-grafica.md](test
 | Pagina pubblica del reflector dal telefono, con un QSO | 6, 7 | da girare |
 | Schermata aprs.fi con il simbolo VoLoRa | 6 | da fare |
 | Schemi, display, grafico della prova a 5 km | 3, 4, 6, 7 | già in `docs/images/` |
-| Musica libera da diritti e titoli in sovrimpressione (niente sottotitoli) | tutti | da scegliere |
+| Titoli in sovrimpressione (niente sottotitoli, niente musica) | tutti | da realizzare |
 
 ## 6. Cose da non dire (regole del progetto)
 
@@ -97,12 +97,12 @@ I testi delle sovrimpressioni e delle animazioni sono in [testi-grafica.md](test
 - **Niente funzioni inventate:** niente cifratura, niente garanzie di portata («fino a X km»): si dice solo la prova fatta (5,02 km, in movimento, 14/11/2026).
 - **Persone:** nel video compare il solo nominativo dell'autore; altri radioamatori e le loro schede si citano solo con il loro consenso.
 - **Chiusura:** si cita solo il sito; niente donazioni, PayPal o rimandi a GitHub.
-- **Pubblicazione:** il caricamento del video su un canale e la modifica del sito li fa chi pubblica; qui si prepara soltanto il materiale.
+- **Pubblicazione:** il video esce **solo sul canale di Pier Aisa** (decisione del 26/12/2026); il caricamento del video su un canale e la modifica del sito li fa chi pubblica; qui si prepara soltanto il materiale.
 
 ## 7. Prossimi passi
 
 1. Rivedere la scaletta e il testo; rispondere alle voci «da decidere» della tabella 1.
 2. Aggiustare il testo fino a 800-1050 parole e leggerlo ad alta voce con il cronometro (obiettivo 6:00-6:30).
 3. Girare le riprese della tabella 5 e registrare lo schermo con la versione 1.0.0 già installata.
-4. Girare per primo il blocco 1 in camera (più riprese, si sceglie la migliore); registrare la voce fuori campo con lo stesso microfono e nella stessa stanza se possibile, per non sentire lo stacco; poi montare con i titoli, la musica e per ultimi i titoli in sovrimpressione.
+4. Girare per primo il blocco 1 in camera (più riprese, si sceglie la migliore); registrare la voce fuori campo con lo stesso microfono e nella stessa stanza se possibile, per non sentire lo stacco; poi montare con i titoli e per ultimi i titoli in sovrimpressione.
 5. Controllare di nuovo le affermazioni della sezione 6 sulla versione finale.

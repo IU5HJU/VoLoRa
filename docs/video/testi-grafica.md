@@ -89,7 +89,7 @@ Sull'intera mappa, nel riquadro in alto a destra, una pillola: **In rete viaggia
 Striscia gialla (`#FFDEA6`) lunga 80% della larghezza, scritta nera in due righe: **N0CALL non trasmette** (Medium, grande) e *finché non imposti il tuo nominativo* (Regular, più piccolo). Entra dal basso in 0,3 s, resta, esce verso il basso.
 
 ### E8.1 Avviso finale (6 s)
-Striscia gialla come E5.1, una sola riga **Trasmetti solo con il tuo nominativo, sulle frequenze e con le potenze consentite**, scritta alta 30 px, con margine di 5% dal fondo. Nessuna musica più alta del livello di base mentre compare.
+Striscia gialla come E5.1, una sola riga **Trasmetti solo con il tuo nominativo, sulle frequenze e con le potenze consentite**, scritta alta 30 px, con margine di 5% dal fondo.
 
 ## 4. Titoli di testa e di coda
 

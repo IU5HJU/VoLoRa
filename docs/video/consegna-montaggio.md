@@ -30,6 +30,8 @@ I documenti da dare a chi monta, in quest'ordine:
 | Punto | Scelta |
 |---|---|
 | Sottotitoli | **nessuno** |
+| Musica | **nessuna musica di sottofondo**: solo voce, audio originale delle riprese e suoni delle schede |
+| Dove esce | **solo sul canale di Pier Aisa**; l'autore non lo ripubblica altrove |
 | Chiusura | **solo il sito**; nessuna richiesta di denaro, né PayPal né donazioni, e nessun rimando a GitHub o ad altri canali |
 | Contenuto | il testo della voce e le cifre del [brogliaccio](brogliaccio.md) e dei [testi](testi-grafica.md): se si cambia una frase, si ricontrolla che non si dica nulla di non provato |
 | Regola della rete | nel video la rete (nodi, ripetitore, reflector, Internet) è **solo lo Standard**; Range, Messaggio, Diretta e Memoria non si presentano mai come modi di rete ([standard-rete.md](../standard-rete.md)) |
@@ -41,12 +43,10 @@ I documenti da dare a chi monta, in quest'ordine:
 
 | ☐ | Punto | Nota |
 |---|---|---|
-| ☐ | **Dove esce il video:** canale di chi monta, canale dell'autore, o entrambi | cambia gli obblighi sui contenuti, sulla pubblicità e sui sponsor |
 | ☐ | **Diritti e licenza del video** (chi ne è titolare, se può essere riutilizzato, con quali condizioni) | il progetto è GPL-3.0, il video è un'altra opera |
 | ☐ | **Pubblicità, sponsor e inserzioni:** su un canale con monetizzazione compaiono annunci di terzi; questo non va contro la scelta «nessuna richiesta di denaro» solo se l'autore è d'accordo | chiarire prima della pubblicazione |
 | ☐ | **Crediti:** il nome di chi monta compare nel video o solo nella descrizione? | oggi i titoli finali sono ridotti a «73 de IU5HJU» |
 | ☐ | **Grafica:** si usano le animazioni descritte in [testi-grafica.md](testi-grafica.md) (stile del sito) oppure lo stile di chi monta, con gli stessi testi | per ogni scelta, cosa va consegnato (SVG o solo i testi) |
-| ☐ | **Musica:** brano libero da diritti, da scegliere e dichiarare con licenza e fonte | non si usa musica della quale non si conosce la licenza |
 | ☐ | **Voce fuori campo:** registrata dall'autore e consegnata a pezzi per blocco; se chi monta preferisce un'altra registrazione, va concordata | serve lo stesso microfono e la stessa stanza della R1.1 |
 | ☐ | **Titolo, miniatura e descrizione** del video | testo della descrizione da scrivere insieme; la descrizione cita solo il sito |
 | ☐ | **Revisione:** quante versioni di prova, in che formato (link privato), e chi dà il via finale | proposta: una prima versione muta, poi una con la voce, poi la finale |
@@ -57,7 +57,7 @@ I documenti da dare a chi monta, in quest'ordine:
 1. L'autore gira e consegna i file della sezione 2.
 2. Chi monta legge il [brogliaccio](brogliaccio.md), guarda il materiale e risponde con **domande, tagli proposti e riprese mancanti** (elenco unico).
 3. **Versione A (muta con titoli):** struttura, durata, tempi dei blocchi. L'autore controlla che i testi e le cifre siano giusti.
-4. **Versione B (con voce fuori campo e musica):** si ascolta il parlato, la musica sotto la voce, il livello dell'audio.
+4. **Versione B (con voce fuori campo):** si ascolta il parlato, si bilancia il livello della voce con l'audio originale delle riprese e i suoni delle schede (nessuna musica).
 5. **Versione finale:** l'autore ricontrolla l'elenco delle cose da non dire ([brogliaccio, sezione 6](brogliaccio.md)) e la riservatezza delle schermate; poi il via libera per la pubblicazione.
 
 La pubblicazione la fa chi pubblica, nel canale concordato: questi documenti non la fanno.
