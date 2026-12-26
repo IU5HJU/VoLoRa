@@ -1,6 +1,6 @@
 # Video divulgativo su VoLoRa: brogliaccio
 
-**Bozza 1 del 26/12/2026.** Durata obiettivo **5-7 minuti** (previsti 6:05, con circa 833 parole di parlato (apertura in camera più voce fuori campo): a 150 parole al minuto sono 5,6 minuti di voce, il resto è fatto di pause, musica e immagini senza parole). Tutto ciò che si dice nel video è preso dal codice e da [prove.md](../prove.md): dove una cosa non è provata su scheda, il video non la presenta come provata.
+**Bozza 1 del 26/12/2026.** Durata obiettivo **5-7 minuti** (previsti 6:05, con circa 835 parole di parlato (apertura in camera più voce fuori campo): a 150 parole al minuto sono 5,6 minuti di voce, il resto è fatto di pause, musica e immagini senza parole). Tutto ciò che si dice nel video è preso dal codice e da [prove.md](../prove.md): dove una cosa non è provata su scheda, il video non la presenta come provata.
 
 ## 1. Impostazione (da confermare)
 
@@ -18,14 +18,14 @@
 | # | Blocco | Tempo | Durata | Parole |
 |---|---|---|---|---|
 | 1 | Gancio, in camera | 0:00 | 0:30 | 72 |
-| 2 | Cos'è VoLoRa | 0:30 | 0:55 | 124 |
+| 2 | Cos'è VoLoRa | 0:30 | 0:55 | 126 |
 | 3 | Come funziona | 1:25 | 0:55 | 127 |
 | 4 | I cinque modi | 2:20 | 0:55 | 126 |
 | 5 | Installarlo dal browser | 3:15 | 0:45 | 101 |
 | 6 | Ripetitore, Internet e reflector | 4:00 | 0:50 | 118 |
 | 7 | Prove sul campo e limiti | 4:50 | 0:50 | 107 |
 | 8 | Chiusura | 5:40 | 0:25 | 58 |
-| | **Totale** | | **6:05** | **833** |
+| | **Totale** | | **6:05** | **835** |
 
 ## 3. Testo e immagini, blocco per blocco
 
@@ -37,7 +37,7 @@
 ### 2. Cos'è VoLoRa (0:30-1:25)
 **Immagini:** la T3 e la T-Beam sul tavolo; tasto PTT premuto; scritta «Codec2 + LoRa + 433 MHz»; logo/titolo.
 
-**Voce:** «VoLoRa trasforma una scheda LILYGO, la T3 oppure la T-Beam, in un ricetrasmettitore vocale. Premi il PTT, parli, rilasci, e chi è in ascolto sulla stessa frequenza sente la voce. Dietro ci sono due ingredienti: Codec2, un codec pensato per la voce a bit rate bassissimi, e LoRa, la modulazione a lungo raggio nata per l'Internet delle cose. Messi insieme danno una radio digitale che consuma poco e si porta in tasca. Il segnale è un normale LoRa, quindi lo puoi controllare anche con una chiavetta SDR. Il nominativo viaggia in chiaro e i contenuti non sono cifrati: è radioamatorismo, si trasmette con la propria licenza. Il progetto è nato come sperimentazione, ed è cresciuto passo dopo passo, con prove vere a ogni tappa.»
+**Voce:** «VoLoRa trasforma una scheda LILYGO, la T3 oppure la T-Beam, in un ricetrasmettitore vocale. Premi il PTT, parli, rilasci, e chi è in ascolto sulla stessa frequenza sente la voce. Dietro ci sono due ingredienti: Codec2, un codec pensato per la voce a bit rate bassissimi, e LoRa, la modulazione a lungo raggio nata per l'Internet delle cose. Messi insieme danno una radio digitale che consuma poco e si porta in tasca. Il segnale è un normale LoRa, quindi lo puoi controllare anche con una chiavetta SDR. Il nominativo viaggia in chiaro e i contenuti non sono cifrati: è un progetto radioamatoriale, si trasmette con la propria licenza. Il progetto è nato come sperimentazione, ed è cresciuto passo dopo passo, con prove vere a ogni tappa.»
 
 ### 3. Come funziona (1:25-2:20)
 **Immagini:** animazione a cinque passi sulla falsariga dello schema di [protocollo.md](../protocollo.md): microfono → Codec2 → pacchetti → LoRa → altoparlante. Sovrimpressioni: «40 ms di voce», «16 byte», «1 pacchetto di parità ogni 4». Schema dei collegamenti ([collegamenti-t3.png](../images/collegamenti-t3.png)) in dissolvenza.
@@ -71,7 +71,7 @@
 
 ## 4. Controllo della durata
 
-Il parlato (apertura in camera e voce fuori campo) ha **833 parole** (tabella della sezione 2): a 150 parole al minuto sono circa **5,6 minuti**; le durate dei blocchi aggiungono il 5% per respiro e pause, e il video arriva a **6:05**. Si resta in 5-7 minuti se le parole restano fra 750 e 1050. Il conteggio si ricalcola dopo ogni modifica al testo; se si supera 7:00 si accorcia prima il blocco 6, poi il 4.
+Il parlato (apertura in camera e voce fuori campo) ha **835 parole** (tabella della sezione 2): a 150 parole al minuto sono circa **5,6 minuti**; le durate dei blocchi aggiungono il 5% per respiro e pause, e il video arriva a **6:05**. Si resta in 5-7 minuti se le parole restano fra 750 e 1050. Il conteggio si ricalcola dopo ogni modifica al testo; se si supera 7:00 si accorcia prima il blocco 6, poi il 4.
 
 ## 5. Cosa serve girare e preparare
 
