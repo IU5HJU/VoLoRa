@@ -62,3 +62,7 @@ I documenti da dare a chi monta, in quest'ordine:
 5. **Versione finale:** l'autore ricontrolla l'elenco delle cose da non dire ([brogliaccio, sezione 6](brogliaccio.md)) e la riservatezza delle schermate; poi il via libera per la pubblicazione.
 
 La pubblicazione la fa chi pubblica, nel canale concordato: questi documenti non la fanno.
+
+## 6. Pacchetto pronto
+
+[VoLoRa-pacchetto-video.zip](VoLoRa-pacchetto-video.zip) (1,5 MB): cartelle `01_camera`, `02_schermo`, `03_audio` (vuote, le riempie l'autore), `04_immagini` (schemi, display, mockup del menu, grafico della prova), `05_documenti` (questi documenti e, in `fonti/`, quelli del progetto da cui vengono le cifre) e `LEGGIMI.txt`. Preparato il 26/12/2026; se i documenti cambiano, il pacchetto va rifatto.
