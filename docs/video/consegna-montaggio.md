@@ -5,6 +5,7 @@
 I documenti da dare a chi monta, in quest'ordine:
 1. questa scheda;
 2. il [brogliaccio](brogliaccio.md) (scaletta, testo, durata 6:05);
+3. la [descrizione per il canale](descrizione.md) (da incollare, con i capitoli);
 3. la [lista delle riprese](lista-riprese.md) (cosa è stato girato e a quale blocco serve);
 4. i [testi delle scritte e delle animazioni](testi-grafica.md) (da usare come **indicazione**: chi monta può realizzarle con il proprio stile, purché i testi e le cifre restino quelli).
 
