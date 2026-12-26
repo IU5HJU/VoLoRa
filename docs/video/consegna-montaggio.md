@@ -65,4 +65,4 @@ La pubblicazione la fa chi pubblica, nel canale concordato: questi documenti non
 
 ## 6. Pacchetto pronto
 
-[VoLoRa-pacchetto-video.zip](VoLoRa-pacchetto-video.zip) (1,2 MB): cartelle `01_camera`, `02_schermo`, `03_audio` (vuote, le riempie l'autore), `04_immagini` (schemi, display, mockup del menu, grafico della prova), `05_documenti` (questi documenti e, in `fonti/`, quelli del progetto da cui vengono le cifre) e `LEGGIMI.txt`. Preparato il 26/12/2026; se i documenti cambiano, il pacchetto va rifatto.
+[VoLoRa-pacchetto-video.zip](VoLoRa-pacchetto-video.zip) (1,1 MB): cartelle `01_camera`, `02_schermo`, `03_audio` (vuote, le riempie l'autore), `04_immagini` (schemi, display, mockup del menu, grafico della prova), `05_documenti` (questi documenti e, in `fonti/`, quelli del progetto da cui vengono le cifre (senza lo storico delle prove)) e `LEGGIMI.txt`. Preparato il 26/12/2026; se i documenti cambiano, il pacchetto va rifatto.
